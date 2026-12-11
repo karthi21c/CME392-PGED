@@ -121,7 +121,43 @@ render:function(p,v,c){var g='',trip=c.trip&&p>=.7,fuel=p>=.5&&!trip,ign=p>=.28&
  g+=tx(440,92,'Scanner: '+(fuel||ign?'flame proven':'no flame'),'font-size="12"')+tx(440,110,'Purge complete: '+(p>=.28?'yes':'no'),'font-size="12"');
  if(trip&&p>=.88)g+=tx(320,320,'Restart blocked: purge again and reset first','text-anchor="middle" font-size="14" fill="#c43d52"');return g}});
 
-var PO={stoker:['Unburnt carbon in the ash rises','It falls','It does not change'],fbc:['It bubbles, then at higher velocity becomes circulating','It stays still','It melts'],esp:['It rises','It falls','It stays the same'],mft:['Purge the furnace again and reset the trip','Open the fuel valve slowly','Switch on the igniter at once']};
+
+/* ---------- 5. Cyclone separator ---------- */
+A.push({id:'cyc',vh:330,icon:'🌪️',title:'Cyclone separator: spinning the dust out',session:'Unit II, dust collection',
+why:'Gas is made to spin. Heavy dust is thrown outward to the wall and slides down to the hopper, while cleaner gas leaves from the top. It is simple and cheap, the first stage before an ESP.',
+ta:'Gas சுழலும்போது கனமான தூசி வெளிப்புறம் தள்ளப்பட்டு hopper-ல் விழும். சுத்தமான gas மேலே போகும்.',
+predict:'The gas enters the cyclone faster. What happens to the dust it catches?',
+answer:'More dust is caught, especially the finer particles, because the centrifugal force is larger. The price is a larger pressure drop across the cyclone.',
+period:9,loop:1,
+ctl:[{id:'v',t:'range',l:'Inlet gas speed',min:8,max:30,step:1,val:16,u:' m/s'},{id:'d',t:'range',l:'Dust particle size',min:5,max:100,step:5,val:40,u:' micrometre'}],
+caps:function(){return[[0,'Dusty gas enters tangentially at the top and starts to spin.'],[.4,'Centrifugal force throws the heavier dust outward to the wall, and gravity makes it slide down the cone.'],[.8,'Dust falls into the hopper. The cleaner gas turns and leaves up the centre tube.']]},
+calc:function(v){var k=v.v*v.d/900,e=1-Math.exp(-k*k*1.6);return{e:Math.min(.99,e)}},
+read:function(v,c){return 'Illustrative collection of this size of dust ≈ <b>'+f(c.e*100,0)+'%</b>. Faster gas and larger particles are caught more easily, but a faster gas also costs a bigger pressure drop. Teaching model, not plant data.'},
+render:function(p,v,c){var g='',cx=250,top=60;g+=rc(0,0,640,330,'#f7f9fc')+pg([[cx-80,top],[cx+80,top],[cx+80,top+90],[cx+14,top+230],[cx-14,top+230],[cx-80,top+90]],'#fff','#555','stroke-width="3"')+rc(cx-8,top-40,16,100,'#d9dde3','#666')+tx(cx+14,top-26,'clean gas out','font-size="12"')
+ +arrow(40,top+20,cx-82,top+20,'#8a8f98',5)+tx(40,top+8,'dusty gas in','font-size="12"')+pg([[cx-24,top+230],[cx+24,top+230],[cx+34,top+290],[cx-34,top+290]],'#cfd4da','#666')+tx(cx+44,top+284,'hopper','font-size="12"');
+ var n=26,caught=Math.round(n*c.e);for(var k=0;k<n;k++){var u=(p*1.2+k/n)%1,ang=u*PI*7+k,r=(u<.15?70:70-(u-.15)*10),y=top+20+u*190,gas=k>=caught;var rr=gas?(u<.8?40*(1-u*.5):10):(u<.5?70:68-Math.max(0,u-.5)*60);var yy=gas?(y<top+130?y:top+130-(u-.65)*220):y;var x=cx+rr*Math.cos(ang),xs=gas?x:cx+(rr)*Math.cos(ang);
+  g+=ci(xs,Math.max(top-30,yy),3.4,gas?'#b7bcc4':'#8a6d3b')}
+ g+=rc(470,60,140,16,'#fff','#ccd')+rc(472,62,136*c.e,12,'#14877c')+tx(540,96,'collected '+f(c.e*100,0)+'%','text-anchor="middle" font-size="12"');return g}});
+
+/* ---------- 6. Tangential (corner) firing ---------- */
+A.push({id:'tang',vh:330,icon:'🌀',title:'Corner firing: the rotating fireball',session:'Unit II, burners and arrangement',
+why:'Burners in the four corners fire along lines that miss the furnace centre, so the flames spin together as one fireball. The mixing is good and the heat is spread evenly across the furnace.',
+ta:'நான்கு corner-லும் burner centre-ஐ தவிர்த்து சுடும். அதனால் நடுவில் ஒரு சுழலும் fireball உருவாகும்.',
+predict:'The burners are aimed at a larger imaginary circle in the middle. What happens to the fireball?',
+answer:'The swirl gets stronger and the fireball spreads closer to the walls. A smaller circle gives a calmer, more central flame. Designers choose it to avoid slagging and keep the heat even.',
+period:8,loop:1,
+ctl:[{id:'ci',t:'range',l:'Aim circle size',min:10,max:60,step:5,val:30,u:' % of furnace width'},{id:'ld',t:'range',l:'Load',min:40,max:100,step:10,val:80,u:' %'}],
+caps:function(){return[[0,'Plan view of a square furnace. The four corner burners are shown.'],[.4,'Each jet is aimed along a line tangent to a small circle in the centre.'],[.8,'The four jets together turn the gas into a rotating fireball that mixes fuel and air and spreads heat.']]},
+calc:function(v){return{sw:v.ci/60,fb:v.ld/100}},
+read:function(v,c){return 'Aim circle '+v.ci+'% of the width: <b>'+(v.ci<25?'calm central flame':v.ci<45?'balanced swirl':'strong swirl, flame near the walls')+'</b> at '+v.ld+'% load. Teaching picture; real aim angles come from the furnace designer.'},
+render:function(p,v,c){var g='',cx=250,cy=170,S=220,h=S/2;g+=rc(0,0,640,330,'#f7f9fc')+rc(cx-h,cy-h,S,S,'#fff','#555','stroke-width="4"');
+ var r=v.ci/100*S/2+10,corn=[[cx-h,cy-h],[cx+h,cy-h],[cx+h,cy+h],[cx-h,cy+h]];
+ corn.forEach(function(q,i){var dd=Math.hypot(cx-q[0],cy-q[1]),a=Math.atan2(cy-q[1],cx-q[0])+Math.asin(Math.min(.95,r/dd)),len=dd*.85;var ex=q[0]+len*Math.cos(a),ey=q[1]+len*Math.sin(a);g+=rc(q[0]-8,q[1]-8,16,16,'#e0643c','#333')+arrow(q[0],q[1],ex,ey,'#e0643c',4)});
+ var rr=r+20*c.fb;g+=ci(cx,cy,r,'none','#c43d52','stroke-dasharray="5 4" stroke-width="2"');
+ for(var k=0;k<28;k++){var a=p*PI*4*(.5+c.sw)+k*2*PI/28,rad=rr*(.35+.65*((k*37)%10)/10);g+=ci(cx+rad*Math.cos(a),cy+rad*Math.sin(a),5,'rgba(255,'+(120+((k*29)%100))+',40,.8)')}
+ g+=tx(cx,cy+h+22,'plan view: four corner burners','text-anchor="middle" font-size="12"')+tx(430,120,'dashed circle: aim circle','font-size="12" fill="#c43d52"')+tx(430,150,'orange: burners and jets','font-size="12" fill="#e0643c"');return g}});
+
+var PO={stoker:['Unburnt carbon in the ash rises','It falls','It does not change'],fbc:['It bubbles, then at higher velocity becomes circulating','It stays still','It melts'],esp:['It rises','It falls','It stays the same'],cyc:['More dust is caught, with a larger pressure drop','Less dust is caught','Nothing changes'],tang:['The swirl gets stronger and the fireball spreads toward the walls','The fireball disappears','The flame shortens'],mft:['Purge the furnace again and reset the trip','Open the fuel valve slowly','Switch on the igniter at once']};
 A.forEach(function(a){a.opts=PO[a.id]});
 window.CMEANIM=A;
 })();

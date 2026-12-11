@@ -24,7 +24,7 @@ if(CME.rd('cme_ta',1)===0)document.documentElement.classList.add('no-ta');
 var cur=(location.pathname.split('/').pop()||'index.html');
 var G=[['Home','index.html'],
 ['Units',[['orientation.html','Start here'],['unit1.html','Unit I Introduction'],['unit2.html','Unit II','soon'],['unit3.html','Unit III','soon'],['unit4.html','Unit IV','soon'],['unit5.html','Unit V','soon']]],
-['Learn',[['animations.html','Animations (Unit I)'],['animations2.html','Animations (Unit II)'],['content1.html','Unit I slides and videos'],['glossary.html','Glossary'],['keyanswers.html','Key answers'],['revise1.html','Revision sheet (Unit I)'],['revise2.html','Revision sheet (Unit II)'],['map2.html','Concept map (Unit II)'],['cases2.html','Cases (Unit II)'],['tutor.html','AI coach']]],
+['Learn',[['animations.html','Animations (Unit I)'],['animations2.html','Animations (Unit II)'],['content1.html','Unit I slides and videos'],['content2.html','Unit II videos and reading'],['glossary.html','Glossary'],['keyanswers.html','Key answers'],['revise1.html','Revision sheet (Unit I)'],['revise2.html','Revision sheet (Unit II)'],['map2.html','Concept map (Unit II)'],['cases2.html','Cases (Unit II)'],['tutor.html','AI coach']]],
 ['Practise',[['quiz.html','Practice and game'],['apply1.html','Apply it (Unit I)'],['apply2.html','Apply it (Unit II)'],['mistakes.html','My mistakes'],['tests.html','Tests']]],
 ['Team arena','team.html']];
 function item(l){var u=/^unit(\d)/.exec(l[0]);var off=l[2]==='soon'&&!(S.units[u[1]-1]||{}).ready;return off?'<a class="soon" href="coming.html?u='+u[1]+'">'+l[1]+' (soon)</a>':'<a href="'+l[0]+'"'+(cur===l[0]?' aria-current="page"':'')+'>'+l[1]+'</a>'}
