@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><title>Unit II Revision Sheet | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+@page{size:A4;margin:9mm}
+.sheet{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px 16px}
+.sheet h2{margin:0 0 4px;font-size:22px}.sheet .sub{margin:0 0 8px;color:var(--ink2);font-size:14px}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.bx{border:1px solid var(--rule);border-left:5px solid var(--c);border-radius:8px;padding:6px 10px;font-size:14.5px;line-height:1.4}.bx h3{margin:0 0 2px;font-size:15.5px;color:var(--c)}.bx p{margin:2px 0}
+.bx.f{--c:#c43d52}.bx.i{--c:#14877c}.bx.e{--c:#c98512}.bx.p{--c:#1f3864}
+.fm{font-family:Georgia,'Times New Roman',serif;font-size:14.5px}
+.chk label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--rule)}.chk input{margin-top:5px;transform:scale(1.3)}
+.pbar{background:var(--rule);border-radius:999px;height:12px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.tl{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:8px 0}.tl div{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font-size:15px}.tl b{color:var(--navy)}
+@media print{
+ body{font-size:10pt;background:#fff}.kb,.nav,#top,#foot,.noprint,.chk,footer{display:none!important}
+ main{max-width:none;padding:0}h1{font-size:16pt;margin:0 0 4px}
+ .sheet{border:1.5px solid #1f3864;padding:6px 8px;border-radius:0;page-break-inside:avoid}.sheet h2{font-size:14pt}
+ .cols{grid-template-columns:1fr 1fr;gap:7px}.bx{font-size:10pt;line-height:1.3;padding:5px 8px;break-inside:avoid;border-left-width:3px}.bx h3{font-size:10.6pt}.fm{font-size:10pt}
+ .tl{grid-template-columns:repeat(4,1fr);gap:3px}.tl div{font-size:7.8pt;padding:2px 5px}
+ .sheet .sub{font-size:9.5pt;margin:0 0 6px}
+}
+</style></head><body style="--c:#c98512;--t:#fbf0da"><div id="top"></div><main id="main">
+<h1 class="noprint">Unit II Revision Sheet <span class="note tm" style="font-weight:400">Revision தாள்</span></h1>
+<p class="lede noprint" id="when"></p>
+<p class="noprint"><button class="btn" onclick="window.print()">🖨️ Print the sheet (A4, one page)</button><a class="btn alt" href="unit2.html">← Back to Unit II</a></p>
+
+<div class="sheet" id="sheet">
+<h2>CME392 Power Generation Equipment Design: Unit II at a glance</h2>
+<p class="sub">KCET Cuddalore · Anna University R2021 · Formulas marked (S) are supporting content, not from the teacher's slides. SI units throughout.</p>
+<div class="cols">
+<div class="bx i"><h3>Fuel classes</h3><p>Solid, liquid, gaseous; each primary (natural) or secondary (prepared). Compare on heating value, storage, handling, ash and cost.</p></div>
+<div class="bx f"><h3>GCV and NCV</h3><p>GCV includes the latent heat of water vapour in the flue gas; NCV excludes it. <span class="fm">NCV = GCV − 2442 × (9H + W) kJ/kg</span> (S).</p></div>
+<div class="bx i"><h3>Coal rank</h3><p>Peat, lignite, sub-bituminous, bituminous, anthracite: carbon and heating value rise, moisture and volatile matter fall.</p></div>
+<div class="bx f"><h3>Combustion</h3><p>Three T's: temperature, turbulence, time. C + O₂ → CO₂ gives 33.85 MJ/kg C; C → CO gives 10.17, so CO wastes 23.67 MJ/kg C.</p></div>
+<div class="bx f"><h3>Air</h3><p><span class="fm">Air per kg fuel = 11.5C + 34.5(H − O/8) + 4.31S</span> (S). <span class="fm">Excess air = O₂ ÷ (21 − O₂)</span> (S). Too little: smoke and CO. Too much: stack loss.</p></div>
+<div class="bx i"><h3>Coal handling</h3><p>Receipt, crushing, magnetic separation, conveying, storage, feeding to the firing equipment.</p></div>
+<div class="bx i"><h3>Stokers</h3><p>Overfeed (chain grate, spreader) and underfeed (single and multi retort). Suited to small and medium boilers.</p></div>
+<div class="bx i"><h3>Pulverised fuel</h3><p>Unit system: mill feeds burners directly. Bin (central) system: mill, storage bin, then burners. Mills: ball and tube, ball and race, hammer.</p></div>
+<div class="bx i"><h3>Fluidised bed</h3><p>Bed at about 800–900 °C, below ash melting, so no molten slag. Limestone in the bed captures SO₂. Takes mixed and poor fuels.</p></div>
+<div class="bx e"><h3>Dust collectors</h3><p>Cyclone (inertia), wet scrubber, ESP (electrostatic), bag filter. ESP has the highest efficiency and low pressure drop.</p></div>
+<div class="bx f"><h3>ESP</h3><p><span class="fm">Deutsch: η = 1 − exp(−wA/Q)</span> (S), with w migration velocity, A plate area, Q gas flow. Larger A or smaller Q raises η.</p></div>
+<div class="bx e"><h3>Ash handling</h3><p>Mechanical, hydraulic, pneumatic and steam-jet systems; fly ash and bottom ash are removed separately.</p></div>
+<div class="bx p"><h3>Furnace safety</h3><p>BMS and FSSS: purge before light-off (air flow about 30–40 %), permissives, then flame supervision. Master Fuel Trip (MFT) shuts all fuel on an unsafe condition.</p></div>
+<div class="bx p"><h3>Links to Unit I</h3><p>The firing equipment feeds the boiler circuits (air, flue gas, steam, water). Fuel flow and furnace pressure control sit with the air and draught loops. Ash and dust handling closes the flue gas circuit.</p></div>
+<div class="bx e"><h3>Check yourself</h3><p>Why is excess air never zero? Why does a larger ESP plate area help? What must happen before the first burner is lit?</p></div>
+</div></div>
+
+<section class="noprint" style="margin-top:20px"><h2>My last 24 hours checklist</h2>
+<div class="card chk"><div class="pbar" aria-hidden="true"><i id="pb"></i></div><p id="pt" style="margin:6px 0"></p><div id="cl"></div></div></section>
+<p class="note noprint">Print this sheet, or save it as a PDF from your phone's print menu.</p>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var sl=SCHEDULE.filter(function(x){return x.n===24})[0];
+$('when').textContent=sl?'Slip Test 2 on '+CME.fmt(sl.d)+' covers the fundamentals of Unit II. Use this page the evening before.':'Use this page the evening before your test.';
+var L=[['Open the Unit II concept map and trace the fuel to ash path with your finger','map2.html'],['Say the formulas aloud, then close the sheet and write them from memory',''],['Play a Unit II practice round','quiz.html?set=2'],['Redo the NCV and excess air examples with the numbers on this sheet',''],['Say the purge, light-off and MFT order aloud without looking','animations2.html#mft'],['Read one case and say your decision in two lines','cases2.html'],['Pack pens, pencil, scale, eraser and hall ticket (if any)',''],['Sleep 7 to 8 hours','']];
+var D=CME.rd('cme_rev2',{});
+$('cl').innerHTML=L.map(function(x,i){return '<label><input type="checkbox" data-i="'+i+'"'+(D[i]?' checked':'')+'><span>'+CME.esc(x[0])+(x[1]?' <a href="'+x[1]+'">Open</a>':'')+'</span></label>'}).join('');
+function up(){var n=Object.keys(D).length;$('pb').style.width=Math.round(100*n/L.length)+'%';$('pt').textContent=n+' of '+L.length+' done'+(n===L.length?'. You are ready. 🎉':'')}
+document.querySelectorAll('#cl input').forEach(function(c){c.onchange=function(){if(c.checked)D[c.dataset.i]=1;else delete D[c.dataset.i];CME.wr('cme_rev2',D);up()}});up();
+})();
+</script></body></html>

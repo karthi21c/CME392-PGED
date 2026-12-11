@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><title>Unit II Cases | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:700 15px var(--body);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}.tabs button.dn::after{content:" ✓"}
+.lab{font-weight:700;display:block;margin-top:12px}.lab output{float:right;color:var(--navy)}input[type=range]{width:100%}
+.tw table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}.tw th,.tw td{border:1px solid var(--rule);padding:6px 8px;text-align:center}.tw th{background:#eef3fb}.tw td:first-child,.tw th:first-child{text-align:left}
+.res2{background:#eef7f0;border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px;margin:10px 0}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--rule);margin:6px 0}.bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.opt2{display:block;width:100%;text-align:left;border:2px solid var(--rule);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:16px var(--body);cursor:pointer}.opt2.sel{border-color:var(--navy);background:#eef3fb}
+.fbk{background:#fff8e6;border-left:5px solid var(--gold);border-radius:8px;padding:8px 12px;margin:8px 0}
+.assume{background:#fff4d6;border:1px solid #c98512;border-radius:8px;padding:6px 10px;font-size:15px;margin:8px 0}
+.qa{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:8px 12px;margin:8px 0}.qa .lv{font-size:13px;color:var(--ink2);font-weight:700}.qa .mr{background:#eef7f0;border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px;margin:8px 0}.pm label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--rule)}.pm input{margin-top:5px;transform:scale(1.3)}.lamp{display:inline-block;padding:6px 14px;border-radius:999px;color:#fff;font-weight:700}
+</style></head><body style="--c:#2f7d46;--t:#e6f3ea"><div id="top"></div><main id="main">
+<h1>Unit II Cases <span class="note tm" style="font-weight:400">Case study-கள்</span></h1>
+<p class="lede">Three cases on dust control, furnace safety and choosing a firing system. Each starts with a Why, gives you guiding questions first, then analysis questions, and ends with a reflection.</p>
+<p><a class="btn alt" href="quiz.html?set=2">🎮 Unit II practice</a><a class="btn alt" href="revise2.html">📝 Revision sheet</a></p>
+<div class="assume"><b>Learning cases.</b> The situations are inspired by real plants but the figures are illustrative. Use real plant data when you visit a plant or read a published report.</div>
+<div class="tabs" id="tabs" role="group" aria-label="Case"></div>
+<div id="case"></div>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},E=CME.esc,DONE=CME.rd('cme_cases2',{}),R=CME.rd('cme_cases2_r',{});
+
+var CASES=[
+{id:1,t:'A lignite plant and its falling dust collection',
+ gc:{why:'Dust harms the neighbours\' lungs, crops and the plant\'s licence to operate.',how:'Keep the gas inside the ESP long enough for charged dust to reach the plates.',what:'The electrostatic precipitator (ESP) with its plates, wires and rappers.'},
+ ta:'Load கூடினால் flue gas அதிகம்; ESP-க்குள் gas இருக்கும் நேரம் குறையும். அதனால் chimney-ல் தூசி கூடுகிறது.',
+ story:'A new 2 × 250 MW plant is proposed beside a lignite mine. The lignite is soft, moist and low in heating value, and it carries a large share of ash. After two years the dust measured at the chimney has risen although the ESP was never opened, and the unit now runs at a higher load. At the design flow Q the ESP collected 99.0 % of the dust.',
+ guide:['Which coal property in the scenario affects both the firing system and the dust load?','What does a higher unit load do to the volume of flue gas?','Which term in η = 1 − exp(−wA/Q) changes when the load rises?'],
+ an:[['Analyse; DOK 3','Using your lignite notes, explain why a fan mill with hot-air drying, or a fluidised bed, is more suitable than a hard-coal ball mill for this fuel.','Lignite is soft and wet, so a fan mill dries and grinds it in one step using hot air, whereas a ball mill suits hard coal. A fluidised bed also copes with wet, low-grade, high-ash fuel at about 850 °C. The high ash content is also what loads the dust collector.'],
+ ['Analyse; DOK 3','Suppose the flue gas flow rises by 25 %, with the same area and migration velocity. Show that the ESP efficiency falls from 99.0 % to about 97.5 %, and state what happens to the dust leaving the chimney.','At 99.0 %, wA/Q = −ln(0.01) = 4.605. With Q up by 25 %, wA/Q = 4.605 ÷ 1.25 = 3.684, so η = 1 − exp(−3.684) = 97.5 %. Dust leaving rises from 1.0 % to about 2.5 % of the inlet dust, two and a half times more.'],
+ ['Evaluate; DOK 3','The plant manager proposes to run the ESP at the higher load and accept the emission. Recommend one engineering and one operational response.','Engineering: add collecting area; the area needed for 99 % at the new flow is 1.25 times the old area. Operational: avoid the higher flow until the area is added, improve rapping and keep the gas distribution even. Either answer is acceptable if the reason is tied to the Deutsch relation.']],
+ rq:'Which would you do first, add plate area or cut the flow, and why? Who in the village is affected if you accept the extra dust?'},
+{id:2,t:'The relight that went wrong',
+ gc:{why:'Unburnt fuel left in a furnace can ignite all at once, so a restart has rules.',how:'The FSSS allows firing only after a purge, so the rule cannot be skipped.',what:'Purge supervision, flame monitoring and Master Fuel Trip (MFT).'},
+ ta:'Trip ஆன பிறகு உடனே relight செய்யக்கூடாது. முதலில் purge, அப்புறம்தான் igniter, fuel.',
+ story:'A boiler running at low load trips on loss of flame. The operator, wishing to restore steam, resets the trip and relights the burners within seconds, and a furnace explosion follows. No person is injured, but the furnace walls are damaged.',
+ guide:['What was probably still inside the furnace when the burners were relit?','Which stage should have come between the trip and the relight?','Why did the operator have no time to react once the explosion started?'],
+ an:[['Analyse; DOK 3','Explain why the explosion occurred in the first one or two seconds of firing and why human reaction time is not enough.','After flame loss, fuel and air can remain in the furnace as a combustible mixture. A fresh ignition source lights all of it at once within the first one or two seconds, which is faster than any operator can respond.'],
+ ['Analyse; DOK 3','List four purge permissives from the FSSS note that would have stopped this relight if they had been enforced.','Any four of: all pulverisers and feeders stopped, all HFO and LDO trip valves closed, all flame scanners reading no flame, air flow between 30 % and 40 %, secondary air dampers in purge position, furnace draft not very high or low, soot blowers retracted, MFT reset.'],
+ ['Create; DOK 3','Write a five-step restart procedure for the crew that makes the purge impossible to skip.','Example: confirm the MFT cause is cleared; check the purge permissives; run the purge at the required air flow for the set time; wait for the Furnace Purge Complete signal; light the igniters first, then the main fuel. Marks go for an order that makes the purge a gate and not a suggestion.']],
+ rq:'If you were the operator under pressure to restore steam, what would help you wait? What should the plant do so that nobody has to be that brave?'},
+{id:3,t:'Stoker or fluidised bed for a small boiler with mixed fuel',
+ gc:{why:'Wrong firing wastes fuel and risks shutdowns.',how:'Match the fuel\'s size, moisture and ash to the way the system burns it.',what:'A stoker with a travelling bed, or a fluidised bed at about 850 °C.'},
+ ta:'Fuel மாறிக்கொண்டே இருந்தால் fluidised bed பாதுகாப்பானது; fuel நிலையாக இருந்தால் stoker எளிது.',
+ story:'A 15 t/h industrial boiler in a food factory must burn local coal and a bulky biomass by-product that changes in size and moisture from week to week. The owner asks for a firing system, the choice being a chain-grate stoker or a bubbling fluidised bed.',
+ guide:['Which system is more tolerant of changing fuel quality?','What will happen to a stoker bed if the fuel contains many fines?','What does limestone do in a fluidised bed?'],
+ an:[['Analyse; DOK 3','Compare the two systems for this duty on fuel flexibility, efficiency risk and emissions.','A fluidised bed tolerates changes in size, moisture and ash because of its intense mixing, and its low temperature limits NOx and allows SO₂ capture with limestone. A stoker is simpler, but a bed of fines or wet fuel burns unevenly and leaves unburnt carbon in the ash.'],
+ ['Evaluate; DOK 3','Recommend one system and state the condition under which you would change your recommendation.','Expect a fluidised bed for variable fuel, with the reason given. A reasonable counter-case is a stable, sized coal supply at small capacity, where a stoker is cheaper and simpler. Accept either choice with a stated condition.'],
+ ['Create; DOK 3','Draw a simple decision table with three fuel properties and the preferred system for each.','Example rows: variable moisture, fluidised bed; steady sized coal, stoker; need for SO₂ capture, fluidised bed with limestone.']],
+ rq:'Which fuel property worries you most for this factory, and what would you ask the supplier before you decide?'}
+];
+
+function gc(c){return '<div class="gc"><div class="why"><h3>Why</h3><p>'+E(c.gc.why)+'</p></div><div class="how"><h3>How</h3><p>'+E(c.gc.how)+'</p></div><div class="what"><h3>What</h3><p>'+E(c.gc.what)+'</p></div></div><p class="ta" style="background:#fff8e6;border-radius:8px;padding:8px 12px">'+E(c.ta)+'</p>'}
+function refl(c){return '<div class="card"><h3>Reflect</h3><p>'+E(c.rq)+'</p><textarea id="rf" rows="4" style="width:100%;font:16px var(--body)" aria-label="Reflection"></textarea><p class="note">Saved on this device as you type.</p><label><input type="checkbox" id="dn"> I finished this case</label></div>'}
+function wire(c){var r=$('rf');r.value=R[c.id]||'';r.oninput=function(){R[c.id]=r.value;CME.wr('cme_cases2_r',R)};var d=$('dn');d.checked=!!DONE[c.id];d.onchange=function(){if(d.checked)DONE[c.id]=1;else delete DONE[c.id];CME.wr('cme_cases2',DONE);tabs();CME.mark('u2cases',Object.keys(DONE).length>=CASES.length)}}
+function tabs(){$('tabs').innerHTML=CASES.map(function(c){return '<button data-id="'+c.id+'"'+(DONE[c.id]?' class="dn"':'')+' aria-pressed="'+(c.id===cur)+'">Case '+c.id+'</button>'}).join('');document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(+b.dataset.id)}})}
+var cur=+(location.hash.replace('#c',''))||1;if(cur<1||cur>3)cur=1;
+function qa(c){var h='<div class="card"><h3>Step 1. Guiding questions</h3><p class="note">Talk about these in pairs first.</p><ol>'+c.guide.map(function(g){return '<li>'+E(g)+'</li>'}).join('')+'</ol><button class="btn" id="rel" type="button">Step 2. Release the analysis questions</button></div><div id="anl" hidden>';
+ c.an.forEach(function(a,i){h+='<div class="qa"><span class="lv">'+E(a[0])+'</span><p>'+(i+1)+'. '+E(a[1])+'</p><button class="btn alt mrb" type="button" data-i="'+i+'">Show model response</button><div class="mr" id="mr'+i+'" hidden>'+E(a[2])+'</div></div>'});
+ return h+'</div>'}
+function show(id){cur=id;history.replaceState(null,'','#c'+id);tabs();var c=CASES.filter(function(x){return x.id===id})[0];
+ $('case').innerHTML='<h2>Case '+c.id+': '+E(c.t)+'</h2>'+gc(c)+'<p>'+E(c.story)+'</p><div id="tool"></div>'+qa(c);
+ ({1:c1,2:c2,3:c3})[id](c);
+ $('rel').onclick=function(){$('anl').hidden=false;this.hidden=true;$('anl').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ document.querySelectorAll('.mrb').forEach(function(b){b.onclick=function(){var m=$('mr'+b.dataset.i);m.hidden=!m.hidden;b.textContent=m.hidden?'Show model response':'Hide model response'}});
+ $('case').insertAdjacentHTML('beforeend',refl(c));wire(c)}
+/* ---------- Case 1: ESP and the Deutsch relation ---------- */
+function c1(c){
+ $('tool').innerHTML='<div class="card"><h3>Try the Deutsch relation: η = 1 − exp(−wA/Q)</h3><p class="note">The design point: η = 99.0 % at flow Q, so wA/Q = −ln(0.01) = 4.605.</p><label class="lab" for="fq">Flue gas flow compared with design <output id="ofq"></output></label><input type="range" id="fq" min="60" max="160" step="5" value="125"><label class="lab" for="fa">Collecting plate area compared with design <output id="ofa"></output></label><input type="range" id="fa" min="60" max="160" step="5" value="100"></div><div class="res2" id="r1" aria-live="polite"></div><div class="bar" id="b1" role="img" aria-label="Collected and escaping dust"></div>';
+ function up(){var q=+$('fq').value/100,a=+$('fa').value/100,k=-Math.log(0.01),x=k*a/q,eta=1-Math.exp(-x),esc=(1-eta)*100;$('ofq').textContent=Math.round(q*100)+' %';$('ofa').textContent=Math.round(a*100)+' %';
+  $('r1').innerHTML='wA/Q = 4.605 × '+a.toFixed(2)+' ÷ '+q.toFixed(2)+' = <b>'+x.toFixed(3)+'</b> → η = <b>'+(eta*100).toFixed(1)+' %</b>. Dust leaving the chimney = <b>'+esc.toFixed(2)+' %</b> of the inlet dust, '+(esc/1).toFixed(1)+' times the design 1.0 %.'+(q>1&&a<q?' Area needed for 99 % at this flow: <b>'+Math.round(q*100)+' %</b> of the design area.':'');
+  $('b1').innerHTML='<span style="width:'+(eta*100)+'%;background:#14877c">collected '+(eta*100).toFixed(1)+' %</span><span style="width:'+Math.max(esc,0.1)+'%;background:#c43d52;min-width:0"></span>'}
+ $('fq').oninput=up;$('fa').oninput=up;up()}
+/* ---------- Case 2: the purge gate ---------- */
+function c2(c){
+ var P=['All pulverisers and feeders stopped','All HFO and LDO trip valves closed','All flame scanners read no flame','Air flow between 30 % and 40 % of full flow','Secondary air dampers in purge position','Furnace draft neither very high nor very low','Soot blowers retracted','MFT trip cause cleared and reset'];
+ $('tool').innerHTML='<div class="card pm"><h3>Purge permissives: tick each one that is met</h3><p class="note">Purge can start, and "Furnace Purge Complete" can appear, only when every permissive is met. Try to light the igniter with one missing.</p><div id="pl">'+P.map(function(p,i){return '<label><input type="checkbox" data-i="'+i+'"><span>'+E(p)+'</span></label>'}).join('')+'</div><p><span class="lamp" id="lp" style="background:#c43d52">Purge not allowed</span> <button class="btn" id="lt" type="button">🔥 Try to light the igniter</button></p><div class="res2" id="r2" aria-live="polite">Permissives met: 0 of 8.</div></div>';
+ function n(){return document.querySelectorAll('#pl input:checked').length}
+ function up(){var k=n();$('lp').textContent=k===8?'Purge allowed':'Purge not allowed';$('lp').style.background=k===8?'#14877c':'#c43d52';$('r2').innerHTML='Permissives met: <b>'+k+' of 8</b>.'}
+ document.querySelectorAll('#pl input').forEach(function(x){x.onchange=up});
+ $('lt').onclick=function(){var k=n();$('r2').innerHTML=k===8?'<b>All met.</b> Run the purge at 30 to 40 % air flow for the set time. When the Furnace Purge Complete signal comes, light the igniter first and then the main fuel.':'<b>Blocked.</b> '+(8-k)+' permissive(s) not met, so the FSSS will not allow a light-off. This is the gate the crew in the case did not have.'}}
+/* ---------- Case 3: decision table ---------- */
+function c3(c){
+ var T=[['Variable moisture or size','fb','Intense mixing in the bed keeps burning steady.'],['Steady, sized coal at small capacity','st','Simpler and cheaper, with a travelling bed that behaves well.'],['Need to capture SO₂ in the furnace','fb','Limestone in the bed captures SO₂ as calcium sulphate.'],['Many fines in the fuel','fb','Fines pack a stoker bed so air finds easy paths and carbon is left in the ash.'],['Wish for the lowest NOx','fb','A bed near 850 °C is too cool for much thermal NOx.']];
+ $('tool').innerHTML='<div class="card"><h3>Pick the preferred system for each fuel situation</h3>'+T.map(function(t,i){return '<p style="margin:10px 0 2px"><b>'+E(t[0])+'</b></p><button class="opt2" data-r="'+i+'" data-v="st">Stoker</button><button class="opt2" data-r="'+i+'" data-v="fb">Fluidised bed</button><div id="f'+i+'"></div>'}).join('')+'</div>';
+ document.querySelectorAll('.opt2').forEach(function(b){b.onclick=function(){var i=+b.dataset.r;document.querySelectorAll('.opt2[data-r="'+i+'"]').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');var ok=b.dataset.v===T[i][1];$('f'+i).innerHTML='<div class="fbk">'+(ok?'<b>Good choice.</b> ':'<b>Think again.</b> ')+E(T[i][2])+'</div>'}})}
+show(cur);
+})();
+</script></body></html>

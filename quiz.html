@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><title>Practice and game | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
-<script src="path1.js"></script><script src="quiz-data-diag.js"></script><script src="quiz-data-u1.js"></script><script src="quiz-data-u1b.js"></script></head><body><div id="top"></div><main id="main">
+<script src="path1.js"></script><script src="quiz-data-diag.js"></script><script src="quiz-data-u1.js"></script><script src="quiz-data-u1b.js"></script><script src="quiz-data-u2.js"></script><script src="path2.js"></script></head><body><div id="top"></div><main id="main">
 <h1>Practice and game</h1>
 <section id="setup" class="card">
 <p class="lede" style="margin-top:0">Pick a set and a mode. Wrong answers teach you: read the explanation.</p>
-<p><label for="set"><b>Set</b></label> <select id="set"><option value="diag">Starter quiz (check your basics)</option><option value="1">Unit I: Introduction (82 questions)</option></select></p>
-<div id="flt" hidden class="card" style="background:#f6f8fc"><p style="margin-top:0"><b>Unit I question bank</b> <span class="note" id="cov"></span></p>
+<p><label for="set"><b>Set</b></label> <select id="set"><option value="diag">Starter quiz (check your basics)</option><option value="1">Unit I: Introduction (82 questions)</option><option value="2">Unit II: Combustion System (40 questions)</option></select></p>
+<div id="flt" hidden class="card" style="background:#f6f8fc"><p style="margin-top:0"><b id="fltt">Unit I question bank</b> <span class="note" id="cov"></span></p>
 <p><label for="ses">Session</label> <select id="ses"></select> <label for="dif">Level</label> <select id="dif"><option value="0">Mixed</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Exam level</option></select> <label for="pat">Style</label> <select id="pat"><option value="">Any</option><option value="A">Part A style (2 marks)</option><option value="B">Part B style (13 marks)</option><option value="C">Part C style (case or design)</option><option value="N">Numerical</option><option value="AU">Anna University mix</option></select></p>
 <p class="note" style="margin:0">Anna University mix gives 4 Part A, 3 Part B, 2 numerical and 1 Part C style question, like a short mock paper.</p></div>
 <p><b>Mode</b><br><label><input type="radio" name="mode" value="practice" checked> Practice: 10 questions, no timer, instant explanation</label><br><label><input type="radio" name="mode" value="game"> Game: 10 questions, 20 seconds each, points and streak bonus</label></p>
@@ -25,23 +25,26 @@
 <script>
 (function(){
 var qs=new URLSearchParams(location.search),sel=document.getElementById('set');
-var p=qs.get('set');if(p==='u1'||p==='1')sel.value='1';else if(p==='diag')sel.value='diag';
+var p=qs.get('set');if(p==='u1'||p==='1')sel.value='1';else if(p==='u2'||p==='2')sel.value='2';else if(p==='diag')sel.value='diag';
 var hl=0,pool,cur=0,score=0,streak=0,ans=0,timer=null,left=20,game=false,Q=[],items=[],t0=0;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function $(i){return document.getElementById(i)}
 var bests=CME.rd('cme_best',{});function showBest(){var b=bests[sel.value];$('best').textContent=b?'Your best on this set: '+b+' points.':''}sel.onchange=showBest;showBest();
 $('go').onclick=start;$('again').onclick=function(){$('end').hidden=true;$('setup').hidden=false};
-var SES=SCHEDULE.filter(function(x){return x.u==='I'&&x.t==='Lecture'});
-function setFlt(){$('flt').hidden=sel.value==='diag'}
-sel.addEventListener('change',setFlt);setFlt();
+var SES=[];
+function setSes(){var ro=sel.value==='2'?'II':'I',un=sel.value==='2'?2:1;SES=SCHEDULE.filter(function(x){return x.u===ro&&x.t==='Lecture'});$('fltt').textContent='Unit '+ro+' question bank';
 $('ses').innerHTML='<option value="0">All sessions</option>'+SES.filter(function(x){return QDATA.some(function(q){return q.s===x.n})}).map(function(x){return '<option value="'+x.n+'">Session '+x.n+': '+CME.esc(x.topic.slice(0,48))+'</option>'}).join('');
-if(qs.get('ses')&&$('ses').querySelector('option[value="'+(+qs.get('ses'))+'"]')){sel.value='1';setFlt();$('ses').value=String(+qs.get('ses'))}
-(function(){var b=QDATA.filter(function(q){return q.p}),c={A:0,B:0,C:0,N:0};b.forEach(function(q){c[q.p]++});$('cov').textContent='('+b.length+' questions: Part A '+c.A+', Part B '+c.B+', Part C '+c.C+', numerical '+c.N+')'})();
+var bk=document.querySelector('#end a.btn.alt');if(bk){bk.href=un===2?'unit2.html':'unit1.html';bk.textContent='Back to Unit '+ro}
+covs()}
+function setFlt(){$('flt').hidden=sel.value==='diag';if(sel.value!=='diag')setSes()}
+sel.addEventListener('change',setFlt);
+if(qs.get('ses')){var sn=+qs.get('ses');if(sn>=14){sel.value='2'}else if(sn>=2){sel.value='1'}setFlt();if($('ses').querySelector('option[value="'+sn+'"]'))$('ses').value=String(sn)}else setFlt();
+function covs(){var un=sel.value==='2'?2:1;var b=QDATA.filter(function(q){return q.p&&q.u===un}),c={A:0,B:0,C:0,N:0};b.forEach(function(q){c[q.p]++});$('cov').textContent='('+b.length+' questions: Part A '+c.A+', Part B '+c.B+', Part C '+c.C+', numerical '+c.N+')'}
 function pickN(arr,n){return shuffle(arr).slice(0,n)}
 function start(){var u=sel.value==='diag'?0:+sel.value;pool=QDATA.filter(function(q){return q.u===u});
- if(u===1){var ss=+$('ses').value,dd=+$('dif').value,pp=$('pat').value;
+ if(u>=1){var ss=+$('ses').value,dd=+$('dif').value,pp=$('pat').value;
   if(ss||dd||pp)pool=pool.filter(function(q){return q.p&&(!ss||q.s===ss)&&(!dd||q.d===dd)&&(!pp||pp==='AU'||q.p===pp)});
-  if(pp==='AU'){var bank=QDATA.filter(function(q){return q.u===1&&q.p});var g=function(p){return bank.filter(function(q){return q.p===p})};
+  if(pp==='AU'){var bank=QDATA.filter(function(q){return q.u===u&&q.p});var g=function(p){return bank.filter(function(q){return q.p===p})};
    Q=shuffle(pickN(g('A'),4).concat(pickN(g('B'),3),pickN(g('N'),2),pickN(g('C'),1)))}
   else Q=shuffle(pool).slice(0,10);
   if(!Q.length){alert('No questions match this choice. Try Mixed level or All sessions.');return}}
