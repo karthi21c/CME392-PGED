@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><title>Key Answers | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="keyanswers.js"></script>
+<!doctype html><html lang="en"><head><title>Key Answers | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="keyanswers.js"></script><script src="keyanswers-u2.js"></script>
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:700 15px var(--body);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
 .qa{background:#fff;border:1px solid var(--rule);border-left:6px solid var(--c);border-radius:10px;padding:12px 16px;margin:10px 0}
@@ -9,35 +9,40 @@
 .hide{display:none}
 </style></head><body style="--c:#c98512;--t:#fbf0da"><div id="top"></div><main id="main">
 <h1>Key answers: what to write <span class="note tm" style="font-weight:400">Answer எழுதும் முறை</span></h1>
-<p class="lede">Learn how to write, not only what to know. For each session you get two 2-mark answers (Part A) and one 13-mark answer outline (Part B). <b>Try first, then look.</b></p>
-<div class="card"><b>How to use this page</b><ol style="margin:6px 0 0"><li>Pick a session.</li><li>Read the question and write your own answer in the box.</li><li>Press "Show model answer" and compare.</li><li>For the 13-mark answer, tick the key points you covered. You see your score of key points.</li></ol><p class="note" style="margin:6px 0 0">Your writing and ticks stay on this device. Tamil lines are marked "under review".</p></div>
+<p class="lede">Learn how to write, not only what to know. For each session you get two 2-mark answers (Part A) and one or more 13-mark answer outlines (Part B). <b>Try first, then look.</b></p>
+<div class="card"><b>How to use this page</b><ol style="margin:6px 0 0"><li>Pick a session.</li><li>Read the question and write your own answer in the box.</li><li>Press "Show model answer" and compare.</li><li>For the 13-mark answer, tick the key points you covered. You see your score of key points.</li></ol><p class="note" style="margin:6px 0 0">Your writing and ticks stay on this device. Thanglish lines for Unit II are drafts for faculty review.</p></div>
+<div class="tabs" id="units" role="group" aria-label="Unit"><button data-u="1">Unit I</button><button data-u="2">Unit II</button></div>
 <div class="tabs" id="tabs" role="group" aria-label="Session"></div>
 <h2 id="st"></h2>
 <section><h3><span class="mk">Part A</span> Two-mark answers</h3><div id="two"></div></section>
 <section><h3><span class="mk">Part B</span> Thirteen-mark answer</h3><div id="big"></div></section>
-<p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="quiz.html?set=1">🎮 Practice questions</a></p>
+<p><a class="btn alt" id="bk" href="unit1.html">← Back to Unit I</a><a class="btn alt" id="pq" href="quiz.html?set=1">🎮 Practice questions</a></p>
 </main><div id="foot"></div>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},E=CME.esc,K=window.KA,W=CME.rd('cme_ka',{});var cur=+(location.hash.replace('#s',''))||K[0].n;
+var $=function(i){return document.getElementById(i)},E=CME.esc,K=window.KA.concat(window.KA2||[]),W=CME.rd('cme_ka',{});var cur=+(location.hash.replace('#s',''))||K[0].n;
 function sv(){CME.wr('cme_ka',W)}
-$('tabs').innerHTML=K.map(function(k){return '<button data-n="'+k.n+'">Session '+k.n+'</button>'}).join('');
-document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){go(+b.dataset.n)}});
-function go(n){cur=n;history.replaceState(null,'','#s'+n);document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===n)});
+function un(n){return n>=14?2:1}
+function tabs(u){$('tabs').innerHTML=K.filter(function(k){return un(k.n)===u}).map(function(k){return '<button data-n="'+k.n+'">Session '+k.n+'</button>'}).join('');
+ document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){go(+b.dataset.n)}});
+ document.querySelectorAll('#units button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.u===u);b.onclick=function(){go(K.filter(function(k){return un(k.n)===+b.dataset.u})[0].n)}});
+ $('bk').href='unit'+u+'.html';$('bk').textContent='\u2190 Back to Unit '+(u===1?'I':'II');$('pq').href='quiz.html?set='+u}
+function go(n){var u=un(n);if(!$('tabs').firstChild||un(cur)!==u||!document.querySelector('#tabs button[data-n="'+n+'"]'))tabs(u);cur=n;history.replaceState(null,'','#s'+n);document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===n)});
  var k=K.filter(function(x){return x.n===n})[0];$('st').textContent='Session '+n+': '+k.topic;
  $('two').innerHTML=k.two.map(function(t,i){var id=n+'a'+i;return '<div class="qa"><p class="q">'+E(t.q)+'</p><textarea class="try" rows="2" data-k="'+id+'" placeholder="Write your answer here" aria-label="Your answer">'+E(W[id]||'')+'</textarea><button class="btn alt show" style="padding:6px 14px">Show model answer</button><div class="hide"><div class="ans"><b>Write:</b> '+E(t.a)+'</div><div class="ans ta"><b>Thanglish:</b> '+E(t.ta)+'</div></div></div>'}).join('');
- var b=k.b,id=n+'b';
- var h='<div class="qa"><p class="q"><span class="mk">13</span> '+E(b.q)+'</p><textarea class="try" rows="5" data-k="'+id+'" placeholder="Write your outline here: headings and key points" aria-label="Your outline">'+E(W[id]||'')+'</textarea><button class="btn alt show" style="padding:6px 14px">Show model outline</button><div class="hide">';
+ var bs=k.bs||[k.b],h='';
+ bs.forEach(function(b,bi){var id=n+(bi?'b'+bi:'b'),pre=n+(bi?'x'+bi:'');
+ h+='<div class="qa"><p class="q"><span class="mk">13</span> '+E(b.q)+'</p><textarea class="try" rows="5" data-k="'+id+'" placeholder="Write your outline here: headings and key points" aria-label="Your outline">'+E(W[id]||'')+'</textarea><button class="btn alt show" style="padding:6px 14px">Show model outline</button><div class="hide">';
  h+='<div class="ans"><b>Draw:</b> '+E(b.diagram)+'</div>';
  b.parts.forEach(function(p){h+='<div class="part"><h4>'+E(p.h)+' <span class="note">(about '+p.m+' marks)</span></h4><ul>'+p.pts.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul></div>'});
  h+='<div class="ans"><b>Closing line:</b> '+E(b.close)+'</div>';
- if(b.sim)h+='<p><a class="btn" href="sim1.html">🧪 Check these states in the simulation</a></p>';
+ if(b.sim)h+='<p><a class="btn" href="sim1.html">\uD83E\uDDEA Check these states in the simulation</a></p>';
  h+='<div class="ans ta"><b>Thanglish:</b> '+E(b.ta)+'</div>';
- h+='<div class="chk card"><b>Self-check: which key points did you cover?</b>'+b.key.map(function(x,i){var kid=n+'k'+i;return '<label><input type="checkbox" data-c="'+kid+'"'+(W[kid]?' checked':'')+'> '+E(x)+'</label>'}).join('')+'<p><b id="sc"></b></p></div></div></div>';
+ h+='<div class="chk card"><b>Self-check: which key points did you cover?</b>'+b.key.map(function(x,i){var kid=n+'k'+(bi?bi+'_':'')+i;return '<label><input type="checkbox" data-c="'+kid+'"'+(W[kid]?' checked':'')+'> '+E(x)+'</label>'}).join('')+'<p><b class="sc"></b></p></div></div></div>'});
  $('big').innerHTML=h;
  document.querySelectorAll('.show').forEach(function(bt){bt.onclick=function(){var d=bt.nextElementSibling;var o=d.classList.toggle('hide');bt.textContent=o?bt.textContent.replace('Hide','Show'):bt.textContent.replace('Show','Hide')}});
  document.querySelectorAll('textarea[data-k]').forEach(function(t){t.oninput=function(){W[t.dataset.k]=t.value;sv()}});
- function sc(){var c=document.querySelectorAll('input[data-c]'),m=0;c.forEach(function(x){if(x.checked)m++});$('sc').textContent='You covered '+m+' of '+c.length+' key points.'+(m===c.length?' Excellent. 🎉':m>=c.length-2?' Good. Add the missing points next time.':' Read the model outline again and try once more.')}
+ function sc(){document.querySelectorAll('#big .chk').forEach(function(box){var c=box.querySelectorAll('input[data-c]'),m=0;c.forEach(function(x){if(x.checked)m++});box.querySelector('.sc').textContent='You covered '+m+' of '+c.length+' key points.'+(m===c.length?' Excellent. \uD83C\uDF89':m>=c.length-2?' Good. Add the missing points next time.':' Read the model outline again and try once more.')})}
  document.querySelectorAll('input[data-c]').forEach(function(x){x.onchange=function(){if(x.checked)W[x.dataset.c]=1;else delete W[x.dataset.c];sv();sc()}});sc()}
 go(cur);
 })();
