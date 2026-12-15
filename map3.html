@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><title>Unit III Concept Map | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+.panel{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px 18px;margin:12px 0}.panel h3{margin:0 0 6px}.panel .ta{color:var(--ink2)}.panel label{font-weight:700}.panel.empty{border-style:dashed;color:var(--ink2)}
+.panel .think{background:#e0f3f1;border-radius:8px;padding:8px 12px;margin:8px 0}.tagS{display:inline-block;background:#fff3dc;border:1px solid #c98a00;border-radius:999px;padding:0 8px;font-size:13px;font-weight:700;color:#7a5200;margin-left:6px}
+.pbar{background:var(--rule);border-radius:999px;height:12px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.rad svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}.rad .nd{cursor:pointer}.rad .nd circle{fill:#fff;stroke-width:3}.rad .nd.got circle{fill:#e6f3ea}.rad .nd text{font:700 15px var(--body);fill:#14213d;pointer-events:none}.rad .nd:focus{outline:none}.rad .nd:focus circle{stroke:#1d6fe0;stroke-width:5}.rad .list{display:none}
+.sp{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}.sp button{flex:1 1 130px;min-width:120px;text-align:left;border:2px solid var(--f);border-left-width:9px;background:#fff;border-radius:10px;padding:8px 10px;font:700 16px var(--body);color:var(--ink);cursor:pointer}
+.sp button small{display:block;font-weight:700;font-size:12px;color:var(--f);text-transform:uppercase;letter-spacing:.04em}.sp button[aria-pressed=true]{background:#eef3fb;box-shadow:0 0 0 3px #1d6fe0 inset}.sp button.got{background:#e6f3ea}
+.sp .ar{align-self:center;font-size:24px;color:#555;animation:nud 1.4s ease-in-out infinite}@keyframes nud{50%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.sp .ar{animation:none}}
+@media(max-width:760px){.rad svg{display:none}.rad .list{display:block}.sp{flex-direction:column}.sp button{flex:0 0 auto;width:100%}.sp .ar{transform:rotate(90deg);animation:none;align-self:center;line-height:1}}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.leg span{border-left:8px solid var(--f);background:#fff;border-radius:6px;padding:3px 10px;font-weight:700;font-size:14px;border:1px solid var(--rule);border-left:8px solid var(--f)}
+.lbl{font-weight:700;margin:14px 0 2px}
+</style><body style="--c:#6a4c93;--t:#efe9f6"><div id="top"></div><main id="main">
+</head><body style="--c:#6a4c93;--t:#efe9f6"><div id="top"></div><main id="main">
+<h1>Unit III Concept Map <span class="note tm" style="font-weight:400">Steam Generators and Accessories: concept map</span></h1>
+<p class="lede">Steam is made in the boiler, the flue gas gives its heat to the accessories, feed water comes back through its own path, and the exhaust steam is condensed. Tap any box, read the key idea, answer the Think question, and tick "I got it". Your ticks stay on this device.</p>
+<p><a class="btn alt" href="unit3.html">← Back to Unit III</a><a class="btn alt" href="quiz.html?set=3">🎮 Practice and game</a><a class="btn alt" href="animations3.html">🎬 Animations</a><a class="btn alt" href="map2.html">Unit II combustion map</a></p>
+<div class="card"><b>Your map progress:</b> <span id="mp"></span><div class="pbar" aria-hidden="true"><i id="mpb"></i></div></div>
+<div class="leg" id="leg"></div>
+<section class="blk" id="overview"><h2>1. The whole unit on one page</h2><p class="note">Ten ideas around one centre. Start at the top and go clockwise.</p><div class="rad" id="rad-o"></div><div class="panel empty" id="p-o" aria-live="polite">Tap a circle (or a button on a phone).</div></section>
+<section class="blk" id="boilers"><h2>2. The boiler family: from the shell to supercritical</h2><p class="note">Follow the chain from the simplest boiler to the most advanced.</p><div class="sp" id="sp-b"></div><div class="panel empty" id="p-b" aria-live="polite">Tap a box in the chain.</div></section>
+<section class="blk" id="flow"><h2>2b. Follow the flow: flue gas, and feed water and steam</h2><p class="note">Two paths run through every boiler house. The gas path gives heat away. The water path brings the water back to the drum.</p>
+<div class="lbl">Flue gas path</div><div class="sp" id="sp-g"></div><div class="lbl">Water and steam path</div><div class="sp" id="sp-w"></div><div class="panel empty" id="p-f" aria-live="polite">Tap a box in a chain.</div></section>
+<section class="blk" id="draught"><h2>3. Draught: how the gas is made to flow</h2><p class="note">From the chimney alone to fans, and then to the height calculation.</p><div class="sp" id="sp-d"></div><div class="panel empty" id="p-d" aria-live="polite">Tap a box in the chain.</div></section>
+<section class="blk"><h2>Reflect</h2><div class="card"><p>Choose one boiler from the family map. Say what steam it can give, what makes it suitable for that duty, and one accessory that would raise its efficiency.</p><label for="refl"><b>Write two or three lines in your own words</b></label><textarea id="refl" rows="4" style="width:100%;max-width:100%" placeholder="Saved on this device only"></textarea></div></section></main><footer id="foot"></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},G=CME.rd('cme_map3',{});
+var FM={b:['#6a4c93','Boiler type'],c:['#2e7bd6','Circulation'],h:['#e0643c','Heat recovery'],w:['#14877c','Feed water'],d:['#a06b00','Draught'],k:['#c43d52','Condensing'],f:['#2f7d46','Fluidised bed']};
+/* node: key, kind, icon, title, explanation, Thanglish, Think, S?, link[text,href] */
+var O=[
+['cls','b','🗂️','Classification','Boilers are classified by tube arrangement (fire tube or water tube), by circulation (natural or forced), by use, by firing and by pressure.','Boiler-ஐ tube அமைப்பு, circulation, pressure படி வகைப்படுத்துவோம்.','Which two classes are based on where the hot gas and water are?',0,['Boiler family','#boilers']],
+['ft','b','🔥','Fire tube boiler','Hot gas passes inside the tubes and water surrounds them in the shell. It is compact and low cost, but the large water volume raises steam slowly and limits the pressure. Examples: Cochran, Lancashire, locomotive.','Gas tube உள்ளே, தண்ணீர் வெளியே.','Where is the water in this boiler?',0,['Boiler family','#boilers']],
+['wt','b','💧','Water tube boiler','Water flows inside the tubes and hot gas passes outside them. It suits high pressure and large capacity and raises steam quickly. Example: Babcock and Wilcox.','Water tube உள்ளே, gas வெளியே.','Why can this type reach higher pressure?',0,['Boiler family','#boilers']],
+['hp','c','⬆️','High pressure boilers','Forced circulation (La Mont) uses a pump. Once-through (Benson) has no drum. Loeffler, Schmidt-Hartmann and Velox are other special designs. Supercritical operation is above 22.06 MPa.','High pressure boiler-ல் pump உதவும்.','What does the pump do in a La Mont boiler?',0,['Boiler family','#boilers']],
+['fbc','f','🫧','Fluidised bed and CFB','Air blown up through the bed makes the fuel and sand act like a boiling liquid at about 850 °C. Limestone captures SO₂ and the low temperature limits NOₓ. In a CFB the solids are caught in a cyclone and returned.','Bed கொதிக்கும் திரவம் போல.','Why is 850 °C good for emissions?',0,['Fluidised bed animation','animations3.html#fbc']],
+['dr','d','🌬️','Draught','Draught is the small pressure difference that moves air and gas through the boiler. It can be natural (chimney) or mechanical (forced, induced or balanced).','Draught என்பது gas நகர்த்தும் அழுத்த வேறுபாடு.','Which draught uses a fan at the chimney base?',0,['Draught map','#draught']],
+['acc','h','♨️','Superheater, economiser, air heater','These take heat from the flue gas. The superheater dries and heats the steam, the economiser heats feed water, and the air heater warms the combustion air.','Flue gas heat-ஐ மூன்று இடத்தில் எடுப்போம்.','Which accessory heats the feed water?',0,['Flow map','#flow']],
+['fw','w','🚰','Feed water equipment','The deaerator removes dissolved gas, feed heaters raise the water temperature, the feed pump forces water into the boiler, and the feed water control keeps the drum level steady. The injector and air ejector are other devices.','Feed water பாதை: heater, deaerator, pump.','What does the feed pump do?',0,['Flow map','#flow']],
+['cn','k','🧊','Condenser','The condenser turns exhaust steam into water at low pressure. A jet condenser mixes steam and water, a surface condenser keeps them apart. Q = m hfg.','Condenser exhaust steam-ஐ நீராக்கும்.','Why is a surface condenser used in a power plant?',0,['Condenser animation','animations3.html#condenser']],
+['ct','k','🗼','Cooling tower','The cooling tower cools the condenser water by letting some of it evaporate into the air, so the water can be used again.','Cooling tower நீரை ஆவியாக்கி குளிர்விக்கும்.','Which two kinds of draught are used in cooling towers?',0,['Cooling tower animation','animations3.html#tower']]];
+var BF=[
+['b1','b','🗂️','Classification','Start with the duty: how much steam, at what pressure, from what fuel.','Duty-ஐ முதலில் பார்.','What three facts do you need before choosing?',0,0],
+['b2','b','🔥','Fire tube','Hot gas inside the tubes. Compact, low cost, slow to raise steam, limited pressure.','Gas tube உள்ளே.','What is the limit of this type?',0,0],
+['b3','b','💧','Water tube','Water inside the tubes. High pressure, large capacity, quick steam raising.','Water tube உள்ளே.','Why is steam raised quickly?',0,0],
+['b4','c','🔄','Natural and forced circulation','In natural circulation the density difference between hot water in the riser and cooler water in the downcomer drives the flow. In forced circulation a pump drives it, which allows free tube arrangement and higher pressure.','Natural: density வேறுபாடு. Forced: pump.','What drives natural circulation?',0,0],
+['b5','c','⚙️','La Mont','A forced-circulation boiler. A pump circulates the water through the evaporator tubes, so it can be arranged freely. Older La Mont units reached about 50 t/h.','La Mont-ல் pump சுற்றவைக்கும்.','Which part gives it the name forced circulation?',0,0],
+['b6','c','➡️','Benson (once-through)','Water goes in at one end and superheated steam comes out at the other, with no drum. It can work at supercritical pressure and large units exceed 1000 t/h.','Benson-ல் drum இல்லை.','Why can it work above the critical pressure?',0,0],
+['b7','c','🔁','Loeffler and Schmidt-Hartmann','In the Loeffler boiler, superheated steam from the superheater is used to evaporate the feed water in a drum, so the water does not touch the hot tubes. In the Schmidt-Hartmann boiler a closed high-pressure circuit heats the water of a lower-pressure circuit.','Steam மூலம் heat transfer.','What carries the heat to the water in a Loeffler boiler?',0,0],
+['b8','c','🚀','Velox and supercharged','The Velox boiler burns fuel under pressure and the gas leaves at high velocity, which gives a very high heat release in a small furnace. The gas then drives a gas turbine that runs the air compressor. The operating pressure is about 8.2 MPa (84 kgf/cm²).','Velox: pressure-ல் எரிப்பு.','Why is a Velox furnace small?',0,0],
+['b9','c','🔝','Supercritical','Above the critical pressure of 22.06 MPa (critical temperature 374 °C) there is no boiling: water changes smoothly into steam, so a once-through design is used.','22.06 MPa-க்கு மேல் boiling இல்லை.','What is the critical pressure of water?',0,0]];
+var GP=[
+['g1','h','🔥','Furnace','Fuel burns here and the water walls absorb radiant heat.','Furnace-ல் எரிப்பு.','Which heat transfer mode dominates here?',0,0],
+['g2','h','♨️','Superheater','Steam from the drum is heated above its saturation temperature. Radiant types sit in the furnace and convection types in the gas path.','Superheater steam-ஐ சூடாக்கும்.','Does the superheater add heat to water or to steam?',0,0],
+['g3','h','💧','Economiser','Feed water is heated by the flue gas before it enters the drum, which saves fuel.','Economiser feed water-ஐ சூடாக்கும்.','Where is the economiser placed in the gas path?',0,0],
+['g4','h','🌡️','Air heater','The combustion air is heated by the flue gas, which helps ignition and raises efficiency.','Air heater air-ஐ சூடாக்கும்.','Why is hot air useful for burning coal?',0,0],
+['g5','d','🌀','ID fan and chimney','The induced draught fan draws the cooled gas out and the chimney discharges it high up.','ID fan gas-ஐ இழுக்கும்.','Which part spreads the gas high above the ground?',0,0]];
+var WP=[
+['w1','k','🧊','Condenser','Exhaust steam condenses into water at low pressure.','Condensate இங்கே உருவாகும்.','What pump takes the water out?',0,0],
+['w2','w','🌡️','Feed heaters','Steam bled from the turbine heats the feed water in stages, which raises the cycle efficiency.','Bled steam feed water-ஐ சூடாக்கும்.','Where does the heating steam come from?',0,0],
+['w3','w','🫧','Deaerator','The deaerator removes dissolved oxygen and other gases by heating the water with steam. Gas in the water would corrode the boiler tubes.','Deaerator gas-ஐ நீக்கும்.','Why must dissolved gas be removed?',0,0],
+['w4','w','⏫','Feed pump','The feed pump raises the pressure of the water above the boiler pressure.','Feed pump அழுத்தம் கூட்டும்.','Why must its pressure exceed the boiler pressure?',0,0],
+['w5','w','🎚️','Feed water control','The control keeps the drum level steady by matching the feed flow to the steam flow.','Drum level-ஐ நிலையாக வைக்கும்.','What does the controller measure?',0,0]];
+var DR=[
+['d1','d','🏭','Natural draught','The chimney draws air because hot gas inside is lighter than the cold air outside. It needs no power but is weak and varies with weather.','Chimney இயற்கையாக இழுக்கும்.','What makes the gas rise in a chimney?',0,0],
+['d2','d','⬇️','Forced draught','A fan at the inlet pushes air through the furnace and the furnace stays above atmospheric pressure.','FD fan air-ஐ தள்ளும்.','Where is the FD fan placed?',0,0],
+['d3','d','⬆️','Induced draught','A fan at the chimney base draws the gas out and the furnace stays below atmospheric pressure.','ID fan gas-ஐ இழுக்கும்.','Where is the pressure lower than outside?',0,0],
+['d4','d','⚖️','Balanced draught','Both a forced and an induced fan are used, and the furnace pressure is kept slightly below atmospheric.','இரண்டு fan; furnace pressure சற்று குறைவு.','Why use two fans?',0,0],
+['d5','d','📏','Chimney height','The draught h = 353 H [1/Ta − (m+1)/(m Tg)] mm of water, with temperatures in kelvin. 1 mm of water is 9.81 Pa.','H அதிகம் → draught அதிகம்.','What happens to h if the gas gets cooler?',0,['Draught case','cases3.html#c2']]];
+var ALL=O.concat(BF,GP,WP,DR),ids={};ALL.forEach(function(n){ids[n[0]]=n});
+
+function save(){CME.wr('cme_map3',G)}
+function prog(){var n=0;ALL.forEach(function(x){if(G[x[0]])n++});$('mp').textContent=n+' of '+ALL.length+' boxes marked "I got it"';$('mpb').style.width=(100*n/ALL.length)+'%'}
+$('leg').innerHTML=Object.keys(FM).map(function(k){return '<span style="--f:'+FM[k][0]+'">'+FM[k][1]+'</span>'}).join('');
+function panel(pid,x){var q=$(pid),c=FM[x[1]][0],lk=x[8];
+ q.className='panel';q.style.borderColor=c;
+ q.innerHTML='<h3>'+x[2]+' '+CME.esc(x[3])+(x[7]?'<span class="tagS">(S) supporting</span>':'')+'</h3><p>'+CME.esc(x[4])+'</p><p class="ta">'+CME.esc(x[5])+'</p><div class="think"><b>Think:</b> '+CME.esc(x[6])+'</div>'+(lk?'<p><a class="btn alt" href="'+lk[1]+'">'+CME.esc(lk[0])+'</a></p>':'')+'<p><label><input type="checkbox" id="gk"'+(G[x[0]]?' checked':'')+'> I got it</label></p>';
+ $('gk').onchange=function(){if(this.checked)G[x[0]]=1;else delete G[x[0]];save();prog();paint()}}
+var PID={o:'p-o',f:'p-f',a:'p-f',s:'p-s',t:'p-s'};
+function chain(el,arr,pid,fold){var h='';arr.forEach(function(x,i){h+=(i&&!fold?'<span class="ar" aria-hidden="true">→</span>':'')+'<button type="button" style="--f:'+FM[x[1]][0]+'" data-k="'+x[0]+'" class="'+(G[x[0]]?'got':'')+'"><small>'+FM[x[1]][1]+(x[7]?' (S)':'')+'</small>'+x[2]+' '+CME.esc(x[3])+(G[x[0]]?' ✅':'')+'</button>'});
+ $(el).innerHTML=h;$(el).querySelectorAll('button').forEach(function(b){b.onclick=function(){open_(b.dataset.k,pid,$(el))}})}
+function open_(k,pid,scope){var x=ids[k];if(!x)return;document.querySelectorAll('.sp button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});panel(pid,x)}
+function radial(){var W=640,H=470,cx=W/2,cy=H/2,R=170,s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Unit III overview">',l='<div class="list">',n=O.length;
+ O.forEach(function(it,i){var a=-Math.PI/2+i*2*Math.PI/n,x=cx+R*1.32*Math.cos(a),y=cy+R*Math.sin(a);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="'+FM[it[1]][0]+'" stroke-width="4"/>'});
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="62" fill="#6a4c93"/><text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" fill="#fff" style="font:700 16px var(--body)">Steam</text><text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" fill="#fff" style="font:700 16px var(--body)">Generators</text>';
+ O.forEach(function(it,i){var a=-Math.PI/2+i*2*Math.PI/n,x=cx+R*1.32*Math.cos(a),y=cy+R*Math.sin(a),sh=it[3].split(' ');var lab=sh.length>1?sh[0]+' '+sh[1]:sh[0];if(lab.length>13)lab=sh[0];
+  s+='<g class="nd'+(G[it[0]]?' got':'')+'" tabindex="0" role="button" data-k="'+it[0]+'"><circle cx="'+x+'" cy="'+y+'" r="46" stroke="'+FM[it[1]][0]+'"/><text x="'+x+'" y="'+(y-6)+'" text-anchor="middle" style="font-size:22px">'+it[2]+'</text><text x="'+x+'" y="'+(y+16)+'" text-anchor="middle">'+CME.esc(lab)+'</text></g>';
+  l+='<button type="button" data-k="'+it[0]+'" style="display:block;width:100%;text-align:left;border:2px solid '+FM[it[1]][0]+';background:#fff;border-radius:8px;padding:9px 12px;margin:4px 0;font:700 16px var(--body);cursor:pointer">'+it[2]+' '+CME.esc(it[3])+(G[it[0]]?' ✅':'')+'</button>'});
+ $('rad-o').innerHTML=s+'</svg>'+l+'</div>';
+ $('rad-o').querySelectorAll('[data-k]').forEach(function(n){var go=function(){panel('p-o',ids[n.dataset.k])};n.onclick=go;n.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
+function paint(){radial();chain('sp-b',BF,'p-b');chain('sp-g',GP,'p-f');chain('sp-w',WP,'p-f');chain('sp-d',DR,'p-d')}
+paint();prog();$('refl').value=CME.rd('cme_map3_r','');$('refl').oninput=function(){CME.wr('cme_map3_r',$('refl').value)};
+var h=location.hash.slice(1);if(ids[h]){var X=ids[h],pid=O.indexOf(X)>=0?'p-o':BF.indexOf(X)>=0?'p-b':(GP.indexOf(X)>=0||WP.indexOf(X)>=0)?'p-f':'p-d';panel(pid,ids[h]);$(pid).scrollIntoView()}
+})();
+</script></body></html>

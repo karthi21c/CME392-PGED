@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><title>Unit III Revision Sheet | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+@page{size:A4;margin:9mm}
+.sheet{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px 16px}
+.sheet h2{margin:0 0 4px;font-size:22px}.sheet .sub{margin:0 0 8px;color:var(--ink2);font-size:14px}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.bx{border:1px solid var(--rule);border-left:5px solid var(--c);border-radius:8px;padding:6px 10px;font-size:14.5px;line-height:1.4}.bx h3{margin:0 0 2px;font-size:15.5px;color:var(--c)}.bx p{margin:2px 0}
+.bx.f{--c:#c43d52}.bx.i{--c:#14877c}.bx.e{--c:#c98512}.bx.p{--c:#1f3864}
+.fm{font-family:Georgia,'Times New Roman',serif;font-size:14.5px}
+.chk label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--rule)}.chk input{margin-top:5px;transform:scale(1.3)}
+.pbar{background:var(--rule);border-radius:999px;height:12px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.tl{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:8px 0}.tl div{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font-size:15px}.tl b{color:var(--navy)}
+@media print{
+ body{font-size:10pt;background:#fff}.kb,.nav,#top,#foot,.noprint,.chk,footer{display:none!important}
+ main{max-width:none;padding:0}h1{font-size:16pt;margin:0 0 4px}
+ .sheet{border:1.5px solid #1f3864;padding:6px 8px;border-radius:0;page-break-inside:avoid}.sheet h2{font-size:14pt}
+ .cols{grid-template-columns:1fr 1fr;gap:7px}.bx{font-size:10pt;line-height:1.3;padding:5px 8px;break-inside:avoid;border-left-width:3px}.bx h3{font-size:10.6pt}.fm{font-size:10pt}
+ .tl{grid-template-columns:repeat(4,1fr);gap:3px}.tl div{font-size:7.8pt;padding:2px 5px}
+ .sheet .sub{font-size:9.5pt;margin:0 0 6px}
+}
+</style></head><body style="--c:#6a4c93;--t:#efe9f6"><div id="top"></div><main id="main">
+<h1 class="noprint">Unit III Revision Sheet <span class="note tm" style="font-weight:400">Revision தாள்</span></h1>
+<p class="lede noprint" id="when"></p>
+<p class="noprint"><button class="btn" onclick="window.print()">🖨️ Print the sheet (A4, one page)</button><a class="btn alt" href="unit3.html">← Back to Unit III</a></p>
+
+<div class="sheet" id="sheet">
+<h2>CME392 Power Generation Equipment Design: Unit III at a glance</h2>
+<p class="sub">KCET Cuddalore · Anna University R2021 · Formulas marked (S) are supporting content, not from the teacher's slides. SI units throughout.</p>
+<div class="cols">
+<div class="bx i"><h3>Classification</h3><p>By tube arrangement (fire tube, water tube), circulation (natural, forced), use, firing and pressure.</p></div>
+<div class="bx f"><h3>Fire tube</h3><p>Hot gas inside the tubes, water in the shell. Compact and low cost, but slow to raise steam and limited in pressure. Examples: Cochran, Lancashire, locomotive.</p></div>
+<div class="bx i"><h3>Water tube</h3><p>Water inside the tubes, gas outside. High pressure, large capacity, quick steam raising. Example: Babcock and Wilcox.</p></div>
+<div class="bx e"><h3>Circulation</h3><p>Natural: density difference between downcomer and riser. Forced: a pump drives the flow (La Mont, up to about 50 t/h in older units).</p></div>
+<div class="bx e"><h3>High pressure boilers</h3><p>Benson: once-through, no drum, large units above 1000 t/h. Loeffler and Schmidt-Hartmann: steam-heated evaporation. Velox: supercharged, about 8.2 MPa (84 kgf/cm²).</p></div>
+<div class="bx f"><h3>Supercritical</h3><p>Above 22.06 MPa (critical temperature 374 °C) water turns to steam without boiling. A once-through design is used.</p></div>
+<div class="bx i"><h3>Fluidised bed and CFB</h3><p>Bed at about 850 °C. Limestone captures SO₂, low temperature limits NOₓ. In a CFB the solids are caught in a cyclone and returned.</p></div>
+<div class="bx p"><h3>Draught types</h3><p>Natural (chimney), forced (FD fan), induced (ID fan), balanced (both). Balanced keeps the furnace slightly below atmospheric.</p></div>
+<div class="bx f"><h3>Natural draught</h3><p><span class="fm">h = 353 H [1/Ta − (m+1)/(m Tg)] mm of water</span>, T in kelvin. 1 mm of water = 9.81 Pa. Cooler gas gives less draught.</p></div>
+<div class="bx i"><h3>Gas path accessories</h3><p>Superheater (heats steam), economiser (heats feed water), air heater (heats air). All take heat from the flue gas.</p></div>
+<div class="bx i"><h3>Feed water equipment</h3><p>Deaerator, feed heaters, air ejector, feed pump, injector and feed water control. The control keeps the drum level steady.</p></div>
+<div class="bx f"><h3>Condenser</h3><p><span class="fm">Q = m hfg</span>; water flow <span class="fm">m_w = Q ÷ (cp Δt)</span>. Surface area <span class="fm">A = Q ÷ (U × LMTD)</span> with U in kW/m²K (for the sample, U = 2.8).</p></div>
+<div class="bx e"><h3>Jet condenser</h3><p><span class="fm">m_w/m_s = (hs − cp t2) ÷ (cp (t2 − t1))</span>. Vacuum efficiency = actual vacuum ÷ ideal vacuum.</p></div>
+<div class="bx e"><h3>Cooling tower</h3><p>Water is cooled mainly by evaporation. Natural or mechanical draught; range and approach describe its duty.</p></div>
+<div class="bx p"><h3>Links to Units I and II</h3><p>Unit II fuel and air feed this boiler. The flue gas then runs through the accessories to the chimney, and the exhaust steam from the Unit I turbine returns here through the condenser.</p></div>
+<div class="bx e"><h3>Check yourself</h3><p>Why can a water tube boiler give higher pressure? Why does cooler flue gas weaken a chimney? What happens to condenser pressure when the cooling water is warmer?</p></div>
+</div></div>
+
+<section class="noprint" style="margin-top:20px"><h2>My last 24 hours checklist</h2>
+<div class="card chk"><div class="pbar" aria-hidden="true"><i id="pb"></i></div><p id="pt" style="margin:6px 0"></p><div id="cl"></div></div></section>
+<p class="note noprint">Print this sheet, or save it as a PDF from your phone's print menu.</p>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var sl=SCHEDULE.filter(function(x){return x.n===36})[0];
+$('when').textContent=sl?'Slip Test 3 on '+CME.fmt(sl.d)+' covers the fundamentals of Unit III. Use this page the evening before.':'Use this page the evening before your test.';
+var L=[['Open the Unit III concept map and trace the gas path and the water path with your finger','map3.html'],['Say the formulas aloud, then close the sheet and write them from memory',''],['Play a Unit III practice round','quiz.html?set=3'],['Redo one draught problem and one condenser problem with your own numbers','apply3.html'],['Watch the boiler and condenser animations','animations3.html'],['Read the three cases and write your reflections','cases3.html']];
+var D=CME.rd('cme_rev3',{});
+$('cl').innerHTML=L.map(function(x,i){return '<label><input type="checkbox" data-i="'+i+'"'+(D[i]?' checked':'')+'><span>'+CME.esc(x[0])+(x[1]?' <a href="'+x[1]+'">Open</a>':'')+'</span></label>'}).join('');
+function up(){var n=Object.keys(D).length;$('pb').style.width=Math.round(100*n/L.length)+'%';$('pt').textContent=n+' of '+L.length+' done'+(n===L.length?'. You are ready. 🎉':'')}
+document.querySelectorAll('#cl input').forEach(function(c){c.onchange=function(){if(c.checked)D[c.dataset.i]=1;else delete D[c.dataset.i];CME.wr('cme_rev3',D);up()}});up();
+})();
+</script></body></html>

@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><title>Unit III Cases | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:700 15px var(--body);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}.tabs button.dn::after{content:" ✓"}
+.lab{font-weight:700;display:block;margin-top:12px}.lab output{float:right;color:var(--navy)}input[type=range]{width:100%}
+.tw table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}.tw th,.tw td{border:1px solid var(--rule);padding:6px 8px;text-align:center}.tw th{background:#eef3fb}.tw td:first-child,.tw th:first-child{text-align:left}
+.res2{background:#eef7f0;border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px;margin:10px 0}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--rule);margin:6px 0}.bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.opt2{display:block;width:100%;text-align:left;border:2px solid var(--rule);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:16px var(--body);cursor:pointer}.opt2.sel{border-color:var(--navy);background:#eef3fb}
+.fbk{background:#fff8e6;border-left:5px solid var(--gold);border-radius:8px;padding:8px 12px;margin:8px 0}
+.assume{background:#fff4d6;border:1px solid #c98512;border-radius:8px;padding:6px 10px;font-size:15px;margin:8px 0}
+.qa{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:8px 12px;margin:8px 0}.qa .lv{font-size:13px;color:var(--ink2);font-weight:700}.qa .mr{background:#eef7f0;border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px;margin:8px 0}.pm label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--rule)}.pm input{margin-top:5px;transform:scale(1.3)}.lamp{display:inline-block;padding:6px 14px;border-radius:999px;color:#fff;font-weight:700}
+</style></head><body style="--c:#6a4c93;--t:#efe9f6"><div id="top"></div><main id="main">
+<h1>Unit III Cases <span class="note tm" style="font-weight:400">Case study-கள்</span></h1>
+<p class="lede">Three cases on choosing a boiler, a draught complaint and a condenser that lost its vacuum. Each starts with a Why, gives you guiding questions first, then analysis questions, and ends with a reflection.</p>
+<p><a class="btn alt" href="quiz.html?set=3">🎮 Unit III practice</a><a class="btn alt" href="revise3.html">📝 Revision sheet</a></p>
+<div class="assume"><b>Learning cases.</b> The situations are inspired by real plants but the figures are illustrative. Use real plant data when you visit a plant or read a published report.</div>
+<div class="tabs" id="tabs" role="group" aria-label="Case"></div>
+<div id="case"></div>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},E=CME.esc,DONE=CME.rd('cme_cases3',{}),R=CME.rd('cme_cases3_r',{});
+
+var CASES=[
+{id:1,t:'Which boiler for a sugar mill and which for a power station?',
+ gc:{why:'The wrong boiler type wastes money, or worse, cannot give the steam the plant needs.',how:'Match the boiler to the pressure, the quantity of steam and the speed of steam raising that the duty needs.',what:'Fire tube boiler and water tube boiler, and where each one is used.'},
+ ta:'சிறிய, குறைந்த pressure தேவை என்றால் fire tube; பெரிய capacity, high pressure என்றால் water tube.',
+ story:'A small rice mill wants steam for parboiling, and a district plant wants steam at high pressure for a turbine. The mill has little floor space and a small budget. The district plant needs large steam flow and must raise steam quickly when the load changes. Both owners ask you which boiler type to buy.',
+ guide:['In a fire tube boiler, is the hot gas inside the tubes or outside them?','Which type holds a large volume of water at the shell and so raises steam slowly?','Which type can safely be built for high pressure and large capacity?'],
+ an:[['Analyse; DOK 3','Compare fire tube and water tube boilers for the rice mill on cost, space and steam pressure, and state your choice.','The rice mill needs low pressure and small quantity of steam, with limited space and budget. A fire tube boiler is compact, cheaper and easy to run, so it fits. Its large shell of water makes it slow to raise steam and limits it to lower pressures, which is acceptable here.'],
+ ['Evaluate; DOK 3','For the district plant, explain why a water tube boiler is the better choice and why a fire tube boiler would be unsafe or unsuitable.','The plant needs high pressure and large capacity. In a water tube boiler the water is in small tubes and the shell is not under the whole pressure load, so high pressure is possible and steam is raised quickly. A fire tube boiler has a large shell holding water at pressure, which makes high pressure and large size impractical and the stored energy dangerous if the shell fails.'],
+ ['Create; DOK 3','Make a short two-column table of five features, one column for each boiler type, that you would show to a customer.','Example rows: pressure (low or limited / high), capacity (small / large), steam raising (slow / fast), floor space (compact / more), cost (lower / higher). Any five correct features are accepted.']],
+ rq:'If the rice mill later grows and needs much more steam, what would you advise, and what would you ask about the new demand before you decide?'},
+{id:2,t:'The chimney that stopped pulling after the economiser was fitted',
+ gc:{why:'If the draught is too low, fuel cannot burn well and the furnace may puff flue gas into the boiler house.',how:'Natural draught comes from the weight difference between the cold air outside and the hot gas inside the chimney.',what:'The draught formula h = 353 H [1/Ta − (m+1)/(m Tg)] in mm of water, and the induced draught fan.'},
+ ta:'Chimney-ல் gas குளிர்ந்தால் draught குறையும். அதற்கு fan தேவைப்படும்.',
+ story:'A boiler house works well with natural draught. The owner then fits an economiser to save fuel, and the flue gas leaving the chimney base becomes much cooler. Soon the operators complain that the fire burns lazily and smoke comes out of the furnace door. Use the tool to see what happened.',
+ guide:['Which temperature in the draught formula did the economiser change?','Does a cooler flue gas make the chimney draught larger or smaller?','If the draught is not enough, what could the plant add besides a taller chimney?'],
+ an:[['Apply; DOK 2','Using the tool, set the gas temperature to 300 °C and then to 160 °C, with the other settings kept the same. Describe what happens to the draught.','The draught falls as the gas becomes cooler, because the density difference between outside air and chimney gas becomes smaller. Read the two values from the tool and quote both.'],
+ ['Analyse; DOK 3','Explain why saving fuel with an economiser can still be a good decision even though it reduces natural draught.','The economiser recovers heat and raises boiler efficiency, so fuel is saved. The lost draught can be made up by an induced draught fan, which gives the draught needed independent of gas temperature. The saving in fuel is judged against the fan cost and its power.'],
+ ['Evaluate; DOK 3','Recommend a solution: taller chimney or induced draught fan. State the condition under which each is better.','A taller chimney costs more civil work but needs no power. A fan is cheaper to install, is easy to control and does not depend on weather, but uses power and needs maintenance. When the shortfall is large, as with a cool gas stream, a fan is usually the sensible answer.']],
+ rq:'Which would you choose for this plant, and what would you tell the owner about the running cost of the fan?'},
+{id:3,t:'The summer when the condenser lost its vacuum',
+ gc:{why:'A poor condenser vacuum costs turbine output and burns extra fuel every hour.',how:'Cooling water takes away the latent heat of the exhaust steam; hotter or less water raises the condensing temperature and the pressure.',what:'The surface condenser, cooling water quantity and the link between condensing temperature and back pressure.'},
+ ta:'Summer-ல் cooling water சூடாகும்; condenser pressure கூடும்; turbine output குறையும்.',
+ story:'A steam plant sends 10 kg/s of exhaust steam to a surface condenser. In the cool season the vacuum is good. In summer the river water is warmer, the vacuum drops and the turbine output falls. The manager asks you whether more cooling water will fix it and how much is needed.',
+ guide:['What heat must the cooling water take away from each kilogram of condensing steam?','If the cooling water enters warmer, what happens to the condensing temperature?','Does a higher condensing temperature mean a higher or a lower condenser pressure?'],
+ an:[['Apply; DOK 2','Take the latent heat as 2400 kJ/kg. Calculate the heat to be removed from 10 kg/s of steam.','Q = m × hfg = 10 × 2400 = 24 000 kW.'],
+ ['Apply; DOK 2','For a cooling water rise of 10 K, find the cooling water flow, using cp = 4.19 kJ/kg K.','m_w = Q ÷ (cp × ΔT) = 24 000 ÷ (4.19 × 10) = 572.8 kg/s, about 573 kg/s. A smaller rise needs more water, for example 8 K needs about 716 kg/s.'],
+ ['Evaluate; DOK 3','Use the tool. Will increasing the water flow alone fully restore the vacuum when the inlet water is 8 K warmer? Give a reason.','More flow reduces the temperature rise, but the water still enters warmer, so the condensing temperature stays higher than in the cool season. The vacuum improves but does not fully return. Read the two pressures from the tool to support your answer.']],
+ rq:'Besides more water, what two simple actions could the plant try in summer, and who must be consulted before the pumping power is raised?'}
+];
+
+function gc(c){return '<div class="gc"><div class="why"><h3>Why</h3><p>'+E(c.gc.why)+'</p></div><div class="how"><h3>How</h3><p>'+E(c.gc.how)+'</p></div><div class="what"><h3>What</h3><p>'+E(c.gc.what)+'</p></div></div><p class="ta" style="background:#fff8e6;border-radius:8px;padding:8px 12px">'+E(c.ta)+'</p>'}
+function refl(c){return '<div class="card"><h3>Reflect</h3><p>'+E(c.rq)+'</p><textarea id="rf" rows="4" style="width:100%;font:16px var(--body)" aria-label="Reflection"></textarea><p class="note">Saved on this device as you type.</p><label><input type="checkbox" id="dn"> I finished this case</label></div>'}
+function wire(c){var r=$('rf');r.value=R[c.id]||'';r.oninput=function(){R[c.id]=r.value;CME.wr('cme_cases3_r',R)};var d=$('dn');d.checked=!!DONE[c.id];d.onchange=function(){if(d.checked)DONE[c.id]=1;else delete DONE[c.id];CME.wr('cme_cases3',DONE);tabs();CME.mark('u3cases',Object.keys(DONE).length>=CASES.length)}}
+function tabs(){$('tabs').innerHTML=CASES.map(function(c){return '<button data-id="'+c.id+'"'+(DONE[c.id]?' class="dn"':'')+' aria-pressed="'+(c.id===cur)+'">Case '+c.id+'</button>'}).join('');document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(+b.dataset.id)}})}
+var cur=+(location.hash.replace('#c',''))||1;if(cur<1||cur>3)cur=1;
+function qa(c){var h='<div class="card"><h3>Step 1. Guiding questions</h3><p class="note">Talk about these in pairs first.</p><ol>'+c.guide.map(function(g){return '<li>'+E(g)+'</li>'}).join('')+'</ol><button class="btn" id="rel" type="button">Step 2. Release the analysis questions</button></div><div id="anl" hidden>';
+ c.an.forEach(function(a,i){h+='<div class="qa"><span class="lv">'+E(a[0])+'</span><p>'+(i+1)+'. '+E(a[1])+'</p><button class="btn alt mrb" type="button" data-i="'+i+'">Show model response</button><div class="mr" id="mr'+i+'" hidden>'+E(a[2])+'</div></div>'});
+ return h+'</div>'}
+function show(id){cur=id;history.replaceState(null,'','#c'+id);tabs();var c=CASES.filter(function(x){return x.id===id})[0];
+ $('case').innerHTML='<h2>Case '+c.id+': '+E(c.t)+'</h2>'+gc(c)+'<p>'+E(c.story)+'</p><div id="tool"></div>'+qa(c);
+ ({1:c1,2:c2,3:c3})[id](c);
+ $('rel').onclick=function(){$('anl').hidden=false;this.hidden=true;$('anl').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ document.querySelectorAll('.mrb').forEach(function(b){b.onclick=function(){var m=$('mr'+b.dataset.i);m.hidden=!m.hidden;b.textContent=m.hidden?'Show model response':'Hide model response'}});
+ $('case').insertAdjacentHTML('beforeend',refl(c));wire(c)}
+/* ---------- Case 1: decision table ---------- */
+function c1(c){
+ var T=[['Small rice mill, low pressure, little floor space','ft','Compact and low cost, and the low pressure is within its limits.'],['Large power station, high pressure steam','wt','Water in small tubes allows high pressure and large capacity.'],['Load changes often, steam is needed quickly','wt','Small water content in the tubes raises steam quickly.'],['Simple, packaged unit for a laundry','ft','A fire tube package is simple, compact and easy to operate.']];
+ $('tool').innerHTML='<div class="card"><h3>Pick the better boiler for each situation</h3>'+T.map(function(t,i){return '<p style="margin:10px 0 2px"><b>'+E(t[0])+'</b></p><button class="opt2" data-r="'+i+'" data-v="ft">Fire tube</button><button class="opt2" data-r="'+i+'" data-v="wt">Water tube</button><div id="f'+i+'"></div>'}).join('')+'</div>';
+ document.querySelectorAll('.opt2').forEach(function(b){b.onclick=function(){var i=+b.dataset.r;document.querySelectorAll('.opt2[data-r="'+i+'"]').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');var ok=b.dataset.v===T[i][1];$('f'+i).innerHTML='<div class="fbk">'+(ok?'<b>Good choice.</b> ':'<b>Think again.</b> ')+E(T[i][2])+'</div>'}})}
+/* ---------- Case 2: natural draught ---------- */
+function c2(c){
+ var M=20;
+ $('tool').innerHTML='<div class="card"><h3>Try the natural draught: h = 353 H [1/Ta − (m+1)/(m Tg)]</h3><p class="note">h is in mm of water; Ta and Tg are in kelvin. Air to fuel ratio m is taken as 20 kg/kg here. The fire needs 25 mm of water, an illustrative figure.</p>'+
+ '<label class="lab" for="gh">Chimney height H <output id="ogh"></output></label><input type="range" id="gh" min="20" max="80" step="1" value="40">'+
+ '<label class="lab" for="gt">Flue gas temperature Tg <output id="ogt"></output></label><input type="range" id="gt" min="120" max="350" step="5" value="300">'+
+ '<label class="lab" for="ga">Outside air Ta <output id="oga"></output></label><input type="range" id="ga" min="10" max="45" step="1" value="30">'+
+ '<div class="res2" id="r2"></div><div class="bar" id="b2"></div></div>';
+ function up(){var H=+$('gh').value,tg=+$('gt').value,ta=+$('ga').value,Tg=tg+273,Ta=ta+273;
+  var h=353*H*(1/Ta-(M+1)/(M*Tg));var need=25;
+  $('ogh').textContent=H+' m';$('ogt').textContent=tg+' °C';$('oga').textContent=ta+' °C';
+  var pa=h*9.81;
+  $('r2').innerHTML='h = 353 × '+H+' × [1/'+Ta+' − '+(M+1)+'/('+M+' × '+Tg+')] = <b>'+h.toFixed(1)+' mm of water</b> ('+pa.toFixed(0)+' Pa). '+(h>=need?'<b>Enough</b> for the 25 mm needed.':'<b>Short by '+(need-h).toFixed(1)+' mm.</b> Add an induced draught fan, or raise the chimney.');
+  var pc=Math.min(100,h/need*100);
+  $('b2').innerHTML='<span style="width:'+pc+'%;background:'+(h>=need?'#14877c':'#c43d52')+'">'+h.toFixed(1)+' of 25 mm</span>'}
+ ['gh','gt','ga'].forEach(function(i){$(i).oninput=up});up()}
+/* ---------- Case 3: condenser pressure ---------- */
+function c3(c){
+ var S=[[25,3.169],[30,4.247],[35,5.629],[40,7.385],[45,9.595],[50,12.352],[55,15.763],[60,19.947]];
+ function ps(t){if(t<=S[0][0])return S[0][1];for(var i=1;i<S.length;i++){if(t<=S[i][0]){var a=S[i-1],b=S[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])}}return S[S.length-1][1]}
+ $('tool').innerHTML='<div class="card"><h3>Cooling water and the condenser pressure</h3><p class="note">Steam 10 kg/s, latent heat taken as 2400 kJ/kg, cp of water 4.19 kJ/kg K. The condensing temperature is taken as the water outlet plus a terminal difference of 5 K. Saturation pressures from IAPWS-IF97, interpolated.</p>'+
+ '<label class="lab" for="wi">Cooling water inlet t1 <output id="owi"></output></label><input type="range" id="wi" min="20" max="38" step="1" value="25">'+
+ '<label class="lab" for="wr">Cooling water rise Δt <output id="owr"></output></label><input type="range" id="wr" min="6" max="14" step="1" value="10">'+
+ '<div class="res2" id="r3"></div></div>';
+ function up(){var t1=+$('wi').value,dt=+$('wr').value,Q=10*2400,mw=Q/(4.19*dt),ts=t1+dt+5,p=ps(ts);
+  $('owi').textContent=t1+' °C';$('owr').textContent=dt+' K';
+  $('r3').innerHTML='Heat to remove Q = <b>24 000 kW</b>. Water flow = 24 000 ÷ (4.19 × '+dt+') = <b>'+mw.toFixed(0)+' kg/s</b>. Condensing temperature = '+t1+' + '+dt+' + 5 = <b>'+ts+' °C</b>, so the condenser pressure is about <b>'+p.toFixed(2)+' kPa</b> (absolute).'}
+ $('wi').oninput=up;$('wr').oninput=up;up()}
+show(cur);
+})();
+</script></body></html>
