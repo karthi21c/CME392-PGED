@@ -12,7 +12,7 @@
 <h1>Unit III: class files, videos and reading <span class="note tm" style="font-weight:400">வீடியோ, அனிமேஷன், வாசிப்பு</span></h1>
 <p class="lede">Watch first, then read, then try. Every link below was checked by title and publisher. They open in a new tab and are outside this site, so they may change or be blocked on a college network. Your faculty previews each one before class.</p>
 <p><a class="btn alt" href="unit3.html">← Back to Unit III</a><a class="btn alt" href="animations3.html">⚙️ Site animations</a><a class="btn alt" href="map3.html">🗺️ Concept map</a></p>
-<section class="grp" id="g-drive"><h2>📘 Class files: view only</h2><p class="note">The Unit III slides and notes will be added here after your faculty shares the files. Until then, use the site pages and the links below.</p><div id="g"></div></section>
+<section class="grp" id="g-drive"><h2>📘 Class files: view only</h2><p class="note">Slides, the corrected problem sheet and boiler videos for Unit III. Tap a title to open it here. Nothing loads until you tap, so your mobile data is safe.</p><div class="warn"><b>Please note.</b> This material is for your own study and for class use. Please do not share the links outside our class. If a file asks you to sign in, use the Google account your faculty gave you.</div><div id="g"></div></section>
 <h2>Outside links</h2><div class="pk" id="fl" role="group" aria-label="Filter by session"></div>
 <div id="list"></div>
 <section class="blk"><h2>Gaps we could not fill yet</h2><p>We did not find a trusted video for draught and chimney calculations, jet condensers, air ejectors, injectors, or cooling towers, and no trusted video for the Lamont, Loeffler, Schmidt-Hartmann or Velox boilers. For these, use the site animations (draught, condenser, cooling tower) and the concept map. If your faculty adds a link, it will appear here.</p></section>
@@ -20,7 +20,14 @@
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var DR=[];
+var DR=[
+['PGE UNIT 3 - 2026 (slides)','1pFIjOFDn0dbBnv5Kgj_IQHrZPh00J3VH','doc','11.4 MB'],
+['PGED problem sheet (corrected)','14zpIWV7RCxk7Tvr1TAxUNdXkd-DROdJ7','doc','0.2 MB'],
+['3D and video boiler presentation','10KIMuxzbhupWwu2iGuzm8UpjWmOloXzo','','12.3 MB'],
+['Working and construction of Lancashire boiler','18vkSnKjQ7jxb63NItvanOAZL1DNGg7zK','','4.9 MB'],
+['Construction and working of Babcock and Wilcox boiler','15SXXkV-K-ngu_2mIsb2iTrZzbLjuXczD','','4.2 MB'],
+['Steam circulation system of a boiler, supercritical plant, 660 MW','1cUrbatQcVJcTfTRIGBl7Z4U9M3N69btK','','8.3 MB'],
+['Supercritical unit operation experiences','1wqVfHYMcPbzZsxzqEqa7BD-kBk_ET2YU','','8.7 MB'],];
 if(DR.length)$('g').innerHTML=DR.map(function(x){return '<div class="it '+x[2]+'"><div class="hd"><span><b>'+CME.esc(x[0])+'</b><small>'+x[3]+(x[2]?'':' · video')+'</small></span><span><button class="btn go" data-id="'+x[1]+'" type="button">▶ Open here</button></span></div><div class="fr"></div></div>'}).join('');
 $('g').addEventListener('click',function(e){var b=e.target.closest('.go');if(!b)return;var it=b.closest('.it'),fr=it.querySelector('.fr');
  if(it.classList.contains('open')){it.classList.remove('open');fr.innerHTML='';b.textContent='▶ Open here';return}
@@ -30,7 +37,7 @@ var V=[
 {k:'V',s:[29],t:'Fluidised bed',n:'Valmet CFB Boiler',by:'Valmet (boiler maker)',len:'4 min 55 s',d:'How a circulating fluidised bed boiler burns many fuels with low emissions. A company film: use it for the picture, not for design numbers.',u:'https://valmet.com/media/video-gallery/energy-videos/cymic-boiler'},
 {k:'R',s:[25],t:'Fire tube boilers',n:'Shell Boilers',by:'Spirax Sarco',len:'',d:'Types of shell (fire tube) boiler, their layouts, and their pressure and output limits.',u:'https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/shell-boilers'},
 {k:'R',s:[26],t:'Water tube boilers',n:'Water Tube Boilers',by:'Spirax Sarco',len:'',d:'How water tube boilers operate, their types and benefits.',u:'https://spiraxsarco.com/learn-about-steam/the-boiler-house/water-tube-boilers'},
-{k:'R',s:[32],t:'Economiser and superheater',n:'Miscellaneous Boiler Types, Economisers and Superheaters',by:'Spirax Sarco',len:'',d:'How economisers and superheaters improve efficiency and steam quality. The first part (small special boilers) is supporting reading.',u:'https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/miscellaneous-boiler-types-economisers-and-superheaters'},
+{k:'R',s:[32],t:'Economiser and superheater',n:'Miscellaneous Boiler Types, Economisers and Superheaters',by:'Spirax Sarco',len:'',d:'How economisers and superheaters improve efficiency and steam quality. Read only the economiser and superheater sections; the small special boilers are outside the syllabus.',u:'https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/miscellaneous-boiler-types-economisers-and-superheaters'},
 {k:'R',s:[25],t:'Fire tube boilers',n:'Fire-tube boiler',by:'Wikipedia',len:'',d:'Overview of fire tube boilers and their uses. Read with your slides.',u:'https://en.wikipedia.org/wiki/Firetube_boiler'},
 {k:'R',s:[26],t:'Water tube boilers',n:'Water-tube boiler',by:'Wikipedia',len:'',d:'Overview of water tube boilers, circulation and uses.',u:'https://en.wikipedia.org/wiki/Water-tube_boiler'},
 {k:'R',s:[27,28],t:'Once-through and supercritical',n:'Supercritical steam generator',by:'Wikipedia',len:'',d:'Once-through boilers and supercritical operation. Use it to understand the idea, and take design values from your slides.',u:'https://en.wikipedia.org/wiki/Supercritical_steam_generator'},
