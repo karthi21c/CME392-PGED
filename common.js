@@ -25,7 +25,7 @@ var cur=(location.pathname.split('/').pop()||'index.html');
 var RM=['','I','II','III','IV','V'];
 function fam(label,f){return {fam:label,f:f}}
 var G=[['Home','index.html'],
-['Units',[['orientation.html','Start here'],['unit1.html','Unit I Introduction'],['unit2.html','Unit II','soon'],['unit3.html','Unit III','soon'],['unit4.html','Unit IV','soon'],['unit5.html','Unit V','soon']]],
+['Units',[['orientation.html','Start here'],['unit1.html','Unit I Introduction'],['unit2.html','Unit II Combustion System','soon'],['unit3.html','Unit III Steam Power Plant','soon'],['unit4.html','Unit IV Nuclear Power Plant','soon'],['unit5.html','Unit V Techno Economics','soon']]],
 ['Visualise',[fam('Animations',['animations.html','animations2.html','animations3.html','animations4.html']),fam('Concept map',['map1.html','map2.html','map3.html','map4.html']),fam('Simulation',['sim1.html','sim2.html','sim3.html','sim4.html'])]],
 ['Study',[fam('Slides and videos',['content1.html','content2.html','content3.html','content4.html']),fam('Revision sheet',['revise1.html','revise2.html','revise3.html','revise4.html']),['keyanswers.html','Key answers'],['glossary.html','Glossary']]],
 ['Practise',[['quiz.html','Practice and game'],fam('Apply it',['apply1.html','apply2.html','apply3.html','apply4.html']),fam('Cases',['cases.html','cases2.html','cases3.html','cases4.html']),['mistakes.html','My mistakes']]],
