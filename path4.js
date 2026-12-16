@@ -1,0 +1,14 @@
+/* Unit IV: Today's path content for sessions 37 to 47. Thanglish lines are new and wait for faculty review. */
+window.PATH1=window.PATH1||{};
+(function(){var A='animations4.html',M='map4.html',Q=function(n){return ['Practice quiz','quiz.html?set=4&ses='+n]};
+var P={
+37:{hook:'One kilogram of uranium-235 can give the heat of about 3300 tonnes of coal. Where does the energy come from?',hookt:'1 kg uranium-235, சுமார் 3300 tonne நிலக்கரியின் heat-ஐ தரும். இந்த energy எங்கிருந்து வருகிறது?',watch:[['Animation: energy from U-235 against coal',A+'#energy'],['Concept map: Unit IV overview',M+'#overview']],map:['Unit IV concept map',M],try:Q(37)},
+38:{hook:'When a nucleus splits, where does the missing mass go?',hookt:'Nucleus பிளக்கும்போது குறையும் mass எங்கே போகிறது?',watch:[['Animation: fission and chain reaction',A+'#chain']],map:['Fission and chain map',M+'#overview'],try:Q(38)},
+39:{hook:'If every fission frees about 2.5 neutrons, why does the reaction not explode in a power reactor?',hookt:'ஒவ்வொரு fission-லும் 2.5 neutron வந்தால், reactor ஏன் வெடிப்பதில்லை?',watch:[['Animation: fission and chain reaction (move k)',A+'#chain']],map:['Fission and chain map',M+'#overview'],try:['Apply it: energy and k problems','apply4.html']},
+40:{hook:'Which part of the reactor slows the neutrons, and which part stops them?',hookt:'எந்த பகுதி neutron-ஐ மெதுவாக்கும், எந்த பகுதி நிறுத்தும்?',watch:[['Animation: moderator and control rods',A+'#moderator']],map:['Reactor parts map',M+'#parts'],try:Q(40)},
+41:{hook:'Why does the water in a PWR not boil even at about 300 °C?',hookt:'PWR-ல் தண்ணீர் சுமார் 300 °C-லும் ஏன் கொதிப்பதில்லை?',watch:[['Animation: PWR and BWR loops',A+'#loops']],map:['Reactor types map',M+'#types'],try:Q(41)},
+42:{hook:'In which reactor can radioactivity reach the turbine, and why?',hookt:'எந்த reactor-ல் radioactivity turbine வரை போகலாம், ஏன்?',watch:[['Animation: PWR and BWR loops',A+'#loops']],map:['Reactor types map',M+'#types'],try:Q(42)},
+45:{hook:'What if the fuel itself were a liquid mixed with the moderator?',hookt:'Fuel-ஏ ஒரு திரவமாக moderator-உடன் கலந்திருந்தால் என்ன ஆகும்?',watch:[['Concept map: homogeneous and gas cooled',M+'#types']],map:['Reactor types map',M+'#types'],try:Q(45)},
+46:{hook:'Can a reactor make more fuel than it burns?',hookt:'எரிக்கும் fuel-ஐ விட அதிகமாக fuel உருவாக்கும் reactor இருக்கிறதா?',watch:[['Animation: fast breeder loops',A+'#fbr']],map:['Breeder and metal cooled map',M+'#types'],try:Q(46)},
+47:{hook:'A village asks: is this plant safe? How would you answer in plain words?',hookt:'ஊர் மக்கள் கேட்கிறார்கள்: இந்த plant பாதுகாப்பானதா? எளிய வார்த்தையில் எப்படி பதில் சொல்வீர்கள்?',watch:[['Cases 1 to 3','cases4.html']],map:['Reactor comparison map',M+'#compare'],try:['Revision sheet','revise4.html']}};
+for(var k in P)window.PATH1[k]=P[k]})();

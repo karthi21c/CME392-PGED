@@ -3,12 +3,12 @@ window.SITE = {
   course: "CME392", title: "Power Generation Equipment Design",
   siteUrl: "https://karthi21c.github.io/CME392-PGED/",
   cohort: "2026–27", startDate: "2026-12-21",
-  updated: "15 Dec 2026",
+  updated: "16 Dec 2026",
   units: [
     {n:1, r:"I",   name:"Introduction",                       ta:"அறிமுகம்",                  c:"#c43d52", t:"#fbe9ec", ready:true},
     {n:2, r:"II",  name:"Combustion System",                  ta:"எரிப்பு அமைப்பு",           c:"#2f7d46", t:"#e6f3ea", ready:true},
     {n:3, r:"III", name:"Steam Power Plant",                  ta:"நீராவி மின் நிலையம்",        c:"#6a4c93", t:"#efe9f6", ready:true},
-    {n:4, r:"IV",  name:"Nuclear Power Plant",                ta:"அணு மின் நிலையம்",          c:"#14877c", t:"#e0f3f1", ready:false},
+    {n:4, r:"IV",  name:"Nuclear Power Plant",                ta:"அணு மின் நிலையம்",          c:"#14877c", t:"#e0f3f1", ready:true},
     {n:5, r:"V",   name:"Techno Economics of Power Plant",    ta:"மின் நிலையப் பொருளாதாரம்",   c:"#c98512", t:"#fbf0da", ready:false}
   ],
   readyDates: {2:"20 Jan 2027", 3:"8 Feb 2027", 4:"22 Feb 2027", 5:"10 Mar 2027"},
