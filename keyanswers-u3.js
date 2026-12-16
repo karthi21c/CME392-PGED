@@ -1,4 +1,4 @@
-/* Key answers, Unit III (sessions 25 to 35). Written to the question bank and the Unit III slide topics. Content beyond the bank is marked Supporting. Worked numericals (sessions 31 and 34) show every step. Thanglish lines drafted for faculty review. */
+/* Key answers, Unit III (sessions 25 to 35). Written to the question bank and the Unit III slide topics. Content beyond the bank is marked Supporting. Worked numericals (sessions 31 and 34) show every step. */
 window.KA3=[
  {
   "n": 25,

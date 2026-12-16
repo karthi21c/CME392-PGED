@@ -1,4 +1,4 @@
-/* Key answers, Unit IV (sessions 37 to 47). Written to the Unit IV slide topics, the question bank and the three Anna University papers. Content beyond the bank is marked Supporting. Thanglish lines drafted for faculty review. */
+/* Key answers, Unit IV (sessions 37 to 47). Written to the Unit IV slide topics, the question bank and the three Anna University papers. Content beyond the bank is marked Supporting. */
 window.KA4=[
  {
   "n": 37,

@@ -1,4 +1,4 @@
-/* Key answers, Unit II (sessions 14 to 23). Written to the question bank topics with the two bank errors corrected (ESP viscosity and temperature; FBC slag). Content beyond the bank is marked Supporting. Thanglish lines drafted for faculty review. */
+/* Key answers, Unit II (sessions 14 to 23). Written to the question bank topics with the two bank errors corrected (ESP viscosity and temperature; FBC slag). Content beyond the bank is marked Supporting. */
 window.KA2=[
  {
   "n": 14,
