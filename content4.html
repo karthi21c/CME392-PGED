@@ -12,15 +12,17 @@
 <h1>Unit IV: class files and reading <span class="note tm" style="font-weight:400">வீடியோ, அனிமேஷன், வாசிப்பு</span></h1>
 <p class="lede">Watch first, then read, then try. Every link below was checked by title and publisher. They open in a new tab and are outside this site, so they may change or be blocked on a college network. Your faculty previews each one before class.</p>
 <p><a class="btn alt" href="unit4.html">← Back to Unit IV</a><a class="btn alt" href="animations4.html">⚙️ Site animations</a><a class="btn alt" href="map4.html">🗺️ Concept map</a></p>
-<section class="grp" id="g-drive"><h2>📘 Class files: view only</h2><p class="note">The Unit IV class files will be placed here by your faculty. Tap a title to open it here. Nothing loads until you tap, so your mobile data is safe.</p><div class="warn"><b>Please note.</b> This material is for your own study and for class use. Please do not share the links outside our class. If a file asks you to sign in, use the Google account your faculty gave you.</div><div id="g"></div></section>
+<section class="grp" id="g-drive"><h2>📘 Class files: view only</h2><p class="note">Slides and a BWR animation for Unit IV. Tap a title to open it here. Nothing loads until you tap, so your mobile data is safe.</p><div class="warn"><b>Please note.</b> This material is for your own study and for class use. Please do not share the links outside our class. If a file asks you to sign in, use the Google account your faculty gave you.</div><div id="g"></div></section>
 <h2>Outside links</h2><div class="pk" id="fl" role="group" aria-label="Filter by session"></div>
 <div id="list"></div>
-<section class="blk"><h2>Gaps we could not fill yet</h2><p>No trusted class video is linked yet for the reactor types. Your faculty will add videos and the class slides here after previewing them. Use the site animations (chain reaction, control rods, PWR and BWR loops, fast breeder loops) and the concept map in the meantime.</p></section>
+<section class="blk"><h2>Gaps we could not fill yet</h2><p>Only the BWR animation is linked as a class video so far. No trusted video is linked yet for the PWR, gas cooled, breeder or metal cooled reactors. Your faculty will add more after previewing them. Use the site animations (chain reaction, control rods, PWR and BWR loops, fast breeder loops) and the concept map in the meantime.</p></section>
 </main><footer id="foot"></footer>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var DR=[];
+var DR=[
+['PGE UNIT 4 - 2026 (slides)','1_tKipLLtQh3BlE7qsCAhFOTbU2oEeHVU','doc','2.4 MB'],
+['BWR nuclear power plant animation','11EzH5deriLlXy29bjTjujNGNxzNWGIb_','','3.7 MB'],];
 if(DR.length)$('g').innerHTML=DR.map(function(x){return '<div class="it '+x[2]+'"><div class="hd"><span><b>'+CME.esc(x[0])+'</b><small>'+x[3]+(x[2]?'':' · video')+'</small></span><span><button class="btn go" data-id="'+x[1]+'" type="button">▶ Open here</button></span></div><div class="fr"></div></div>'}).join('');
 $('g').addEventListener('click',function(e){var b=e.target.closest('.go');if(!b)return;var it=b.closest('.it'),fr=it.querySelector('.fr');
  if(it.classList.contains('open')){it.classList.remove('open');fr.innerHTML='';b.textContent='▶ Open here';return}
