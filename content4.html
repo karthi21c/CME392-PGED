@@ -22,7 +22,7 @@
 var $=function(i){return document.getElementById(i)};
 var DR=[
 ['PGE UNIT 4 - 2026 (slides)','1_tKipLLtQh3BlE7qsCAhFOTbU2oEeHVU','doc','2.4 MB'],
-['BWR nuclear power plant animation','11EzH5deriLlXy29bjTjujNGNxzNWGIb_','','3.7 MB'],];
+['BWR nuclear power plant animation','1xN_J5ERRWUWn6vNLHuNToRwXYtPWwDeQ','','3.7 MB'],];
 if(DR.length)$('g').innerHTML=DR.map(function(x){return '<div class="it '+x[2]+'"><div class="hd"><span><b>'+CME.esc(x[0])+'</b><small>'+x[3]+(x[2]?'':' · video')+'</small></span><span><button class="btn go" data-id="'+x[1]+'" type="button">▶ Open here</button></span></div><div class="fr"></div></div>'}).join('');
 $('g').addEventListener('click',function(e){var b=e.target.closest('.go');if(!b)return;var it=b.closest('.it'),fr=it.querySelector('.fr');
  if(it.classList.contains('open')){it.classList.remove('open');fr.innerHTML='';b.textContent='▶ Open here';return}
