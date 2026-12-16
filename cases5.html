@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><title>Unit V Cases | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:700 15px var(--body);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}.tabs button.dn::after{content:" ✓"}
+.lab{font-weight:700;display:block;margin-top:12px}.lab output{float:right;color:var(--navy)}input[type=range]{width:100%}
+.tw table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}.tw th,.tw td{border:1px solid var(--rule);padding:6px 8px;text-align:center}.tw th{background:#eef3fb}.tw td:first-child,.tw th:first-child{text-align:left}
+.res2{background:#eef7f0;border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px;margin:10px 0}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--rule);margin:6px 0}.bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.opt2{display:block;width:100%;text-align:left;border:2px solid var(--rule);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:16px var(--body);cursor:pointer}.opt2.sel{border-color:var(--navy);background:#eef3fb}
+.fbk{background:#fff8e6;border-left:5px solid var(--gold);border-radius:8px;padding:8px 12px;margin:8px 0}
+.assume{background:#fff4d6;border:1px solid #c98512;border-radius:8px;padding:6px 10px;font-size:15px;margin:8px 0}
+.qa{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:8px 12px;margin:8px 0}.qa .lv{font-size:13px;color:var(--ink2);font-weight:700}.qa .mr{background:#eef7f0;border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px;margin:8px 0}.pm label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--rule)}.pm input{margin-top:5px;transform:scale(1.3)}.lamp{display:inline-block;padding:6px 14px;border-radius:999px;color:#fff;font-weight:700}
+</style></head><body style="--c:#c98512;--t:#fbf0da"><div id="top"></div><main id="main">
+<h1>Unit V Cases <span class="note tm" style="font-weight:400">Case study-கள்</span></h1>
+<p class="lede">Three cases: a standby unit that rarely works, a factory choosing between public supply and its own engine, and three kinds of plant compared at different load factors. Each starts with a Why, gives you guiding questions first, then analysis questions, and ends with a reflection.</p>
+<p><a class="btn alt" href="quiz.html?set=5">🎮 Unit V practice</a><a class="btn alt" href="revise5.html">📝 Revision sheet</a></p>
+<div class="assume"><b>Learning cases.</b> The situations are inspired by real plants but the figures are illustrative. Use real plant data when you visit a plant or read a published report.</div>
+<div class="tabs" id="tabs" role="group" aria-label="Case"></div>
+<div id="case"></div>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},E=CME.esc,DONE=CME.rd('cme_cases5',{}),R=CME.rd('cme_cases5_r',{});
+
+var CASES=[
+{id:1,t:'The standby unit that rarely works',
+ gc:{why:'A plant that sits idle most of the day still has to be paid for. The factors tell us how hard it really works.',how:'Find the average load, then the load factor and the plant use factor, and compare them.',what:'Load factor, plant use factor and the cost of a peak plant.'},
+ ta:'Standby unit சில மணி நேரமே ஓடினாலும் அதன் செலவை கணக்கிட வேண்டும். Load factor-உம் plant use factor-உம் வேறுபடும்.',
+ story:'A station supplies a daily load table whose total is 1560 MWh. Its peak is 100 MW, so its average load is 65 MW and its load factor is 0.65. A 30 MW standby plant takes only the loads above 70 MW and delivers 180 MWh in 8 hours of the day. Use the tool to see how the two factors of the standby unit respond. The data follow AU 2025 Q15(b); the standby figures are as worked in the teacher\u2019s pack.',
+ guide:['What is the load factor of the whole station?','Over how many hours is the load factor of the standby unit counted, and over how many is its plant use factor counted?','Which costs of the standby unit continue when it is not running?'],
+ an:[['Apply; DOK 2','Why do the load factor (0.25) and the plant use factor (0.75) of the same unit differ so much?','The load factor counts all 24 h; the plant use factor counts only the 8 h it was running. The unit works hard when it works, but it is idle most of the day.'],
+ ['Analyse; DOK 3','Would you build the standby unit as a steam plant or a gas turbine? Give two reasons.','A gas turbine: low capital cost, which matters because it runs few hours, and quick start. Its high fuel cost is accepted because the hours are few.'],
+ ['Evaluate; DOK 3','What happens to the cost per kWh of the standby energy if its load factor falls to 0.10?','It rises, because the fixed charges are spread over even fewer units of energy.']],
+ rq:'Where in our college or village do we keep a machine that is used only in peak need, such as a generator? Is it worth its cost?'},
+{id:2,t:'Public supply or own oil engine?',
+ gc:{why:'A factory can buy power or make its own. The cheaper figure on paper may not be the whole answer.',how:'Compare the yearly costs, then ask what else matters.',what:'Cost comparison, fixed and operating costs, and reliability.'},
+ ta:'Public supply மலிவா, சொந்த oil engine மலிவா? Cost மட்டுமல்ல, வேறு என்ன கேட்க வேண்டும்?',
+ story:'A factory compares buying power from the public supply with generating its own by an oil engine. Working from the paper\u2019s data (AU 2026 Q15(a)) gives an annual cost of Rs 65,660 for public supply and Rs 80,424 for the oil engine, printed as 4.28 and 5.25 paise per kWh. The figures are as printed in the paper.',
+ guide:['Which option has the lower annual cost?','By how many rupees do the two options differ?','Which costs of the oil engine are fixed and which are operating?'],
+ an:[['Apply; DOK 2','Which option is cheaper, and by what percentage of the dearer option?','Public supply is cheaper by Rs 14,764, which is 18.4 % of Rs 80,424.'],
+ ['Analyse; DOK 3','Name two reasons a factory might still choose its own engine.','Reliability against supply cuts, and use of waste heat or low-priced fuel.'],
+ ['Evaluate; DOK 3','Which costs in the oil-engine option are fixed and which are operating?','Fixed: interest, depreciation, insurance and, in some books, staff. Operating: fuel, lubricating oil and repairs that vary with running hours.']],
+ rq:'When a decision is only 18 % apart, what other information would you ask for before you decide?'},
+{id:3,t:'Steam, hydro or nuclear for 500 MW?',
+ gc:{why:'The state must choose the plant it will pay for over thirty years, and the load factor it will really run at decides the cost.',how:'Split each plant\u2019s cost into fixed and operating, then move the load factor.',what:'Fixed and operating cost, the effect of load factor and the factors of selection.'},
+ ta:'Load factor குறைந்தால் எந்த plant-ன் cost அதிகம் ஏறும்? Fixed cost பெரிய plant தான்.',
+ story:'Three plants are compared for a 500 MW station at a load factor of 0.7, using the data printed in the paper (AU 2024 Q15(a) and 2026 Q15(b)): steam 58.7 fixed and 168.7 total, hydro 58.7 fixed and 103.7 total, nuclear 81.5 fixed and 136.5 total, all in paise per kWh. Use the tool to move the load factor. The fixed part scales as 0.7 divided by the load factor; the operating part stays the same.',
+ guide:['Which plant is cheapest per kWh at a load factor of 0.7?','Which plant has the largest fixed part?','What should happen to each total when the load factor falls?'],
+ an:[['Apply; DOK 2','Which plant is cheapest per kWh, and which has the most expensive fixed part?','Hydro is cheapest at 103.7 paise; nuclear has the largest fixed part at 81.5 paise.'],
+ ['Analyse; DOK 3','Why would a state still build steam plants if hydro is cheaper?','Hydro needs a river, a dam site and years of building; coal is available widely and builds faster. Cost per kWh is only one factor.'],
+ ['Evaluate; DOK 3','What happens to each total if the load factor drops from 0.7 to 0.4?','All three rise (212.7, 147.7 and 197.6 paise per kWh), nuclear the most, because it has the largest fixed part spread over fewer kWh.']],
+ rq:'Which plant would you choose for Tamil Nadu today, and what would you want to know first?'}
+];
+
+function gc(c){return '<div class="gc"><div class="why"><h3>Why</h3><p>'+E(c.gc.why)+'</p></div><div class="how"><h3>How</h3><p>'+E(c.gc.how)+'</p></div><div class="what"><h3>What</h3><p>'+E(c.gc.what)+'</p></div></div><p class="ta" style="background:#fff8e6;border-radius:8px;padding:8px 12px">'+E(c.ta)+'</p>'}
+function refl(c){return '<div class="card"><h3>Reflect</h3><p>'+E(c.rq)+'</p><textarea id="rf" rows="4" style="width:100%;font:16px var(--body)" aria-label="Reflection"></textarea><p class="note">Saved on this device as you type.</p><label><input type="checkbox" id="dn"> I finished this case</label></div>'}
+function wire(c){var r=$('rf');r.value=R[c.id]||'';r.oninput=function(){R[c.id]=r.value;CME.wr('cme_cases5_r',R)};var d=$('dn');d.checked=!!DONE[c.id];d.onchange=function(){if(d.checked)DONE[c.id]=1;else delete DONE[c.id];CME.wr('cme_cases5',DONE);tabs();CME.mark('u5cases',Object.keys(DONE).length>=CASES.length)}}
+function tabs(){$('tabs').innerHTML=CASES.map(function(c){return '<button data-id="'+c.id+'"'+(DONE[c.id]?' class="dn"':'')+' aria-pressed="'+(c.id===cur)+'">Case '+c.id+'</button>'}).join('');document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(+b.dataset.id)}})}
+var cur=+(location.hash.replace('#c',''))||1;if(cur<1||cur>3)cur=1;
+function qa(c){var h='<div class="card"><h3>Step 1. Guiding questions</h3><p class="note">Talk about these in pairs first.</p><ol>'+c.guide.map(function(g){return '<li>'+E(g)+'</li>'}).join('')+'</ol><button class="btn" id="rel" type="button">Step 2. Release the analysis questions</button></div><div id="anl" hidden>';
+ c.an.forEach(function(a,i){h+='<div class="qa"><span class="lv">'+E(a[0])+'</span><p>'+(i+1)+'. '+E(a[1])+'</p><button class="btn alt mrb" type="button" data-i="'+i+'">Show model response</button><div class="mr" id="mr'+i+'" hidden>'+E(a[2])+'</div></div>'});
+ return h+'</div>'}
+function show(id){cur=id;history.replaceState(null,'','#c'+id);tabs();var c=CASES.filter(function(x){return x.id===id})[0];
+ $('case').innerHTML='<h2>Case '+c.id+': '+E(c.t)+'</h2>'+gc(c)+'<p>'+E(c.story)+'</p><div id="tool"></div>'+qa(c);
+ ({1:c1,2:c2,3:c3})[id](c);
+ $('rel').onclick=function(){$('anl').hidden=false;this.hidden=true;$('anl').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ document.querySelectorAll('.mrb').forEach(function(b){b.onclick=function(){var m=$('mr'+b.dataset.i);m.hidden=!m.hidden;b.textContent=m.hidden?'Show model response':'Hide model response'}});
+ $('case').insertAdjacentHTML('beforeend',refl(c));wire(c)}
+/* ---------- Case 1: standby unit ---------- */
+function c1(c){
+ $('tool').innerHTML='<div class="card"><h3>The 30 MW standby unit</h3><p class="note">Illustrative: energy = 30 MW × hours run × average output. At 8 h and 75 % this gives the 180 MWh of the case.</p>'+
+ '<label class="lab" for="hh">Hours the unit runs in the day <output id="ohh"></output></label><input type="range" id="hh" min="2" max="16" step="1" value="8">'+
+ '<label class="lab" for="fr">Average output while running (% of 30 MW) <output id="ofr"></output></label><input type="range" id="fr" min="40" max="100" step="5" value="75">'+
+ '<div class="res2" id="r1"></div><div class="bar" id="b1"></div></div>';
+ function up(){var h=+$('hh').value,fr=+$('fr').value/100,E=30*h*fr,lf=E/(30*24),pu=E/(30*h);
+  $('ohh').textContent=h+' h';$('ofr').textContent=Math.round(fr*100)+' %';
+  $('r1').innerHTML='Energy = 30 × '+h+' × '+fr.toFixed(2)+' = <b>'+E.toFixed(0)+' MWh</b>. Load factor (24 h) = <b>'+lf.toFixed(3)+'</b>. Plant use factor ('+h+' h) = <b>'+pu.toFixed(3)+'</b>.';
+  $('b1').innerHTML='<span style="width:'+(lf*100)+'%;background:#c98512">LF '+lf.toFixed(2)+'</span>'+'<span style="width:'+Math.max(0,(pu-lf)*100)+'%;background:#c98512">gap to PUF '+pu.toFixed(2)+'</span>'}
+ ['hh','fr'].forEach(function(i){$(i).oninput=up});up()}
+/* ---------- Case 2: what else to ask ---------- */
+function c2(c){
+ var T=[['Public supply costs Rs 14,764 a year less. What would you ask next?',[['Which option is better? Choose the cheaper one and stop.',0,'The cheaper figure on paper is only one input. A gap of 18 % can be reversed by supply cuts or fuel prices.'],['How often is the public supply cut, and what does a stoppage cost the factory?',1,'Good: reliability can outweigh an 18 % cost gap.'],['Is the oil engine more modern?',0,'Not a cost question; look at what the engine costs to run and how reliable the supply is.']]],['Which of these is an operating cost of the oil engine?',[['Interest on the money borrowed for the engine.',0,'Interest is a fixed cost: it is paid however many hours the engine runs.'],['Fuel and lubricating oil.',1,'Right: they rise with the hours the engine runs.'],['Insurance of the engine.',0,'Insurance is a fixed cost.']]]];
+ $('tool').innerHTML='<div class="card"><h3>Public supply Rs 65,660 against own engine Rs 80,424 a year</h3><div class="bar"><span style="width:81.6%;background:#2e7bd6">Public supply 65,660</span></div><div class="bar"><span style="width:100%;background:#c98512">Own oil engine 80,424</span></div><p class="note">As printed in the paper. The difference is Rs 14,764.</p>'+T.map(function(t,i){return '<p style="margin:10px 0 2px"><b>'+E(t[0])+'</b></p>'+t[1].map(function(o,j){return '<button class="opt2" data-r="'+i+'" data-j="'+j+'">'+E(o[0])+'</button>'}).join('')+'<div id="f'+i+'"></div>'}).join('')+'</div>';
+ document.querySelectorAll('.opt2').forEach(function(b){b.onclick=function(){var i=+b.dataset.r,j=+b.dataset.j,o=T[i][1][j];document.querySelectorAll('.opt2[data-r="'+i+'"]').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');$('f'+i).innerHTML='<div class="fbk">'+(o[1]?'<b>Good thinking.</b> ':'<b>Think again.</b> ')+E(o[2])+'</div>'}})}
+/* ---------- Case 3: three plants and the load factor ---------- */
+function c3(c){
+ $('tool').innerHTML='<div class="card"><h3>Cost per kWh against load factor (paise)</h3><p class="note">Fixed part = (fixed part at load factor 0.7) × 0.7 ÷ load factor. Operating part (total − fixed at 0.7) does not change: steam 110.0, hydro 45.0, nuclear 55.0. Data as printed in the paper.</p>'+
+ '<label class="lab" for="lf">Load factor <output id="olf"></output></label><input type="range" id="lf" min="0.30" max="0.90" step="0.05" value="0.70">'+
+ '<div class="res2" id="r3"></div><div id="b3"></div></div>';
+ var D=[['Steam',58.7,110.0,'#6a4c93'],['Hydro',58.7,45.0,'#2e7bd6'],['Nuclear',81.5,55.0,'#c98512']];
+ function up(){var lf=+$('lf').value,h='',t=[];D.forEach(function(d){var fx=d[1]*0.7/lf,tot=fx+d[2];t.push(tot);h+='<div style="margin:6px 0"><b>'+d[0]+'</b>: fixed '+fx.toFixed(1)+' + operating '+d[2].toFixed(1)+' = <b>'+tot.toFixed(1)+'</b><div class="bar"><span style="width:'+(fx/3)+'%;background:'+d[3]+'">'+fx.toFixed(0)+'</span><span style="width:'+(d[2]/3)+'%;background:#b9c0cc;color:#333">'+d[2].toFixed(0)+'</span></div></div>'});
+  $('olf').textContent=lf.toFixed(2);$('b3').innerHTML=h;var m=t.indexOf(Math.min.apply(null,t));$('r3').innerHTML='At a load factor of <b>'+lf.toFixed(2)+'</b> the cheapest plant is <b>'+D[m][0]+'</b>.'}
+ $('lf').oninput=up;up()}
+show(cur);
+})();
+</script></body></html>

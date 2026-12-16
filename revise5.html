@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><title>Unit V Revision Sheet | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+@page{size:A4;margin:9mm}
+.sheet{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px 16px}
+.sheet h2{margin:0 0 4px;font-size:22px}.sheet .sub{margin:0 0 8px;color:var(--ink2);font-size:14px}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.bx{border:1px solid var(--rule);border-left:5px solid var(--c);border-radius:8px;padding:6px 10px;font-size:14.5px;line-height:1.4}.bx h3{margin:0 0 2px;font-size:15.5px;color:var(--c)}.bx p{margin:2px 0}
+.bx.f{--c:#c43d52}.bx.i{--c:#c98512}.bx.e{--c:#c98512}.bx.p{--c:#1f3864}
+.fm{font-family:Georgia,'Times New Roman',serif;font-size:14.5px}
+.chk label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--rule)}.chk input{margin-top:5px;transform:scale(1.3)}
+.pbar{background:var(--rule);border-radius:999px;height:12px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.tl{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:8px 0}.tl div{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font-size:15px}.tl b{color:var(--navy)}
+@media print{
+ body{font-size:10pt;background:#fff}.kb,.nav,#top,#foot,.noprint,.chk,footer{display:none!important}
+ main{max-width:none;padding:0}h1{font-size:16pt;margin:0 0 4px}
+ .sheet{border:1.5px solid #1f3864;padding:6px 8px;border-radius:0;page-break-inside:avoid}.sheet h2{font-size:14pt}
+ .cols{grid-template-columns:1fr 1fr;gap:7px}.bx{font-size:10pt;line-height:1.3;padding:5px 8px;break-inside:avoid;border-left-width:3px}.bx h3{font-size:10.6pt}.fm{font-size:10pt}
+ .tl{grid-template-columns:repeat(4,1fr);gap:3px}.tl div{font-size:7.8pt;padding:2px 5px}
+ .sheet .sub{font-size:9.5pt;margin:0 0 6px}
+}
+</style></head><body style="--c:#c98512;--t:#fbf0da"><div id="top"></div><main id="main">
+<h1 class="noprint">Unit V Revision Sheet <span class="note tm" style="font-weight:400">Revision தாள்</span></h1>
+<p class="lede noprint" id="when"></p>
+<p class="noprint"><button class="btn" onclick="window.print()">🖨️ Print the sheet (A4, one page)</button><a class="btn alt" href="unit5.html">← Back to Unit V</a></p>
+
+<div class="sheet" id="sheet">
+<h2>CME392 Power Generation Equipment Design: Unit V at a glance</h2>
+<p class="sub">KCET Cuddalore · Anna University R2021 · Money in rupees; all figures in worked examples are illustrative.</p>
+<div class="cols">
+<div class="bx i"><h3>Load curve</h3><p>Load (MW) against time. Area = energy (MWh). Read the peak, the average and the minimum from it.</p></div>
+<div class="bx f"><h3>Load duration curve</h3><p>Same loads, arranged from highest to lowest against hours. Same area; time of day is lost. Base load at the bottom, peak at the top.</p></div>
+<div class="bx e"><h3>Factors</h3><p><span class="fm">Load factor = average ÷ peak</span>. <span class="fm">Demand factor = max demand ÷ connected load</span> (≤ 1). <span class="fm">Diversity factor = Σ individual max demands ÷ system max demand</span> (≥ 1).</p></div>
+<div class="bx i"><h3>Plant factors</h3><p><span class="fm">Capacity factor = E ÷ (C × T)</span>. <span class="fm">Plant use factor = E ÷ (C × hours of operation)</span>. Utilisation factor = max demand ÷ capacity. Reserve factor = LF ÷ CF.</p></div>
+<div class="bx e"><h3>Energy and cost</h3><p><span class="fm">E = C × LF × 8760</span> kWh for a year. <span class="fm">Cost per kWh = (fixed + operating) ÷ E</span>. A higher load factor lowers the fixed cost per kWh.</p></div>
+<div class="bx f"><h3>Fixed and operating cost</h3><p>Fixed: interest, depreciation, taxes, insurance (does not change with output). Operating: fuel, water, oil, maintenance (rises with output). State how staff pay is grouped.</p></div>
+<div class="bx i"><h3>Depreciation</h3><p>Straight line <span class="fm">(P − S) ÷ n</span>. Sinking fund <span class="fm">A = (P − S) r ÷ ((1 + r)ⁿ − 1)</span>. Diminishing value <span class="fm">k = 1 − (S ÷ P)^(1/n)</span>, charge = k × book value.</p></div>
+<div class="bx e"><h3>Tariff</h3><p><span class="fm">Z = a x + b y + c</span> (x max demand kW, y energy kWh). Flat demand Z = a x. Straight meter Z = b y. Block Z = b₁y₁ + b₂y₂ + … Two-part Z = a x + b y. Three-part Z = a x + b y + c.</p></div>
+<div class="bx i"><h3>Tariff graphs</h3><p>Against energy y: flat demand level; straight meter a line through the origin; block a broken line with falling slope; two-part a line of intercept a x and slope b; three-part intercept a x + c.</p></div>
+<div class="bx f"><h3>Base and peak plants</h3><p>Base: high capital, low running cost, long hours (nuclear, large coal, hydro). Peak: low capital, high running cost, few hours (diesel, gas turbine, pumped storage).</p></div>
+<div class="bx e"><h3>Selection of plant</h3><p>Load curve, capital and running cost, fuel and water, site, reliability, environment. Reserve above peak (about 15 to 20 %).</p></div>
+<div class="bx i"><h3>Safety</h3><p>Hierarchy of controls: eliminate, substitute, engineering, administrative, PPE last. Boiler: safety valve, water-level control, furnace purge and fuel trip. Nuclear: control reactivity, remove heat, confine radioactivity; ALARA; time, distance, shielding.</p></div>
+<div class="bx f"><h3>Environmental impact</h3><p>EIA stages: screening, scoping, baseline and prediction, public consultation, appraisal, monitoring. Thermal: SO₂, NOₓ, ash, hot water. Nuclear: AERB siting, zones, double-walled containment, waste, monitoring.</p></div>
+<div class="bx p"><h3>Links to Units I to IV</h3><p>Unit I gave the plant types and the load ideas. Units III and IV give the steam and nuclear plants whose costs are compared here.</p></div>
+<div class="bx e"><h3>Check yourself</h3><p>Why does a higher load factor lower the cost per kWh? Why is the diversity factor at least 1? Why does the two-part graph start above zero? Why is a gas turbine a peak plant?</p></div>
+</div></div>
+
+<section class="noprint" style="margin-top:20px"><h2>My last 24 hours checklist</h2>
+<div class="card chk"><div class="pbar" aria-hidden="true"><i id="pb"></i></div><p id="pt" style="margin:6px 0"></p><div id="cl"></div></div></section>
+<p class="note noprint">Print this sheet, or save it as a PDF from your phone's print menu.</p>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var sl=SCHEDULE.filter(function(x){return x.n===59})[0];
+$('when').textContent=sl?'Slip Test 5 on '+CME.fmt(sl.d)+' covers the fundamentals of Unit V. Use this page the evening before.':'Use this page the evening before your test.';
+var L=[['Open the Unit V concept map and trace the cost chain and the five tariffs with your finger','map5.html'],['Say the factor formulas aloud, then close the sheet and write them from memory',''],['Play a Unit V practice round','quiz.html?set=5'],['Redo one load factor problem and one cost per kWh problem with your own numbers','apply5.html'],['Watch the load duration and tariff graph animations','animations5.html'],['Read the three cases and write your reflections','cases5.html']];
+var D=CME.rd('cme_rev5',{});
+$('cl').innerHTML=L.map(function(x,i){return '<label><input type="checkbox" data-i="'+i+'"'+(D[i]?' checked':'')+'><span>'+CME.esc(x[0])+(x[1]?' <a href="'+x[1]+'">Open</a>':'')+'</span></label>'}).join('');
+function up(){var n=Object.keys(D).length;$('pb').style.width=Math.round(100*n/L.length)+'%';$('pt').textContent=n+' of '+L.length+' done'+(n===L.length?'. You are ready. 🎉':'')}
+document.querySelectorAll('#cl input').forEach(function(c){c.onchange=function(){if(c.checked)D[c.dataset.i]=1;else delete D[c.dataset.i];CME.wr('cme_rev5',D);up()}});up();
+})();
+</script></body></html>
