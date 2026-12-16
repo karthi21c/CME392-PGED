@@ -26,9 +26,11 @@ var RM=['','I','II','III','IV','V'];
 function fam(label,f){return {fam:label,f:f}}
 var G=[['Home','index.html'],
 ['Units',[['orientation.html','Start here'],['unit1.html','Unit I Introduction'],['unit2.html','Unit II','soon'],['unit3.html','Unit III','soon'],['unit4.html','Unit IV','soon'],['unit5.html','Unit V','soon']]],
-['Visualise',[fam('Animations',['animations.html','animations2.html','animations3.html','animations4.html']),fam('Concept map',['map1.html','map2.html','map3.html','map4.html'])]],
+['Visualise',[fam('Animations',['animations.html','animations2.html','animations3.html','animations4.html']),fam('Concept map',['map1.html','map2.html','map3.html','map4.html']),['sim1.html','Simulation (Unit I)']]],
 ['Study',[fam('Slides and videos',['content1.html','content2.html','content3.html','content4.html']),fam('Revision sheet',['revise1.html','revise2.html','revise3.html','revise4.html']),['keyanswers.html','Key answers'],['glossary.html','Glossary']]],
-['Practise',[['quiz.html','Practice and game'],fam('Apply it',['apply1.html','apply2.html','apply3.html','apply4.html']),fam('Cases',['cases.html','cases2.html','cases3.html','cases4.html']),['mistakes.html','My mistakes'],['tests.html','Tests'],['tutor.html','AI coach']]],
+['Practise',[['quiz.html','Practice and game'],fam('Apply it',['apply1.html','apply2.html','apply3.html','apply4.html']),fam('Cases',['cases.html','cases2.html','cases3.html','cases4.html']),['mistakes.html','My mistakes']]],
+['Exam',[['exam.html','Exam revision'],['quiz.html?set=mock','All-units mock'],['last24.html','The last 24 hours'],['tests.html','Tests and dates']]],
+['AI Coach','tutor.html'],
 ['Team arena','team.html']];
 function item(l){if(l.fam)return '<div class="fam"><span class="fl">'+l.fam+'</span><span class="fc">'+l.f.map(function(f,i){var on=f===cur;return '<a href="'+f+'"'+(on?' aria-current="page"':'')+' aria-label="'+l.fam+', Unit '+RM[i+1]+'">'+RM[i+1]+'</a>'}).join('')+'</span></div>';var u=/^unit(\d)/.exec(l[0]);var off=l[2]==='soon'&&!(S.units[u[1]-1]||{}).ready;return off?'<a class="soon" href="coming.html?u='+u[1]+'">'+l[1]+' (soon)</a>':'<a href="'+l[0]+'"'+(cur===l[0]?' aria-current="page"':'')+'>'+l[1]+'</a>'}
 var nav='<nav class="nav" aria-label="Sections">'+G.map(function(g,i){if(typeof g[1]==='string')return '<a class="top" href="'+g[1]+'"'+(cur===g[1]?' aria-current="page"':'')+'>'+g[0]+'</a>';

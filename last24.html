@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><title>The last 24 hours | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>.stp{counter-reset:s}.stp li{margin:6px 0}.day{border-left:6px solid var(--navy);padding-left:14px;margin:14px 0}.day h3{margin:0 0 4px}.links a{margin:3px 6px 3px 0}.ck label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:17px}.ck input{width:24px;height:24px}</style></head><body><div id="top"></div><main id="main">
+<h1>The last 24 hours</h1><p class="lede">Calm, small steps for the night before the exam. You have already learnt this. Now make it easy to recall.</p>
+<p class="ta">நேற்று இரவு பதட்டம் வேண்டாம். சின்ன steps, நல்ல தூக்கம், தெரிந்ததை முதலில் எழுதுங்கள்.</p>
+<h2>Tonight: a 2-hour plan</h2>
+<div class="tw"><table><thead><tr><th>Time</th><th>What to do</th></tr></thead><tbody>
+<tr><td>40 min</td><td>Read the revision sheet of each unit, one after another. Say each formula aloud.</td></tr>
+<tr><td>30 min</td><td>Solve two numericals from Apply it with the steps written out.</td></tr>
+<tr><td>20 min</td><td>Take the <a href="quiz.html?set=mock">all-units mock</a> and read every explanation.</td></tr>
+<tr><td>20 min</td><td>Say two 13-mark answers aloud: one line, diagram, points, closing line.</td></tr>
+<tr><td>10 min</td><td>Pack your bag with the checklist below, then sleep.</td></tr></tbody></table></div>
+<p><a class="btn alt" href="exam.html">Exam revision</a><a class="btn alt" href="glossary.html">Glossary</a><a class="btn alt" href="mistakes.html">My mistakes</a></p>
+<h2>Packing checklist</h2><div class="card ck" id="ck"></div><p class="note">Ticks stay on this device.</p>
+<h2>In the exam hall</h2>
+<ol class="stp"><li>Read the whole paper for 5 minutes. Underline the command words: define, explain, draw, derive, calculate.</li><li>Write the answers you know best first. Number each answer correctly.</li><li>Keep about 20 to 25 minutes for each 13-mark answer. Do not spend all your time on one question.</li><li>Draw every diagram with a pencil and ruler, and label it fully.</li><li>For numericals, show every step and write the unit with the answer.</li><li>If you are stuck, write the keywords you remember and move on. Come back at the end.</li><li>Keep the last 10 minutes to check question numbers and units.</li></ol>
+<p class="ta">தெரிந்த question முதலில். Diagram-ல் எல்லா label-ம் போடுங்கள். Numerical-ல் unit மறக்காதீர்கள்.</p>
+<script>(function(){var I=['Hall ticket and college ID card','Two or three blue or black pens','Pencil, eraser and scale','Calculator allowed by the university','Water bottle','Reach the centre 30 minutes early','Phone switched off and kept away'],st=CME.rd('cme_l24',{});
+document.getElementById('ck').innerHTML=I.map(function(t,i){return '<label><input type="checkbox" data-i="'+i+'"'+(st[i]?' checked':'')+'> '+CME.esc(t)+'</label>'}).join('');
+document.getElementById('ck').onchange=function(e){var c=e.target;if(c.dataset.i==null)return;if(c.checked)st[c.dataset.i]=1;else delete st[c.dataset.i];CME.wr('cme_l24',st)}})()</script>
+</main><footer id="foot"></footer></body></html>

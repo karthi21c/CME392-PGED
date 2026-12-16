@@ -58,3 +58,4 @@ html.no-ta .ta,html.no-ta .tm{display:none!important}
 
 .ddp .fam{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;border-bottom:1px solid var(--rule)}.ddp .fl{font-size:16px;font-weight:700;color:var(--navy)}.ddp .fc{display:flex;gap:6px}.ddp .fc a{display:inline-block;min-width:44px;min-height:40px;line-height:24px;padding:8px 6px;text-align:center;border:1.5px solid var(--navy);border-radius:8px;font-size:14px;border-bottom:1.5px solid var(--navy)}.ddp .fc a[aria-current]{background:var(--navy);color:#fff}.ddp .fam:last-child{border-bottom:0}
 .ddp .fl{white-space:nowrap}
+#uf{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#uf button{min-height:44px;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font:700 15px var(--body);cursor:pointer}#uf button[aria-pressed=true]{background:var(--navy);color:#fff}
