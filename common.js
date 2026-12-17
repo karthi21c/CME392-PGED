@@ -32,6 +32,8 @@ function norm(t){return String(t)
  .replace(/%/g,' percent').replace(/\bRs\.?\s?/g,'rupees ').replace(/\bT-s\b/gi,'T S').replace(/\bh-s\b/gi,'H S').replace(/\bP-v\b/gi,'P V')
  .replace(/\bvs\.?\b/g,'versus').replace(/\be\.g\./g,'for example').replace(/\bi\.e\./g,'that is').replace(/\bCO2\b/g,'C O 2').replace(/\bSO2\b/g,'S O 2')
  .replace(/([A-Za-z])-(\d)/g,'$1 $2').replace(/Δ/g,' delta ').replace(/η/g,' eta ').replace(/[≈]/g,' about ').replace(/÷/g,' divided by ').replace(/×/g,' into ').replace(/[→]/g,' gives ').replace(/[×x](?=\s?10\^?)/g,' into ')
+ .replace(/CO₂/g,'C O 2').replace(/[₀-₉]/g,function(c){return ' '+(c.charCodeAt(0)-0x2080)+' '}).replace(/\+/g,' plus ').replace(/=/g,' equals ')
+ .replace(/([A-Za-z0-9\)\]])[-–]?(?=[\u0B80-\u0BFF])/g,'$1 ').replace(/([\u0B80-\u0BFF])[-–]?(?=[A-Za-z0-9\(])/g,'$1 ')
  .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,' ').replace(/\s+/g,' ').trim()}
 function segs(t){var w=norm(t).split(' '),out=[],cur=null;
  w.forEach(function(x){if(!x)return;var ta=TA.test(x);if(cur&&cur.ta===ta)cur.t+=' '+x;else{cur={ta:ta,t:x};out.push(cur)}});
