@@ -44,7 +44,7 @@ function wire(c){var r=$('rf');r.value=R[c.id]||'';r.oninput=function(){R[c.id]=
 function tabs(){$('tabs').innerHTML=CASES.map(function(c){return '<button data-id="'+c.id+'"'+(DONE[c.id]?' class="dn"':'')+' aria-pressed="'+(c.id===cur)+'">Case '+c.id+'</button>'}).join('');document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(+b.dataset.id)}})}
 var cur=+(location.hash.replace('#c',''))||2;
 function show(id){cur=id;history.replaceState(null,'','#c'+id);tabs();var c=CASES.filter(function(x){return x.id===id})[0];
- $('case').innerHTML='<h2>Case '+c.id+': '+E(c.t)+'</h2>'+gc(c)+'<p>'+E(c.story)+'</p>'+(c.fix?'<p class="note">'+E(c.fix)+'</p>':'')+'<div id="tool"></div>';
+ $('case').innerHTML='<h2>Case '+c.id+': '+E(c.t)+'</h2>'+gc(c)+'<p>'+E(c.story)+' '+CME.lisBtn(c.story)+'</p>'+(c.fix?'<p class="note">'+E(c.fix)+'</p>':'')+'<div id="tool"></div>';
  ({2:c2,3:c3,4:c4,5:c5})[id](c);$('case').insertAdjacentHTML('beforeend',refl(c,RQ[id]));wire(c)}
 var RQ={2:'Which weight did you change to make the other site win? What does that tell you about how decisions on plants are really made, and who should be asked about the weights?',3:'Why is a hybrid (battery for short outages, diesel for long ones) often the safest choice for a hospital? What would you check before ordering the equipment?',4:'What happens to the combined efficiency if the HRSG captures only half the exhaust heat? Which part of the plant would you improve first, and why?',5:'List two reasons a mill owner might still choose to make electricity only, and one reason cogeneration is better for the village around the mill.'};
 /* ---------- Case 2 ---------- */

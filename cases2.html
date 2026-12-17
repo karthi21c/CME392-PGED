@@ -60,7 +60,7 @@ function qa(c){var h='<div class="card"><h3>Step 1. Guiding questions</h3><p cla
  c.an.forEach(function(a,i){h+='<div class="qa"><span class="lv">'+E(a[0])+'</span><p>'+(i+1)+'. '+E(a[1])+'</p><button class="btn alt mrb" type="button" data-i="'+i+'">Show model response</button><div class="mr" id="mr'+i+'" hidden>'+E(a[2])+'</div></div>'});
  return h+'</div>'}
 function show(id){cur=id;history.replaceState(null,'','#c'+id);tabs();var c=CASES.filter(function(x){return x.id===id})[0];
- $('case').innerHTML='<h2>Case '+c.id+': '+E(c.t)+'</h2>'+gc(c)+'<p>'+E(c.story)+'</p><div id="tool"></div>'+qa(c);
+ $('case').innerHTML='<h2>Case '+c.id+': '+E(c.t)+'</h2>'+gc(c)+'<p>'+E(c.story)+' '+CME.lisBtn(c.story)+'</p><div id="tool"></div>'+qa(c);
  ({1:c1,2:c2,3:c3})[id](c);
  $('rel').onclick=function(){$('anl').hidden=false;this.hidden=true;$('anl').scrollIntoView({behavior:'smooth',block:'nearest'})};
  document.querySelectorAll('.mrb').forEach(function(b){b.onclick=function(){var m=$('mr'+b.dataset.i);m.hidden=!m.hidden;b.textContent=m.hidden?'Show model response':'Hide model response'}});

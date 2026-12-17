@@ -53,6 +53,8 @@ CME.listenPage=function(){var sel=String(getSelection?getSelection():'').trim();
  if(window.speechSynthesis&&speechSynthesis.speaking&&!sel){CME.stopSay();return}
  var t=sel;if(!t){var m=document.getElementById('main')||document.body;var p=[];['h1','.lede','.gc'].forEach(function(q){var e=m.querySelector(q);if(e)p.push(e.innerText)});if(p.length<2){var f=m.querySelector('p');if(f)p.push(f.innerText)}t=p.join('. ')}
  CME.sayNote(CME.say(t))};
+CME.lisBtn=function(en,ta){return '<button type="button" class="lis" data-listen="'+CME.esc(en||'').replace(/"/g,'&quot;')+'"'+(ta?' data-listen-ta="'+CME.esc(ta).replace(/"/g,'&quot;')+'"':'')+' aria-label="Listen">🔊 Listen</button>'};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-listen]');if(!b)return;var t=b.getAttribute('data-listen'),ta=b.getAttribute('data-listen-ta');if(ta&&!document.documentElement.classList.contains('no-ta'))t+='. '+ta;CME.sayNote(CME.say(t))});
 })();
 
 if(CME.rd('cme_ta',1)===0)document.documentElement.classList.add('no-ta');
