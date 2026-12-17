@@ -848,6 +848,55 @@ window.KA4=[
      "Closing line written"
     ],
     "ta": "LMFBR: moderator இல்ல, 3 loop, sodium, Pu-239 உருவாகும்."
+   },
+   {
+    "q": "Discuss the challenges in the design and operation of gas cooled and liquid metal cooled reactors.",
+    "diagram": "Draw two small block sketches (conceptual): gas cooled core with circulator and heat exchanger; sodium cooled core with primary loop, intermediate heat exchanger and steam generator.",
+    "parts": [
+     {
+      "h": "Introduction",
+      "m": 2,
+      "pts": [
+       "Gas cooled reactors use a graphite moderator with CO₂ or helium; liquid metal cooled reactors use sodium and no moderator. Each coolant brings its own design problems."
+      ]
+     },
+     {
+      "h": "Challenges of gas cooled reactors",
+      "m": 4,
+      "pts": [
+       "Low power density, so the core and the pressure vessel are large.",
+       "Gas carries heat poorly, so it needs high pressure and large circulators; the pumping power is high.",
+       "At high temperature CO₂ attacks graphite; helium is costly and leaks easily, so seals must be tight.",
+       "After a loss of pressure the gas removes decay heat poorly, so safety systems are needed."
+      ]
+     },
+     {
+      "h": "Challenges of liquid metal cooled reactors",
+      "m": 4,
+      "pts": [
+       "Sodium reacts violently with water and burns in air, so an intermediate loop and an inert gas cover are used.",
+       "Primary sodium becomes radioactive, so the loop needs shielding and careful maintenance.",
+       "Sodium is opaque, so inspection and refuelling are difficult; it must also be kept hot so that it does not freeze.",
+       "The core needs highly enriched fuel and faces a high neutron flux, so melt-down safety and material damage are concerns."
+      ]
+     },
+     {
+      "h": "Summary",
+      "m": 3,
+      "pts": [
+       "Gas cooled: the main problems are size, pumping power and gas leakage. Liquid metal cooled: the main problems are the sodium–water reaction, radioactivity and safe handling. Both need strong safety and quality control."
+      ]
+     }
+    ],
+    "close": "Gas cooled reactors struggle with size and pumping power; sodium cooled reactors struggle with safe handling of the coolant.",
+    "key": [
+     "Sketch drawn and labelled",
+     "Introduction (about 2 marks)",
+     "Gas cooled challenges (about 4 marks)",
+     "Liquid metal cooled challenges (about 4 marks)",
+     "Summary and closing line written"
+    ],
+    "ta": "Gas cooled: பெரிய core, அதிக pumping power, gas leakage. Sodium cooled: தண்ணீருடன் வெடிக்கும், radioactive ஆகும், பார்க்க கடினம்."
    }
   ],
   "b": {
