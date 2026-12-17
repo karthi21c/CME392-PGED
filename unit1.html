@@ -42,7 +42,7 @@
 
 <section class="blk" id="rf1"></section>
 
-<section class="blk"><h2>Exit ticket</h2><p>Two minutes: (1) the clearest idea today, (2) one thing still unclear.</p><textarea id="et" rows="4" style="width:100%;font:inherit" aria-label="Exit ticket"></textarea><p class="note">Saved on this device. Show it to your faculty if you want help.</p>
+<section class="blk"><h2>Exit ticket</h2><p>Two minutes. Write one line for each.</p><label for="etc"><b>1. The clearest idea today</b></label><textarea id="etc" rows="2" style="width:100%;font:inherit" aria-label="The clearest idea today"></textarea><label for="et"><b>2. One thing still unclear</b></label><textarea id="et" rows="2" style="width:100%;font:inherit" aria-label="One thing still unclear"></textarea><p class="note">Saved on this device. Show it to your faculty if you want help.</p>
 <div id="etlive" hidden><p><label>Session no. <input id="etses" type="number" min="1" max="99" style="width:72px"></label> <label>How well did you understand today? <select id="etr"><option value="">Choose</option><option value="1">1 Not at all</option><option value="2">2 A little</option><option value="3">3 Partly</option><option value="4">4 Mostly</option><option value="5">5 Very well</option></select></label></p>
 <p><label>Register number <input id="etreg" inputmode="numeric" maxlength="14" size="16" autocomplete="off"></label> <label>Class code <input id="etcode" maxlength="12" size="10" autocomplete="off"></label></p>
 <p><button class="btn" id="etsend">📤 Send to my faculty</button> <span id="etmsg" class="ok" aria-live="polite"></span></p><p class="note">Your faculty reads this to plan the next class. Write in English, Tamil or Thanglish.</p></div>
@@ -129,7 +129,7 @@ $('cs').querySelector('tbody').innerHTML=F.map(function(f,r){return '<tr><td>'+f
 function sc(){var w=[],s=[[0,0,0]][0];var t=[0,0,0];document.querySelectorAll('#cs tbody tr').forEach(function(tr){var i=tr.querySelectorAll('input');var wt=Math.max(1,Math.min(5,+i[0].value||1));for(var c=0;c<3;c++)t[c]+=wt*Math.max(1,Math.min(5,+i[c+1].value||1))});
  $('ta').textContent=t[0];$('tb').textContent=t[1];$('tc').textContent=t[2];var m=Math.max.apply(null,t),n=['A','B','C'].filter(function(x,i){return t[i]===m});$('win').textContent='Highest score: site '+n.join(' and ')+'. Change the weights or scores and see what happens. Is the best score always the best choice for the people who live there?'}
 document.querySelectorAll('#cs input').forEach(function(i){i.oninput=sc});sc();
-['r1','et'].forEach(function(id){var k='cme_'+id;$(id).value=CME.rd(k,'');$(id).oninput=function(){CME.wr(k,$(id).value)}});
+['r1','et','etc'].forEach(function(id){var k='cme_'+id;$(id).value=CME.rd(k,'');$(id).oninput=function(){CME.wr(k,$(id).value)}});
 (function(){if(!SITE.analytics.endpoint)return;$('etlive').hidden=false;var P=CME.prof(),T=CME.today(),cs=SCHEDULE.filter(function(x){return x.d<=T&&x.t==='Lecture'}).pop();
  $('etreg').value=P.reg||'';$('etcode').value=P.code||'';if(cs)$('etses').value=cs.n;
  function m(t){$('etmsg').textContent=t}
@@ -138,7 +138,7 @@ document.querySelectorAll('#cs input').forEach(function(i){i.oninput=sc});sc();
   if(!p.code){m('Type the class code your faculty gave you.');return}
   if(!$('etr').value||!$('etses').value){m('Choose the session number and how well you understood.');return}
   $('etsend').disabled=true;m('Sending…');
-  CME.api('exit',{session:+$('etses').value,rating:+$('etr').value,muddy:$('et').value}).then(function(r){$('etsend').disabled=false;m(r.ok?'✅ Sent. Thank you.':CME.apiMsg(r.error))})}})();
+  CME.api('exit',{session:+$('etses').value,rating:+$('etr').value,muddy:$('et').value,comment:$('etc').value}).then(function(r){$('etsend').disabled=false;m(r.ok?'✅ Sent. Thank you.':CME.apiMsg(r.error))})}})();
 if(location.hash){var e=document.querySelector(location.hash);if(e&&e.tagName==='DETAILS')e.open=true}
 })();
 </script><script>UNIFORM(1)</script><script src="present.js"></script></body></html>

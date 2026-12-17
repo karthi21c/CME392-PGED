@@ -48,6 +48,7 @@ function y3(){var cs=curSession(),prev=null,bank=(window.QDATA||[]).filter(funct
 if($('y3'))y3();
 /* Exit ticket */
 if($('et')){var k='cme_et_u'+cfg.n;$('et').value=CME.rd(k,'');$('et').oninput=function(){CME.wr(k,$('et').value)};
+ var kc='cme_etc_u'+cfg.n;$('etc').value=CME.rd(kc,'');$('etc').oninput=function(){CME.wr(kc,$('etc').value)};
  (function(){if(!SITE.analytics.endpoint)return;$('etlive').hidden=false;var P=CME.prof(),cs=L.filter(function(x){return x.d<=T}).pop()||L[0];
   $('etreg').value=P.reg||'';$('etcode').value=P.code||'';if(cs)$('etses').value=cs.n;
   function m(t){$('etmsg').textContent=t}
@@ -56,6 +57,6 @@ if($('et')){var k='cme_et_u'+cfg.n;$('et').value=CME.rd(k,'');$('et').oninput=fu
    if(!p.code){m('Type the class code your faculty gave you.');return}
    if(!$('etr').value||!$('etses').value){m('Choose the session number and how well you understood.');return}
    $('etsend').disabled=true;m('Sending…');
-   CME.api('exit',{session:+$('etses').value,rating:+$('etr').value,muddy:$('et').value}).then(function(r){$('etsend').disabled=false;m(r.ok?'✅ Sent. Thank you.':CME.apiMsg(r.error))})}})()}
+   CME.api('exit',{session:+$('etses').value,rating:+$('etr').value,muddy:$('et').value,comment:$('etc').value}).then(function(r){$('etsend').disabled=false;m(r.ok?'✅ Sent. Thank you.':CME.apiMsg(r.error))})}})()}
 if(location.hash){var e=document.querySelector(location.hash);if(e&&e.tagName==='DETAILS')e.open=true}
 };
