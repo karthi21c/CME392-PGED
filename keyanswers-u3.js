@@ -824,6 +824,11 @@ window.KA3=[
     "q": "Why is draught control necessary?",
     "a": "Too little air gives smoke and CO; too much air wastes heat in the flue gas. Control keeps the correct air supply at each load, using dampers on air and gas ducts, inlet guide vanes or fan speed control.",
     "ta": "Air குறைந்தால் smoke, CO; அதிகமானால் வெப்பம் வீண். Damper, guide vane, fan speed மூலம் draught-ஐ control செய்யலாம்."
+   },
+   {
+    "q": "Explain briefly the working of a steam jet draught system.",
+    "a": "A jet of high-pressure steam expands in a nozzle and leaves at high velocity. It drags the surrounding gas along with it (entrainment) and so makes a low pressure beside the jet, which keeps the gas moving. Induced type: the nozzle is in the smoke box or at the base of the chimney, pointing up the chimney, so it draws the flue gas out of the furnace and drives it up (locomotives). Forced type: the nozzle is under the grate and draws air into the fuel bed. Merits: simple, compact, no fan or motor, cheap, easy to maintain, works when the fire is first lit. Demerits: it uses steam, which is wasteful; noisy; low efficiency; not suitable for large plants.",
+    "ta": "Steam jet draught-ல் high pressure steam nozzle வழியாக அதிக வேகத்தில் வெளிவரும்; அது பக்கத்தில் உள்ள gas-ஐ இழுத்துச் செல்லும், அதனால் low pressure உண்டாகி gas நகரும். Induced type-ல் nozzle chimney அடியில் இருந்து flue gas-ஐ வெளியே இழுக்கும் (locomotive); forced type-ல் grate-க்கு கீழே இருந்து காற்றை உள்ளே தள்ளும். Fan, motor தேவையில்லை, எளிது; ஆனால் steam செலவாகும், சத்தம், efficiency குறைவு, பெரிய plant-க்கு ஏற்றதல்ல."
    }
   ],
   "bs": [
