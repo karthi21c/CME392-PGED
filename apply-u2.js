@@ -42,7 +42,7 @@ reg('U-act',9104,'core','A4 · Air at excess',function(){
  [{l:'Stoichiometric air',u:'kg/kg',v:a,d:3,f:'11.5 C + 34.5 (H − O/8) + 4.31 S'},{l:'Actual air',u:'kg/kg',v:act,d:3,f:f(a,3)+' × (1 + '+ex+'/100)'},{l:'Air for 1 tonne of coal',u:'tonne',v:act,d:2,f:'actual air in kg per kg equals tonnes per tonne = '+f(act,3)}],
  'Actual air = (1 + excess fraction) × stoichiometric air','Check: excess is added to the air, not to the coal mass. 1 kg per kg is the same number as 1 tonne per tonne.')});
 reg('U-co',9105,'core','A5 · Cost of carbon monoxide',function(){
- var c=coal(),G_=gcv(c),sh=rn(1,5),cco=c.C*sh/100,lp=23670,loss=cco*lp,pc=loss/G_*100;
+ var c=coal(),G_=gcv(c),sh=rn(1,5),cco=c.C*sh/100,lp=23680,loss=cco*lp,pc=loss/G_*100;
  return N('In the coal with '+cstr(c)+', '+sh+' % of the carbon burns only to CO. Use 33.85 MJ/kg C for CO₂ and 10.17 MJ/kg C for CO. The Dulong GCV of this coal is '+f(G_,0)+' kJ/kg. Find the heat lost per kg of coal and as a share of the GCV.',
  [{l:'Carbon burnt to CO',u:'kg/kg coal',v:cco,d:5,f:f(c.C,4)+' × '+sh+'/100'},{l:'Loss per kg carbon',u:'kJ/kg C',v:lp,d:0,f:'33.85 − 10.17 ≈ 23.67 MJ (from 5654 kcal)'},{l:'Heat lost',u:'kJ/kg coal',v:loss,d:1,f:f(cco,5)+' × 23,670'},{l:'Share of GCV',u:'%',v:pc,d:2,f:f(loss,1)+' ÷ '+f(G_,0)+' × 100'}],
  'Loss = carbon to CO × (33.85 − 10.17) MJ/kg C','Check: the loss is the heat not released, 23.67 MJ per kg of carbon. Using 10.17 as the loss is the common slip; that is the heat released.',{tol:.03})});
