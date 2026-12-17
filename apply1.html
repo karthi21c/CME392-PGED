@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><title>Unit I Apply it | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="steam-data.js"></script><script src="thermo.js"></script><script src="anim.js"></script><script src="apply-core.js"></script>
+<!doctype html><html lang="en"><head><title>Unit I Apply it | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="steam-data.js"></script><script src="thermo.js"></script><script src="anim.js"></script><script src="apply-core.js"></script><script src="apply-exam.js"></script>
 <style>
 .lv{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.lv button,.pk button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;font:700 15px var(--body);cursor:pointer;min-height:44px}
 .lv button[aria-pressed=true],.pk button[aria-pressed=true]{background:var(--navy);color:#fff}.pk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pk button{font-size:14px;min-height:40px}
@@ -27,7 +27,8 @@ var $=function(i){return document.getElementById(i)},G=window.APPLYGEN,LV=[
 [2,'2 · What if?','Predict first, then test it.',['W-rank','W-gas']],
 [3,'3 · Calculate','Work out the numbers. Each plant has its own problem.',['N-rank','N-steam','N-diesel','N-gas','N-hydro','N-wind','N-mhd','N-comb','N-cogen','N-geo','N-chain','N-solar','N-wave']],
 [4,'4 · Fix the fault','A plant is not working well. Find out why.',['F-wet','F-gas']],
-[5,'5 · Design a plant','Choose a plant for a real need and give your reasons.',['D-design']]];
+[5,'5 · Design a plant','Choose a plant for a real need and give your reasons.',['D-design']],
+[6,'6 · Exam problems','Longer steam-table problems like Part C: reheat, feed heater, mixed flows, cogeneration, gas plus steam.',['E-reh','E-open','E-mix','E-cog','E-cc']]];
 var lv=0,gid=null,H=CME.rd('cme_apply',{});
 function mode(){return document.querySelector('input[name=md]:checked').value}
 function drawLv(){$('lv').innerHTML=LV.map(function(l,i){var n=l[3].filter(function(g){return H[g]&&H[g].c>0}).length;return '<button type="button" data-i="'+i+'" aria-pressed="'+(i==lv)+'">'+l[1]+(n?' <span>✅ '+n+'/'+l[3].length+'</span>':'')+'</button>'}).join('');$('lvd').textContent=LV[lv][2]}
