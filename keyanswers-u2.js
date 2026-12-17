@@ -1317,7 +1317,12 @@ window.KA2=[
     "q": "List the uses of ash.",
     "a": "Fly ash is used in cement and concrete, bricks and blocks, road and embankment filling, mine filling and soil improvement.",
     "ta": "Ash-ஐ cement, bricks, road embankment, mine filling ஆகியவற்றில் பயன்படுத்தலாம்."
-   }
+   },
+{
+ "q": "Why is ash disposal very challenging? Sketch the schematic of an ash disposal unit and name the methods.",
+ "a": "Why challenging: Indian coal has a high ash content (about 30 to 45 %, up to 60 % in some coals), so a 500 MW unit makes thousands of tonnes of ash a day. The ash is fine, abrasive and dusty; it needs large land for ponds or landfill, large quantities of water for slurry, and can pollute air and water (heavy metals can leach into ground water). Rules require power plants to put the fly ash to use (cement, bricks, roads) instead of dumping it. Methods: mechanical (belt or scraper conveyor), hydraulic (slurry to pit or pond), pneumatic (air conveying to silo), and steam-jet or jet-pump systems. Schematic flow: furnace bottom ash hopper and ESP and economiser hoppers, then crusher or clinker grinder, then conveying (hydraulic, pneumatic or mechanical), then ash sump or silo, then disposal (ash pond or dry storage) or utilisation (cement, bricks, road). Sketch labels: (conceptual) bottom ash hopper, ESP hoppers, crusher, conveyor (hydraulic / pneumatic / mechanical), sump or silo, ash pond or dry storage, utilisation (cement, bricks, road).",
+ "ta": "Indian coal-ல் ash 30–45% இருப்பதால் தினமும் ஆயிரக்கணக்கான டன் ash உருவாகும். இதற்கு நிலம், தண்ணீர் நிறைய தேவை; காற்று, தண்ணீர் மாசுபடும். அதனால் ash-ஐ cement, bricks, road-க்கு பயன்படுத்த வேண்டும்."
+}
   ],
   "bs": [
    {

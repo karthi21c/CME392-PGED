@@ -144,6 +144,11 @@ window.KA=[
 "q": "Why are diesel plants used for standby supply?",
 "a": "They start within minutes, are compact and need little water. So they can supply power quickly when the grid fails.",
 "ta": "சில நிமிடங்களில் start ஆகும், compact-ஆனது, குறைந்த water போதும்; grid fail ஆனால் உடனே மின்சாரம் தரும்."
+},
+{
+ "q": "State the factors to be considered for the selection of a diesel power plant (and its site).",
+ "a": "Where it suits: small and medium capacity (about 2 to 50 MW as a central station, smaller as standby); standby or peak-load duty beside a steam or hydro station; remote places with no coal, water or grid; quick start and stop needed; short construction time. Site factors: near the load centre (less transmission cost and loss); easy road access and fuel transport; good foundation sub-soil; small water supply for cooling; away from the town so that smoke and noise do not trouble people. Costs: the fuel is costly, so it is best where the running hours are few.",
+ "ta": "Diesel plant: சிறிய, நடுத்தர capacity (2–50 MW), standby, peak load, quick start. Site: load centre அருகில், fuel கொண்டுவர road வசதி, உறுதியான foundation, கொஞ்சம் தண்ணீர், ஊருக்கு வெளியே."
 }
 ],
 "b": {

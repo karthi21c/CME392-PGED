@@ -691,7 +691,12 @@ window.KA4=[
     "q": "Name the gases used in gas cooled reactors and say why.",
     "a": "Carbon dioxide and helium. They absorb few neutrons, do not corrode and stay gaseous; helium also allows very high temperature.",
     "ta": "CO₂, helium: neutron absorb பண்ணாது, corrosion இல்ல."
-   }
+   },
+{
+ "q": "Explain the working of a homogeneous reactor with a neat sketch. State its merits and limitations.",
+ "a": "Working: in a homogeneous reactor the fuel is dissolved or suspended in the moderator, so the core is one uniform liquid (for example uranyl sulphate or uranyl nitrate in light or heavy water). The fuel solution is critical in the core vessel, where fission heats it. A pump circulates the hot solution through a heat exchanger (steam generator); the steam drives the turbine and generator, and the cooled solution returns to the core. A gas separator and recombiner handle the hydrogen and oxygen released by radiation. A blanket of fertile material (thorium or U-238) around the core may be used to breed fuel. Merits: no fuel elements to make; fuel can be added and fission products removed while running; simple core; easy to reprocess the liquid fuel. Limitations: the solution corrodes and erodes the circuit; hydrogen and oxygen form by radiolysis and must be recombined; the whole circulating loop becomes radioactive, so leaks are a serious hazard; remote maintenance. Because of these problems it remains experimental. Sketch labels: (conceptual) core vessel with fuel solution, circulating pump, heat exchanger / steam generator, gas separator and recombiner, blanket (breeding), shielding, steam to turbine, feed water return.",
+ "ta": "Homogeneous reactor-ல் fuel, moderator-உடன் கலந்து ஒரே liquid ஆக இருக்கும். அந்த solution core-ல் fission ஆகி சூடாகி, pump மூலம் heat exchanger-க்கு போய் steam உருவாக்கும். Fuel element தேவையில்லை; ஆனால் corrosion, radioactive loop, gas உருவாதல் பிரச்சனைகள் உள்ளன."
+}
   ],
   "bs": [
    {

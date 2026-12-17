@@ -480,7 +480,12 @@ window.KA3=[
     "q": "What is a supercritical boiler? State the critical point of water.",
     "a": "A supercritical boiler works above the critical pressure of water. The critical point is 22.06 MPa (about 218 atm) and 373.95 C. Above it there is no boiling and no latent heat, water changes smoothly to steam, so no drum is used and the boiler is once-through.",
     "ta": "Critical point: 22.06 MPa, 373.95 °C. அதற்கு மேல் boiling இல்லை, latent heat இல்லை, drum வேண்டாம்; once-through boiler தான்."
-   }
+   },
+{
+ "q": "Explain the working of the Schmidt-Hartmann boiler with its merits and demerits.",
+ "a": "Working: it has two circuits. The primary circuit is closed and holds distilled water that circulates by natural circulation through the furnace tubes. The hot gases raise steam in it at a high pressure (about 100 bar). This steam passes through a coil submerged in the water of an evaporator drum (the secondary circuit) and condenses there, giving its latent heat. The heat boils the ordinary feed water in the drum at a lower pressure (about 60 bar). The secondary steam goes through the superheater to the turbine. The primary condensate returns to the furnace tubes. The action is like a transformer: heat passes between two pressures. Merits: the furnace tubes carry only pure water in a closed circuit, so they do not scale; high heat flux is possible; the impure feed water scales only in the drum coil, which is easy to clean. Demerits: complex and costly (two circuits, two drums); extra heat-transfer step; not used for large modern units. Sketch labels: furnace, primary circuit tubes, primary drum with distilled water, submerged heating coil, evaporator drum (impure feed water), steam to superheater, feed pump, low-pressure feed heater, primary circulating tubes.",
+ "ta": "Schmidt-Hartmann boiler-ல் இரண்டு circuit. Primary-ல் distilled water; அது furnace-ல் அதிக pressure steam ஆகி, secondary drum-ல் உள்ள feed water-ஐ கொதிக்க வைக்கும். Furnace tube-ல் scale இல்லை; ஆனால் அமைப்பு சிக்கலானது, செலவு அதிகம்."
+}
   ],
   "bs": [
    {
