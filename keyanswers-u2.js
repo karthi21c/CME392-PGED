@@ -174,6 +174,11 @@ window.KA2=[
   "n": 15,
   "topic": "Heating values and fuel composition",
   "two": [
+{
+ "q": "How is the lower heating value of coal measured?",
+ "a": "The bomb calorimeter measures the gross (higher) calorific value, by burning a weighed sample in oxygen at about 25 to 30 bar inside a sealed bomb in water. The lower value is not measured directly: it is calculated by subtracting the latent heat of the water vapour formed, NCV = GCV - 2442 (9H + W) kJ/kg.",
+ "ta": "Bomb calorimeter-ல் GCV அளக்கலாம். NCV-ஐ நேரடியாக அளக்க முடியாது; GCV-ல் இருந்து NCV = GCV − 2442 (9H + W) என்ற formula-வால் கணக்கிடுவோம்."
+},
    {
     "q": "Define calorific value. Differentiate GCV and NCV.",
     "a": "Calorific value is the heat released when a unit mass of fuel burns completely. GCV (higher) includes the latent heat of the water vapour formed, which is recovered by condensing it. NCV (lower) does not include it, because in a boiler the vapour leaves with the flue gas. NCV = GCV − 2442 (9H + W) kJ/kg, with H and W as mass fractions.",
@@ -292,6 +297,11 @@ window.KA2=[
   "n": 16,
   "topic": "Classification and properties of coal",
   "two": [
+{
+ "q": "Classify coal by carbon content and give the ranges.",
+ "a": "By carbon content (PPE book): anthracite more than 92 %, bituminous about 70 to 80 %, lignite and brown coal less than 50 %. A higher rank means more carbon, higher heating value and less moisture.",
+ "ta": "Carbon content-படி: anthracite 92%-க்கு மேல், bituminous சுமார் 70–80%, lignite 50%-க்கும் குறைவு. Rank கூடினால் carbon கூடும், moisture குறையும்."
+},
    {
     "q": "Classify the coal.",
     "a": "By rank, from lowest to highest carbon: peat, lignite, sub-bituminous, bituminous and anthracite. Higher rank means more fixed carbon, higher heating value and less moisture.",
@@ -1293,6 +1303,11 @@ window.KA2=[
   "n": 23,
   "topic": "Ash handling and uses of ash",
   "two": [
+{
+ "q": "State the advantages of the hydraulic, pneumatic and mechanical ash handling systems.",
+ "a": "Hydraulic: carries the ash in high-velocity water to a sump; suits large plants; needs a large quantity of water. Pneumatic: air carries the ash through pipes; clean and dust-free; pipes can be routed freely; easy maintenance; no water needed; dry fly ash can be sold to the cement industry. Mechanical: a belt conveyor carries water-sealed ash continuously to a bunker.",
+ "ta": "Hydraulic-ல் ash தண்ணீரில் கலந்து sump-க்கு போகும்; நிறைய தண்ணீர் தேவை. Pneumatic-ல் காற்றால் தூசி இல்லாமல் போகும்; தண்ணீர் தேவையில்லை; maintenance எளிது."
+},
    {
     "q": "Why is an ash handling system needed?",
     "a": "A large coal plant produces thousands of tonnes of ash a day, with bottom ash and fly ash. It must be removed safely, cooled and disposed of, otherwise the furnace chokes, the dust pollutes and storage space runs out.",

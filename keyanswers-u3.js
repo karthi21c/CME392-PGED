@@ -466,6 +466,11 @@ window.KA3=[
   "n": 28,
   "topic": "Loeffler, Schmidt-Hartmann, Velox, supercharged and supercritical boilers",
   "two": [
+{
+ "q": "Define a supercritical boiler. What is the effect of supercritical pressure on the cycle?",
+ "a": "A supercritical boiler works above the critical pressure of water, 22.06 MPa (about 221 bar; critical temperature about 374 C). At this pressure water does not boil. It changes smoothly to steam, so there is no drum and the boiler is of the once-through type. Effect on the cycle: the mean temperature of heat addition rises, so the efficiency rises. The exhaust steam becomes wetter, so reheating is used. Costlier materials are needed.",
+ "ta": "Supercritical boiler என்பது 22.06 MPa-க்கு மேல் pressure-ல் இயங்கும் once-through boiler; இங்கே தண்ணீர் கொதிக்காமல் நேரடியாக steam ஆகும், drum இல்லை. Mean temperature of heat addition கூடுவதால் efficiency கூடும்; ஆனால் exhaust ஈரமாகும், அதனால் reheat தேவை."
+},
    {
     "q": "State the principle of the Schmidt-Hartmann boiler.",
     "a": "It has two circuits. A closed primary circuit of clean (distilled) water is heated in the furnace tubes and makes high pressure steam. This steam passes through coils immersed in a secondary drum and boils ordinary feed water to make the working steam. The furnace tubes see only clean water, so no scale forms in them.",
@@ -1241,6 +1246,11 @@ window.KA3=[
   "n": 33,
   "topic": "Deaerators, feed heaters, air ejectors, feed pumps, injectors and feed water control",
   "two": [
+{
+ "q": "What are the functions of a steam trap?",
+ "a": "A steam trap is an automatic valve that lets condensate, air and other non-condensable gases out of a steam line or steam-using equipment, but does not let live steam escape. Functions: (1) removes condensate so that steam stays dry and heat transfer is good; (2) stops loss of live steam, so fuel is saved; (3) discharges air and non-condensable gases; (4) prevents water hammer and corrosion caused by condensate. Types: mechanical (float, inverted bucket), thermostatic, thermodynamic (disc).",
+ "ta": "Steam trap என்பது steam line-ல் சேரும் condensate-ஐயும் air-ஐயும் வெளியேற்றி, உண்மையான steam வெளியே போகாமல் தடுக்கும் automatic valve. இதனால் fuel மிச்சமாகும், water hammer வராது."
+},
    {
     "q": "What is the function of a deaerator?",
     "a": "A deaerator removes dissolved oxygen and carbon dioxide from the feed water by heating it with steam to saturation, because the gases corrode the boiler and pipes. It also acts as an open feed water heater and a storage tank.",

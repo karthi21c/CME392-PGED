@@ -397,6 +397,11 @@ window.KA=[
 "topic": "Reheat and regenerative cycles",
 "two": [
 {
+ "q": "Define a supercritical boiler. What is the effect of supercritical pressure on the cycle?",
+ "a": "A supercritical boiler works above the critical pressure of water, 22.06 MPa (about 221 bar; critical temperature about 374 C). At this pressure water does not boil. It changes smoothly to steam, so there is no drum and the boiler is of the once-through type. Effect on the cycle: the mean temperature of heat addition rises, so the efficiency rises. The exhaust steam becomes wetter, so reheating is used. Costlier materials are needed.",
+ "ta": "Supercritical boiler என்பது 22.06 MPa-க்கு மேல் pressure-ல் இயங்கும் once-through boiler; இங்கே தண்ணீர் கொதிக்காமல் நேரடியாக steam ஆகும், drum இல்லை. Mean temperature of heat addition கூடுவதால் efficiency கூடும்; ஆனால் exhaust ஈரமாகும், அதனால் reheat தேவை."
+},
+{
 "q": "What is the need for reheating in a steam cycle?",
 "a": "Reheating returns steam to the boiler after partial expansion, so it expands again from a high temperature. The exhaust steam is drier, which protects the last stage blades.",
 "ta": "Partial expansion-க்குப் பிறகு steam-ஐ reheat செய்வதால் exhaust steam drier ஆகி, last stage blade-கள் பாதுகாக்கப்படுகின்றன."
@@ -530,6 +535,21 @@ window.KA=[
 "n": 10,
 "topic": "Binary, combined and topping cycles",
 "two": [
+{
+ "q": "State the advantages of the binary vapour cycle.",
+ "a": "(1) The topping fluid (mercury) takes heat at a much higher temperature than steam can at the same low pressure, so the mean temperature of heat addition rises and the cycle moves nearer to the Carnot cycle. (2) The whole cycle works over a wide temperature range without very high pressure. (3) The exhaust heat of the mercury turbine raises the steam, so the mercury condenser acts as the steam boiler. (4) Efficiency is higher than a steam-only plant of the same period.",
+ "ta": "Binary cycle-ல் mercury மிக அதிக temperature-ல் heat வாங்குவதால் mean temperature of heat addition கூடும்; Carnot cycle-க்கு அருகில் போகும்; அதிக pressure தேவையில்லை; mercury exhaust-ஏ steam-ஐ உருவாக்கும்; efficiency கூடும்."
+},
+{
+ "q": "State the limitations of the binary vapour cycle. Why is it not commercialised?",
+ "a": "(1) Mercury is toxic. A leak is a serious hazard to people and the environment. (2) Mercury is costly and the plant needs two sets of boilers, turbines and heat exchangers, so the capital cost is high. (3) There were technical difficulties in the mercury system. (4) Better metals let steam-only plants use higher pressure and temperature, so the extra efficiency no longer paid for the cost. The mercury cycle was used in the US between about 1920 and 1950 and then replaced. (5) Today the combined gas-steam cycle gives high efficiency without these problems.",
+ "ta": "Mercury நச்சுத்தன்மை உடையது, விலை அதிகம்; இரண்டு cycle தேவை என்பதால் capital cost அதிகம். Steam plant-கள் metallurgy மூலம் முன்னேறியதாலும், combined gas-steam cycle வந்ததாலும் binary cycle இப்போது வணிகரீதியாக பயன்படுத்தப்படுவதில்லை."
+},
+{
+ "q": "Why is a steam power plant preferred in the bottoming cycle alone?",
+ "a": "The exhaust of the topping cycle (for a gas turbine about 450 to 600 C, at almost atmospheric pressure) still holds a lot of heat. Another gas cycle cannot use it, because the gas is already at low pressure and a low temperature ratio. A steam cycle can: the heat recovery boiler raises steam from this heat, and the steam turbine rejects heat at a low temperature (for example 45 C at 10 kPa). Water is cheap and safe. Mercury, the other option, is toxic and costly.",
+ "ta": "Topping cycle exhaust-ல் 450–600 °C heat இருக்கும். அதை இன்னொரு gas cycle-ஆல் பயன்படுத்த முடியாது; steam cycle-ஆல் முடியும். தண்ணீர் மலிவு, பாதுகாப்பானது."
+},
 {
 "q": "What is a topping cycle?",
 "a": "A topping cycle works at the highest temperature and gives its rejected heat to a lower-temperature cycle or process that uses it. A gas turbine above a steam cycle is an example.",
