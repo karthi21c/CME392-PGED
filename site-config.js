@@ -13,5 +13,6 @@ window.SITE = {
   ],
   readyDates: {2:"20 Jan 2027", 3:"8 Feb 2027", 4:"22 Feb 2027", 5:"10 Mar 2027"},
   analytics: { endpoint: "https://script.google.com/macros/s/AKfycbw_OMhXvx9yhg6yen8RDPN3qnJNngQkO5G2mbpFRtsv5VrSr5P80RYtByci-qqC37Se/exec" /* Apps Script web app URL; leave blank until the Sheet is set up */, showCounter:false },
-  leaderboard: { optIn:true, top:10 }
+  leaderboard: { optIn:true, top:10 },
+  ask: { faculty:false }  /* Ask the class: true shows the "Ask my faculty" button (needs Ask.gs pasted and the web app redeployed) */
 };

@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><title>Ask the class | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="faq-data.js"></script><style>
+.sb{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sb input{flex:1 1 240px;font:17px var(--body);padding:10px 12px;border:2px solid var(--navy);border-radius:10px;background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chips button{font:15px var(--body);padding:6px 12px;border:1px solid var(--rule);background:#fff;border-radius:999px;cursor:pointer}
+.ans{background:#fff;border:1px solid var(--rule);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px;margin:10px 0}.ans h3{margin:0 0 4px;font-size:18px}.ans .src{font-size:14px;color:var(--ink2)}
+.ans.no{border-left-color:#c98a00;background:#fff8e6}
+pre#out{white-space:pre-wrap;word-break:break-word;background:#fff;border:2px solid var(--navy);border-radius:10px;padding:12px 14px;font:15px/1.5 var(--body);margin:10px 0;max-height:320px;overflow:auto}
+details.cat{border:1px solid var(--rule);background:#fff;border-radius:10px;margin:8px 0;padding:4px 12px}details.cat summary{cursor:pointer;font-weight:700;padding:8px 0}
+details.q{border-top:1px solid var(--rule);padding:6px 0}details.q summary{cursor:pointer}
+.ok{color:var(--ok);font-weight:700}.fcl input{font:16px var(--body);padding:8px;border:1px solid var(--rule);border-radius:8px;margin:4px 6px 4px 0;width:min(100%,220px)}
+.notice{background:#fff7e0;border-left:5px solid #c98a00;border-radius:8px;padding:10px 14px;margin:12px 0}
+</style></head><body style="--c:#14877c;--t:#e0f3f1"><div id="top"></div><main id="main">
+<h1>Ask the class <span class="note tm" style="font-weight:400">வகுப்பு பற்றிய கேள்விகள்</span></h1>
+<p class="lede">Quick answers about marks, dates, tests, and how to use this site. Type your question below. Answers come only from your faculty's approved list.</p>
+<div class="notice"><b>This page is for course questions only.</b> It cannot answer topic doubts or tell you your own marks. Please do not type your name or register number here.</div>
+<form class="sb" id="sf" role="search"><input id="q" type="search" placeholder="For example: What if I miss a slip test?" aria-label="Your question" autocomplete="off"><button class="btn" type="submit">🔍 Find answer</button></form>
+<div class="chips" id="chips" aria-label="Common questions"></div>
+<div id="res" aria-live="polite"></div>
+<h2>Browse all questions</h2><div id="cats"></div>
+<p class="note">Your faculty's answer is always final. If a date changes, the dates on this page change with the schedule.</p>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},F=window.FAQ||[],SC=window.SCHEDULE||[],ask=(window.SITE&&SITE.ask)||{};
+var STOP='a an the is are am was were be do does did i me my we our you your to of in on at for and or if what how when where who why which can could should will would it this that with from about as by any there their have has had not no yes please tell'.split(' ');
+function res(t){return String(t).replace(/\{\{d:(\d+)\}\}/g,function(m,n){var x=SC.filter(function(s){return s.n===+n})[0];return x?CME.fmt(x.d):'(date to be confirmed)'})}
+function st(w){return w.length>5?w.slice(0,5):w}
+function toks(t){return String(t).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w&&STOP.indexOf(w)<0}).map(st)}
+var IDX=F.map(function(f){var m={};function add(t,wt){toks(t).forEach(function(w){m[w]=Math.max(m[w]||0,wt)})}add(f.a,.5);add(f.q,2);add(f.k||'',3);return m});
+function rank(q){var ql=String(q).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean),t=toks(q),wh=ql.indexOf('when')>=0||ql.indexOf('date')>=0||ql.indexOf('dates')>=0;
+ return F.map(function(f,i){var s=0,tx=(f.q+' '+(f.k||'')).toLowerCase();t.forEach(function(w){if(w.length>1)s+=IDX[i][w]||0});
+  for(var j=0;j<ql.length-1;j++)if(STOP.indexOf(ql[j])<0&&STOP.indexOf(ql[j+1])<0&&ql[j].length>1&&ql[j+1].length>1&&tx.indexOf(ql[j]+' '+ql[j+1])>=0)s+=2;
+  if(wh&&f.c==='Dates'&&s>0)s+=2;return{i:i,s:s}}).sort(function(a,b){return b.s-a.s||a.i-b.i})}
+function card(f,n){var a=res(f.a),ta=f.ta?res(f.ta):'';return '<div class="ans"><h3>'+CME.esc(f.q)+'</h3><p>'+CME.esc(a)+'</p>'+(ta?'<p class="tm ta">'+CME.esc(ta)+'</p>':'')+'<p class="src">From: '+CME.esc(f.c)+(f.l?' · <a href="'+f.l[1]+'">'+CME.esc(f.l[0])+'</a>':'')+' · <button class="btn alt" type="button" data-say="'+n+'">🔊 Listen</button></p></div>'}
+var shown=[];
+function show(q){var r=rank(q),top=r[0]&&r[0].s,h='';shown=[];
+ if(top>=3){var keep=r.filter(function(x){return x.s>=Math.max(3,top*.5)}).slice(0,3);
+  keep.forEach(function(x){shown.push(F[x.i]);h+=card(F[x.i],shown.length-1)});
+  h+='<p class="note">Not what you wanted? <button class="btn alt" id="more" type="button">Still not answered</button></p>'}
+ else h+=none(r);
+ $('res').innerHTML=h;wire(q,r)}
+function none(r){return '<div class="ans no"><h3>I could not find this in the approved list.</h3><p>You can ask your faculty in class'+(ask.faculty?', send the question to your faculty below':'')+', or get help from your own AI app using a safe prompt that carries the class facts.</p><p><button class="btn" id="ai" type="button">🤖 Ask my AI</button> '+(ask.faculty?'<button class="btn alt" id="fac" type="button">📨 Ask my faculty</button>':'')+'</p><div id="aiout"></div><div id="facout"></div></div>'}
+function wire(q,r){var m=$('more');if(m)m.onclick=function(){$('res').insertAdjacentHTML('beforeend',none(r));wire2(q,r);m.parentNode.remove()};wire2(q,r)}
+function wire2(q,r){var a=$('ai');if(a)a.onclick=function(){buildAI(q,r)};var f=$('fac');if(f)f.onclick=function(){facForm(q)}}
+function buildAI(q,r){var near=r.slice(0,6).map(function(x){return F[x.i]});
+ var p='I am an engineering student in India (Anna University, Regulation 2021) in the course CME392 Power Generation Equipment Design. I have a question about how my course works.\n\nMy question: '+q+'\n\nThe ONLY facts you may use are these course notes from my faculty:\n'+near.map(function(f){return '- Q: '+f.q+'\n  A: '+res(f.a)}).join('\n')+'\n\nRules for you: Use only the facts above. If they do not cover my question, reply exactly: "Please ask your faculty." Do not guess marks, dates, rules or syllabus. Do not ask for my name or register number. Answer in simple English in 3 to 5 short sentences, then add one line in Tamil using English technical words.';
+ $('aiout').innerHTML='<p><b>Copy this and paste it into your own AI app.</b> The reply is not official: your faculty\'s answer is final.</p><pre id="out"></pre><p><button class="btn" id="cp" type="button">📋 Copy prompt</button> <span id="cpm" class="ok" aria-live="polite"></span></p>';
+ $('out').textContent=p;$('cp').onclick=function(){var t=$('out').textContent;function ok(){$('cpm').textContent='Copied. Now paste it into your AI app.'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+  function fb(){var rg=document.createRange();rg.selectNodeContents($('out'));var sl=getSelection();sl.removeAllRanges();sl.addRange(rg);try{if(document.execCommand('copy'))ok();else $('cpm').textContent='Press Copy on your phone menu now.'}catch(e){$('cpm').textContent='Press Copy on your phone menu now.'}}}}
+function facForm(q){var p=CME.prof();$('facout').innerHTML='<div class="fcl"><p>Your question goes to your faculty without your name or register number. Your register number and class code are used only to check that you are in this class.</p><label>Register number <input id="fr" inputmode="numeric" value="'+CME.esc(p.reg||'')+'"></label><label>Class code <input id="fc" value="'+CME.esc(p.code||'')+'"></label><p><button class="btn" id="fs" type="button">📨 Send question</button> <span id="fm" class="ok" aria-live="polite"></span></p></div>';
+ $('fs').onclick=function(){var pr=CME.prof();pr.reg=$('fr').value.trim();pr.code=$('fc').value.trim();CME.setProf(pr);$('fm').textContent='Sending...';
+  CME.api('ask',{q:q}).then(function(r){$('fm').textContent=r&&r.ok?'Sent. Your faculty will see it. Please also ask in class.':(r&&r.error==='reg'||r&&r.error==='code'?'Register number or class code not accepted.':'Could not send now. Please ask in class.')})}}
+$('sf').onsubmit=function(e){e.preventDefault();var q=$('q').value.trim();if(q)show(q)};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(!b)return;var f=shown[+b.dataset.say];if(f)CME.sayNote(CME.say(f.q+'. '+res(f.a)+(f.ta&&!document.documentElement.classList.contains('no-ta')?'. '+res(f.ta):'')))});
+var POP;
+POP=[F.filter(function(f){return /slip test and how/.test(f.q)})[0],F.filter(function(f){return /miss a slip/.test(f.q)})[0],F.filter(function(f){return /slip tests\?$/.test(f.q)})[0],F.filter(function(f){return /unit tests\?$/.test(f.q)})[0],F.filter(function(f){return /continuous assessment/.test(f.q)})[0],F.filter(function(f){return /Can I use AI/.test(f.q)})[0],F.filter(function(f){return /Where do I start/.test(f.q)})[0]].filter(Boolean);
+$('chips').innerHTML=POP.map(function(f,i){return '<button type="button" data-p="'+F.indexOf(f)+'">'+CME.esc(f.q.replace(/\?$/,''))+'</button>'}).join('');
+$('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;var f=F[+b.dataset.p];$('q').value=f.q;shown=[f];$('res').innerHTML=card(f,0)};
+var cats=[];F.forEach(function(f){if(cats.indexOf(f.c)<0)cats.push(f.c)});
+$('cats').innerHTML=cats.map(function(c){return '<details class="cat"><summary>'+CME.esc(c)+'</summary>'+F.filter(function(f){return f.c===c}).map(function(f){return '<details class="q"><summary>'+CME.esc(f.q)+'</summary><p>'+CME.esc(res(f.a))+'</p>'+(f.ta?'<p class="tm ta">'+CME.esc(res(f.ta))+'</p>':'')+(f.l?'<p><a href="'+f.l[1]+'">'+CME.esc(f.l[0])+'</a></p>':'')+'</details>'}).join('')+'</details>'}).join('');
+})();
+</script></body></html>

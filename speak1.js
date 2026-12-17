@@ -13,8 +13,7 @@ window.SPEAK1={
 12:['A governor keeps the turbine speed ___ when the ___ changes.','An impulse turbine turns ___ energy into motion in the ___.','Governing methods include ___, ___ and ___.']};
 (function(){
 var RECS={},REC={on:0,mr:null,t:0,iv:null};
-function say(t){if(!window.speechSynthesis){return false}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/___/g,' blank ').replace(/T-s/g,'T S').replace(/kJ\/kg/g,'kilojoules per kilogram'));u.lang='en-IN';u.rate=.85;
- var v=speechSynthesis.getVoices().filter(function(x){return /en[-_]IN/i.test(x.lang)})[0]||speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.speak(u);return true}
+function say(t){var r=CME.say(t);CME.sayNote(r);return r.ok}
 function stat(n,t){document.querySelectorAll('[data-recst="'+n+'"]').forEach(function(e){e.textContent=t})}
 function stop(){if(REC.mr&&REC.mr.state!=='inactive')REC.mr.stop();clearInterval(REC.iv)}
 function start(n){
@@ -30,6 +29,6 @@ window.SPK={say:say,listen:listen,
    '<ul>'+F.map(function(f){return '<li>'+CME.esc(f)+' '+listen(f)+'</li>'}).join('')+'</ul>'+
    '<p>'+(REC.on==n?'<button type="button" class="lis" data-rec="stop">⏹ Stop</button>':'<button type="button" class="lis" data-rec="'+n+'">🎤 Record 30 s</button>')+' <span class="note" data-recst="'+n+'">'+(REC.on==n?'🔴 Recording…':'Your voice stays on this device. Nothing is uploaded.')+'</span></p>'+(RECS[n]?'<audio controls src="'+RECS[n]+'"></audio>':'')+'</div>'}};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-say],[data-rec]');if(!b)return;
- if(b.dataset.say!=null){if(!say(b.dataset.say))b.textContent='Listen is not available on this browser'}
+ if(b.dataset.say!=null){say(b.dataset.say+(b.dataset.sayTa&&!document.documentElement.classList.contains('no-ta')?'. '+b.dataset.sayTa:''))}
  else if(b.dataset.rec==='stop')stop();else start(+b.dataset.rec)});
 })();

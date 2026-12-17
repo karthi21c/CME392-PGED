@@ -34,6 +34,7 @@ function doPost(e) {
     if (!underLimit_(reg)) return json_({ok: false, error: 'limit'});
     if (p.action === 'quiz') return json_(saveQuiz_(ss, reg, raw, p));
     if (p.action === 'exit') return json_(saveExit_(ss, reg, raw, p));
+    if (p.action === 'ask') return json_(saveAsk_(ss, p));
     return json_({ok: false, error: 'action'});
   } catch (err) {
     return json_({ok: false, error: String(err && err.message || err)});
