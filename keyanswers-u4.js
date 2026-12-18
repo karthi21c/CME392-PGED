@@ -123,7 +123,12 @@ window.KA4=[
     "q": "Why is fusion not preferred for power production at present?",
     "a": "Fusion needs temperatures of about 10⁸ K and the plasma cannot yet be held long enough to give net power. Fission is controllable and proven.",
     "ta": "Fusion-க்கு 10⁸ K வெப்பம் வேணும்; net power இன்னும் கிடைக்கல."
-   }
+   },
+{
+ "q": "Define radioactive decay and half-life. (Asked in Apr/May 2024.)",
+ "a": "Radioactive decay is the spontaneous breaking up of an unstable nucleus with the emission of alpha, beta or gamma radiation. The number of nuclei falls as N = N0 e^(−λt). The half-life is the time in which half of the nuclei decay: T½ = 0.693 / λ.",
+ "ta": "நிலையற்ற nucleus தானாக உடைந்து radiation விடுவது decay. Half-life = பாதி nuclei குறையும் நேரம்."
+}
   ],
   "bs": [
    {

@@ -1323,7 +1323,58 @@ window.KA3=[
      "Sequence"
     ],
     "ta": "Condenser → extraction pump → heaters → deaerator → feed pump → economiser → drum. ஒவ்வொன்றுக்கும் ஒரு வேலை."
-   }
+   },
+{
+ "q": "Explain the function of the boiler feed pump and of the injector. How is the feed water controlled? (Asked in Apr/May 2025 and Nov/Dec 2026.)",
+ "diagram": "Draw (conceptual) two small sketches. (1) Injector: steam nozzle, combining cone, delivery cone, feed water inlet, overflow and the delivery to the boiler through a check valve. (2) Three-element control: drum with level transmitter, steam flow transmitter, feed flow transmitter, controller and feed control valve.",
+ "parts": [
+  {
+   "h": "Introduction",
+   "m": 2,
+   "pts": [
+    "Steam leaves the boiler, so water must be put back at the same rate at a pressure higher than the boiler pressure. The feed pump, the injector and the feed water control do this job.",
+    "The drum water level must stay in the gauge range: too low overheats the tubes, too high carries water into the turbine."
+   ]
+  },
+  {
+   "h": "Feed pump",
+   "m": 3,
+   "pts": [
+    "A feed pump takes water from the deaerator and raises its pressure above the boiler pressure, with some margin for the pressure lost in the heaters and the economiser.",
+    "Large plants use multistage centrifugal pumps; small plants may use reciprocating pumps. The water is hot, so the pump needs a positive suction head (the deaerator is placed high, or a booster pump is used) to avoid cavitation."
+   ]
+  },
+  {
+   "h": "Injector",
+   "m": 3,
+   "pts": [
+    "An injector has no moving parts. Steam from the boiler expands in a nozzle and gains a high velocity. It mixes with the feed water in the combining cone and condenses.",
+    "In the delivery cone the velocity is changed into pressure, which is high enough to push the water into the boiler against its pressure.",
+    "It is used on small boilers and as a standby, because it is simple and the heat of the steam returns to the boiler. (Supporting content.)"
+   ]
+  },
+  {
+   "h": "Feed water control",
+   "m": 5,
+   "pts": [
+    "Single element control uses the drum level alone: a level signal opens or closes the feed control valve.",
+    "Two element control adds the steam flow. Three element control adds the feed flow as well, and it is used in large plants.",
+    "Reason: when the load rises suddenly the pressure falls, the bubbles swell and the level reads high for a short time even though more water is needed. The steam flow signal acts ahead of the level, and the feed flow signal corrects the mismatch.",
+    "The controller moves the feed control valve or changes the speed of the feed pump.",
+"Instruments needed: a level transmitter, a steam flow transmitter, a feed flow transmitter and the controller."
+   ]
+  }
+ ],
+ "close": "The pump gives the pressure, the injector is a simple standby, and the control keeps the drum level safe.",
+ "key": [
+  "Sketches drawn and labelled (conceptual)",
+  "Introduction (about 2 marks)",
+  "Feed pump and injector functions",
+  "Single, two and three element control with the reason",
+  "Closing line written"
+ ],
+ "ta": "Feed pump = pressure கொடுக்கும்; injector = steam jet வைத்து தண்ணீர் தள்ளும்; control = drum level பாதுகாக்கும்."
+}
   ],
   "b": {
    "q": "Trace the feed water path from the condenser to the boiler and state the function of each auxiliary on the way.",

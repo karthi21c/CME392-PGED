@@ -75,7 +75,7 @@ window.KA5=[
    },
    {
     "q": "Distinguish capacity factor and plant use factor.",
-    "a": "Capacity factor = actual energy ÷ (capacity × total hours in the period). Plant use factor = actual energy ÷ (capacity × hours the plant was in operation). The plant use factor is the larger whenever the plant was idle for some hours.",
+    "a": "Capacity factor = actual energy ÷ (capacity × total hours in the period). Plant use factor = actual energy ÷ (capacity × hours the plant was in operation). The plant use factor is the larger whenever the plant was idle for some hours. Some books call the plant use factor the utility factor.",
     "ta": "Capacity factor: மொத்த நேரம்; plant use factor: இயங்கிய நேரம் மட்டும்."
    }
   ],
@@ -137,7 +137,12 @@ window.KA5=[
     "q": "Why is depreciation charged?",
     "a": "The plant loses value through wear, age and obsolescence. The depreciation charge recovers the cost less the scrap value over the plant life, so the money is ready to replace it.",
     "ta": "Plant மதிப்பு குறையும்; அதை ஆயுளில் திரும்ப பெற depreciation."
-   }
+   },
+{
+ "q": "Define the payback period and the return on investment. (Supporting; asked in Apr/May 2026.)",
+ "a": "Payback period is the time in which the net yearly gain repays the first cost: payback = investment ÷ net yearly gain. Return on investment = net yearly gain ÷ investment × 100 %. A shorter payback and a higher return are better.",
+ "ta": "முதலீட்டை திரும்ப பெற ஆகும் ஆண்டுகள் = முதலீடு ÷ ஆண்டு net லாபம்."
+}
   ],
   "bs": [
    {
@@ -342,7 +347,12 @@ window.KA5=[
     "q": "Why is the load duration curve useful in choosing plants?",
     "a": "Its area can be divided into a base part (long hours), an intermediate part and a peak part (few hours). Each plant type is matched to the part that suits its cost pattern.",
     "ta": "LDC-ஐ base, intermediate, peak என பிரித்து plant பொருத்தலாம்."
-   }
+   },
+{
+ "q": "What is incremental heat rate? (Supporting; asked in Apr/May 2024.)",
+ "a": "Incremental heat rate is the extra heat input needed to raise the output of a unit by one kWh, that is, the slope of the heat input against output curve, dH/dP (kJ/kWh). It is used to share load between units: the unit with the lower incremental heat rate takes the extra load first.",
+ "ta": "Output ஒரு kWh கூட்ட தேவையான extra heat = incremental heat rate. குறைவான IHR உள்ள unit-க்கு முதலில் load."
+}
   ],
   "bs": [
    {

@@ -881,7 +881,56 @@ window.KA2=[
      "Sketch labelled"
     ],
     "ta": "FBC-ல் காற்று கீழிருந்து வந்து bed-ஐ கொதிக்கும் திரவம் போல மாற்றும். Bed 800–900 °C என்பதால் ash உருகாது; limestone SO2-ஐ பிடிக்கும்; NOx குறையும்."
-   }
+   },
+{
+ "q": "Describe the cyclone furnace with a neat sketch. State its merits and limitations. (Supporting content: asked in Apr/May 2024.)",
+ "diagram": "Draw (conceptual) a horizontal water-cooled cylindrical barrel fixed to the boiler furnace wall: crushed coal and primary air entering at the burner end, secondary air entering tangentially, molten slag layer on the barrel wall, slag tap at the bottom and hot gas leaving through the re-entrant throat into the main furnace.",
+ "parts": [
+  {
+   "h": "Introduction",
+   "m": 2,
+   "pts": [
+    "A cyclone furnace is a separately fired, water-cooled barrel on the side of the boiler furnace. It burns crushed coal (not pulverised) in a whirling stream of air at a very high temperature.",
+    "It is another way of firing coal in suspension, together with pulverised coal firing."
+   ]
+  },
+  {
+   "h": "Diagram",
+   "m": 3,
+   "pts": [
+    "Sketch of the cyclone barrel as described above, with every label written on the figure. Label it 'conceptual'."
+   ]
+  },
+  {
+   "h": "Explanation",
+   "m": 6,
+   "pts": [
+    "Coal is crushed to small pieces and enters the barrel with a small part of the air (primary air).",
+    "Secondary air enters tangentially at high speed, so the air and the coal whirl round the barrel wall.",
+    "The coal particles are thrown to the wall, where they stick in a film of molten ash (slag) and burn fast at a temperature above the ash melting temperature.",
+    "Most of the ash melts and runs out through the slag tap at the bottom as molten slag; the hot gas leaves through the throat into the main furnace, which then needs only to cool the gas.",
+    "The barrel walls are water cooled, and the slag film protects the tubes."
+   ]
+  },
+  {
+   "h": "Merits and closing",
+   "m": 2,
+   "pts": [
+    "Merits: needs only crushed coal, so mill power is low; very little fly ash leaves, so the dust load on the ESP is lower; high heat release in a small space; burns coals that are hard to pulverise.",
+    "Limitations: needs high fan power and high-pressure air; the coal must have a low ash melting temperature; the high flame temperature raises NOx; the molten slag must be handled safely."
+   ]
+  }
+ ],
+ "close": "A cyclone furnace burns crushed coal in a whirling air stream and removes the ash as molten slag.",
+ "key": [
+  "Sketch drawn and labelled (conceptual)",
+  "Introduction (about 2 marks)",
+  "Whirling air, slag film and slag tap explained",
+  "Merits and limitations written",
+  "Closing line written"
+ ],
+ "ta": "Cyclone furnace: crushed coal, சுழலும் காற்று, சாம்பல் உருகி slag ஆக வெளியேறும்."
+}
   ],
   "b": {
    "q": "Explain pulverised coal firing with unit and bin systems.",

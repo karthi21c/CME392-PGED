@@ -539,6 +539,67 @@ window.KA=[
 {
 "n": 10,
 "topic": "Binary, combined and topping cycles",
+"more": [
+{
+ "q": "Evaluate steam, gas turbine, cogeneration and combined cycle layouts for a coastal industrial site, and recommend one with reasons. (Asked in Apr/May 2025, 15 marks.)",
+ "diagram": "Draw (conceptual) a small comparison block: four layouts side by side (steam plant, gas turbine plant, cogeneration plant giving power and process steam, combined cycle with heat recovery boiler), each with fuel in, power out and heat out.",
+ "parts": [
+  {
+   "h": "Introduction",
+   "m": 2,
+   "pts": [
+    "The choice depends on what the factory needs (power only, or power and process heat), the fuel that can reach the site, cooling water, space and cost.",
+    "A coastal site has sea water for cooling and a port for fuel, but salt air causes corrosion."
+   ]
+  },
+  {
+   "h": "Performance of each layout",
+   "m": 5,
+   "pts": [
+    "Steam plant: reliable, burns coal, oil or gas, typical efficiency about 30 to 40 %, needs large cooling water and space. (Typical figures, illustrative.)",
+    "Gas turbine plant: quick start, compact, low water need, simple-cycle efficiency about 30 to 38 %, but the exhaust gas wastes much heat.",
+    "Cogeneration: power plus process steam, overall fuel use about 70 to 80 %, but the output must follow the heat demand.",
+    "Combined cycle: the gas turbine exhaust makes steam for a steam turbine; efficiency about 50 to 60 %, the best for power only."
+   ]
+  },
+  {
+   "h": "Coastal site factors",
+   "m": 3,
+   "pts": [
+    "Sea water cooling gives low condenser pressure, which helps the steam turbine, but it needs corrosion-resistant condenser tubes and care about warm water discharge.",
+    "Salt-laden air needs good inlet filters and coating on the gas turbine, and protection for outdoor equipment.",
+    "Fuel by sea (coal, oil or LNG) is available through the port, so gas based plants suit the site if gas is available."
+   ]
+  },
+  {
+   "h": "Comparison",
+   "m": 2,
+   "pts": [
+    "Compare on efficiency, fuel flexibility, capital cost, start-up time, water use, space, emissions and heat supply. Write it as a small table."
+   ]
+  },
+  {
+   "h": "Recommendation",
+   "m": 3,
+   "pts": [
+    "If the factory needs steady process heat, recommend cogeneration (a gas turbine with a heat recovery boiler giving steam), because it makes the best use of the fuel.",
+    "If it needs mainly power, recommend the combined cycle, for the highest efficiency and lower emissions per kWh, with sea water cooling.",
+    "State the assumption on fuel and heat demand, because the answer changes with it."
+   ]
+  }
+ ],
+ "close": "Choose by the heat demand and the fuel: cogeneration for steady process heat, otherwise combined cycle.",
+ "key": [
+  "Comparison block drawn (conceptual)",
+  "Introduction (about 2 marks)",
+  "Each layout assessed",
+  "Coastal factors written",
+  "Clear recommendation with assumption"
+ ],
+ "mk": 15,
+ "ta": "Process heat நிறைய வேணும்னா cogeneration; மின்சாரம் மட்டும்னா combined cycle. கடற்கரை: salt காற்று, கடல் நீர் cooling."
+}
+],
 "two": [
 {
  "q": "State the advantages of the binary vapour cycle.",

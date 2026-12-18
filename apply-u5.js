@@ -1,4 +1,4 @@
-/* CME392 Unit V Apply it: Techno Economics problems with fresh numbers (ids 9401 to 9410).
+/* CME392 Unit V Apply it: Techno Economics problems with fresh numbers (ids 9401 to 9413).
    Load AFTER apply-core.js. Relations: LF = average / peak; energy = capacity x LF x 8760 h; cost per kWh = (fixed + operating) / energy;
    straight line (P-S)/n; sinking fund (P-S) r / ((1+r)^n - 1); diminishing value k = 1 - (S/P)^(1/n); two-part Z = a x + b y.
    Illustrative numbers only; money in rupees (Rs), 1 lakh = 1e5, 1 crore = 1e7. */
@@ -65,4 +65,14 @@ reg('U5-aux',9411,'extension','B5 · Auxiliaries: energy sent out and cost per k
  return N('A '+C+' MW plant runs at a load factor of '+f(lf,2)+'. Its auxiliaries use '+a+' % of the energy generated. The fixed cost is Rs '+f(F,1)+' crore a year and the running cost is Rs '+f(r,2)+' per kWh generated. Find the energy sent out and the cost per kWh sent out. (1 crore = 10⁷.)',
  [{l:'Energy generated',u:'million kWh',v:g/1e6,d:1,f:C+' × 1000 × '+f(lf,2)+' × 8760 / 10⁶'},{l:'Energy used by auxiliaries',u:'million kWh',v:x/1e6,d:1,f:f(g/1e6,1)+' × '+a+' / 100'},{l:'Energy sent out',u:'million kWh',v:n/1e6,d:1,f:f(g/1e6,1)+' − '+f(x/1e6,1)},{l:'Cost per kWh sent out',u:'Rs',v:(F*1e7+r*g)/n,d:2,f:'('+f(F,1)+' × 10⁷ + '+f(r,2)+' × '+f(g,0)+') / '+f(n,0)}],
  'Energy sent out = generated × (1 − auxiliary share); cost per kWh sent out = (fixed + running) / energy sent out','Check: the cost per kWh sent out is higher than the cost per kWh generated, because the same money is spread over fewer units.')});
+reg('U5-cons',9412,'extension','B6 · Cost per kWh for three kinds of consumer',function(){
+ var F=pick([8,10,12,15]),r=pick([2.4,2.8,3.2]),M=[3,4,3],L=[pick([0.15,0.2,0.25]),pick([0.3,0.35,0.4]),pick([0.6,0.7,0.8])],nm=['Domestic','Commercial','Industrial'],st=[],i;
+ for(i=0;i<3;i++){var E=M[i]*1000*L[i]*8760,c=F*1e7*M[i]/10/E+r;st.push({l:nm[i]+' energy',u:'million kWh',v:E/1e6,d:2,f:M[i]+' × 1000 × '+f(L[i],2)+' × 8760 / 10⁶'});st.push({l:nm[i]+' cost per kWh',u:'Rs',v:c,d:2,f:f(F,0)+' × 10⁷ × '+M[i]+' / 10 / '+f(E,0)+' + '+f(r,2)})}
+ return N('A 10 MW unit serves three kinds of consumer with maximum demands of '+M.join(', ')+' MW (domestic, commercial, industrial) at load factors of '+f(L[0],2)+', '+f(L[1],2)+' and '+f(L[2],2)+'. The fixed cost is Rs '+f(F,0)+' crore a year, shared in proportion to maximum demand (assumed), and the running cost is Rs '+f(r,2)+' per kWh. Find the energy taken and the cost per kWh for each kind. (1 crore = 10⁷.)',
+ st,'Cost per kWh = (fixed cost × MD share) / energy + running cost per kWh; energy = MD × LF × 8760','Check: the consumer with the lowest load factor pays the highest cost per kWh, because the same demand share is spread over fewer units. Illustrative data.')});
+reg('U5-own',9413,'challenge','C2 · Public supply or own oil engine',function(){
+ var MD=pick([500,600,700,800]),L=pick([0.2,0.25,0.3]),a=pick([150,200,250]),b=pick([8,9,10]),c=pick([7000,8000,9000]),r=pick([4,5,6]),E=MD*L*8760,A=12*a*MD+b*E,B=c*MD+r*E,Lb=(c-12*a)/(8760*(b-r));
+ return N('A factory has a maximum demand of '+MD+' kW at a load factor of '+f(L,2)+'. A public supply charges Rs '+a+' per kW of maximum demand per month plus Rs '+b+' per kWh. Its own oil engine would cost Rs '+c+' per kW per year fixed plus Rs '+r+' per kWh to run. Find the yearly cost of each, which is cheaper (1 = public supply, 2 = oil engine), and the load factor at which the two cost the same.',
+ [{l:'Energy in a year',u:'kWh',v:E,d:0,f:MD+' × '+f(L,2)+' × 8760'},{l:'Public supply, yearly cost',u:'Rs',v:A,d:0,f:'12 × '+a+' × '+MD+' + '+b+' × '+f(E,0)},{l:'Oil engine, yearly cost',u:'Rs',v:B,d:0,f:c+' × '+MD+' + '+r+' × '+f(E,0)},{l:'Cheaper (1 = public supply, 2 = oil engine)',u:'',v:A<B?1:2,d:0,f:'compare the two yearly costs'},{l:'Equal-cost load factor',u:'',v:Lb,d:3,f:'('+c+' − 12 × '+a+') / (8760 × ('+b+' − '+r+'))'}],
+ 'Public: 12 a MD + b E. Engine: c MD + r E. Equal when 12 a + 8760 b L = c + 8760 r L','Check: the engine has the higher fixed cost and the lower running cost, so it wins above the equal-cost load factor. Illustrative data.',{tol:.02})});
 })();
