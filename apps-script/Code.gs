@@ -31,7 +31,9 @@ function doPost(e) {
     var reg = String(p.reg || '').trim();
     var raw = /^[0-9]{8,14}$/.test(reg) ? rosterRaw_(ss, reg) : null;
     if (raw === null) return json_({ok: false, error: 'reg'});
+    if (p.action === 'use') return json_(saveUse_(ss, p));
     if (!underLimit_(reg)) return json_({ok: false, error: 'limit'});
+    if (p.action === 'lbhide') return json_(setHidden_(ss, reg, raw, !!p.hide));
     if (p.action === 'quiz') return json_(saveQuiz_(ss, reg, raw, p));
     if (p.action === 'exit') return json_(saveExit_(ss, reg, raw, p));
     if (p.action === 'ask') return json_(saveAsk_(ss, p));
@@ -82,11 +84,11 @@ function leaderboard_(set) {
   var cache = CacheService.getScriptCache(), key = 'lb_' + set;
   var hit = cache.get(key);
   if (hit) return JSON.parse(hit);
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(TAB.QUIZ);
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(TAB.QUIZ), hid = hiddenSet_(ss);
   var n = Math.max(0, sh.getLastRow() - FIRST_ROW + 1), best = {};
   if (n) {
     sh.getRange(FIRST_ROW, 1, n, 8).getValues().forEach(function (r) {
-      if (r[4] !== 'Game' || !r[1]) return;
+      if (r[4] !== 'Game' || !r[1] || hid[String(r[1]).trim()]) return;
       if (set && String(r[3]) !== String(set)) return;
       var k = String(r[1]), sc = Number(r[5]) || 0;
       if (!best[k]) best[k] = {n: String(r[2]), p: sc, a: 0};

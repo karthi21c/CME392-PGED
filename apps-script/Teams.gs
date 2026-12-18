@@ -20,7 +20,7 @@ function board_() {
     size[t] = (size[t] || 0) + 1;
   });
   var qs = ss.getSheetByName(TAB.QUIZ), n = Math.max(0, qs.getLastRow() - FIRST_ROW + 1);
-  var best = {}, hist = {}, nick = {};
+  var best = {}, hist = {}, nick = {}, hid = hiddenSet_(ss);
   if (n) qs.getRange(FIRST_ROW, 1, n, 8).getValues().forEach(function (r) {
     var k = String(r[1]).trim();
     if (!k) return;
@@ -49,7 +49,7 @@ function board_() {
     var h = hist[k];
     if (h.length < 3) return;
     var d = Math.round(((h[h.length - 1] + h[h.length - 2]) / 2 - h[0]) * 100);
-    if (d > 0) improved.push({n: nick[k], d: d, g: h.length});
+    if (d > 0 && !hid[k]) improved.push({n: nick[k], d: d, g: h.length});
   });
   improved.sort(function (a, b) { return b.d - a.d; });
   var out = {ok: true, teams: teams, improved: improved.slice(0, 5), updated: stamp_()};

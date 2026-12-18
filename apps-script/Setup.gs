@@ -20,6 +20,7 @@ function onOpen() {
     .addItem('Survey: use in CO Attainment (one time)', 'useSurveyInCoAttainment')
     .addItem('Read Me: build or refresh the tab', 'buildReadMe')
     .addSeparator()
+    .addItem('Usage: refresh summary', 'refreshUsageSummary')
     .addItem('Reflections: refresh summaries', 'refreshReflectionSummaries')
     .addItem('Reflections: refresh every morning', 'scheduleReflections')
     .addSeparator()

@@ -86,7 +86,7 @@ function myPassport_(ss, reg) {
     var o = c[u] || {E: 0, Q: 0, A: 0, K: 0, M: 0, R: 0};
     units.push({u: u, E: o.E, Q: o.Q, A: o.A, K: o.K, M: o.M, R: o.R, total: passportTotal_(o)});
   }
-  return {ok: true, units: units, cap: PCAP};
+  return {ok: true, units: units, cap: PCAP, hidden: !!hiddenSet_(ss)[reg]};
 }
 
 /** Writes the Passport tab: one row per rostered student, E Q A K M R and the digital total for each unit. */
