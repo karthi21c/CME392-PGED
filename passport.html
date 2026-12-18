@@ -15,7 +15,7 @@
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},E=CME.esc,R=['','I','II','III','IV','V'],FS=[2,14,25,37,49];
-var C=[['E','Exit tickets',4,function(u){return 'unit'+u+'.html'},'Send one after each session'],['Q','Practice quizzes',3,function(u){return 'quiz.html?set='+u},'One full 10-question quiz = 1'],['A','Apply-it problems',3,function(u){return 'apply'+u+'.html'},'Every 2 problems attempted = 1'],['K','Key answers written',3,function(u){return 'keyanswers.html#s'+FS[u-1]},'Write at least 20 words = 1'],['M','Concept map: Fill the word',2,function(u){return 'map'+u+'.html'},'Opens soon'],['R','Case reflection',1,function(u){return 'cases'+(u>1?u:'')+'.html'},'Write at least 20 words']];
+var C=[['E','Exit tickets',4,function(u){return 'unit'+u+'.html'},'Send one after each session'],['Q','Practice quizzes',3,function(u){return 'quiz.html?set='+u},'One full 10-question quiz = 1'],['A','Apply-it problems',3,function(u){return 'apply'+u+'.html'},'Every 2 problems attempted = 1'],['K','Key answers written',3,function(u){return 'keyanswers.html#s'+FS[u-1]},'Write at least 20 words = 1'],['M','Concept map: Fill the word',2,function(u){return 'map'+u+'.html#fill'},'Finish a level = 1 (Unit I now; others as taught)'],['R','Case reflection',1,function(u){return 'cases'+(u>1?u:'')+'.html'},'Write at least 20 words']];
 var P=CME.prof(),data=null;$('rg').value=P.reg||'';$('cc').value=P.code||'';$('au').checked=!!CME.rd('cme_auto',0);
 function local(u){var d=CME.rd('cme_actd',{}),o={K:0,R:0,M:0};Object.keys(d).forEach(function(k){var a=k.split('|');if(+a[1]===u){var m={key:'K',refl:'R',fill:'M'}[a[0]];if(m)o[m]++}});return o}
 function draw(){var h='';for(var u=1;u<=5;u++){var d=data&&data.units[u-1],l=local(u);

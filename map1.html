@@ -108,6 +108,8 @@
 <section class="blk" id="ctl"><h2>5. Control and governing</h2><p class="note">Sessions 11 and 12. Every loop: sensor → controller → actuator. The governor keeps speed (and so frequency) steady.</p>
 <div class="rad" id="rad-ctl"></div><div class="panel empty" id="p-ctl" aria-live="polite">Tap a box.</div></section>
 
+<section class="blk" id="fill"><h2>6. Fill the word</h2><p class="note">Test yourself on the whole map. Easy, Medium or Hard. Your best score stays on this phone.</p><p class="ta">Map-ல் உள்ள வாக்கியங்களில் விடுபட்ட word-ஐ நிரப்புங்கள்.</p><div id="fillapp"></div></section>
+
 <section class="blk"><h2>Reflect</h2><div class="card"><p>Look at the steam plant again. Which circuit would you protect first if the plant had to run in a very dry year, and why? Write two lines in your own words.</p><textarea id="refl" rows="3" style="width:100%;font:16px var(--body)" placeholder="Your thinking (stays on this device)"></textarea></div></section>
 </main><div id="foot"></div>
 <script>
@@ -269,4 +271,4 @@ note();drawBlocks();sel('all');prog();
 window.addEventListener('pagehide',stop);
 document.addEventListener('click',function(){refresh()});
 })();
-</script><script src="present.js"></script></body></html>
+</script><script src="mapfill-data.js"></script><script src="mapfill.js"></script><script>CME.fillMount(1,document.getElementById("fillapp"))</script><script src="present.js"></script></body></html>
