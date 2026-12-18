@@ -8,15 +8,15 @@
 <div id="xt" role="tablist" aria-label="Exam revision"></div><div id="xv"></div>
 <script>
 (function(){
-var U=((window.SITE||{}).units||[]),E=CME.esc,PG=CME.rd('cme_pp',{}),XS=CME.rd('cme_ex',{}),KS=[2,14,25,37,49],cur='start';
-var TABS=[['start','Start here'],['plan','3-day plan'],['units','Units'],['write','How to write'],['last','Last 24 hours']];
+var U=((window.SITE||{}).units||[]),E=CME.esc,PG=CME.rd('cme_pp',{}),XS=CME.rd('cme_ex',{}),KS=[2,14,25,37,49],cur='overview';
+var TABS=[['overview','Overview'],['plan','3-day plan'],['unitwise','Unit-wise'],['write','How to write'],['last','Last 24 hours']];
 function nextTest(){var t=new Date();t.setHours(0,0,0,0);var L=(window.SCHEDULE||[]).filter(function(s){return(s.t==='Slip test'||s.t==='Unit test')&&new Date(s.d+'T00:00:00')>=t});
  if(!L.length)return '<div class="nx"><b>End-semester examination</b><br>The date comes from the Anna University timetable. Revise one unit a day, then take the mock.</div>';
  var s=L[0],d=Math.round((new Date(s.d+'T00:00:00')-t)/864e5);
  return '<div class="nx"><b>Next: '+E(s.t==='Slip test'?s.topic.split(':')[0]:s.topic.split(' – ')[0])+'</b>, '+E(CME.fmt(s.d))+' ('+(d===0?'today':d+(d===1?' day':' days')+' to go')+')<br><span class="note">Dates may change when the timetable arrives. <a href="tests.html">All tests and dates</a></span></div>'}
 function prog(){var n=(PG.t?1:0)+[1,2,3,4,5].filter(function(u){return XS['u'+u]}).length;return '<p class="sub" style="margin-bottom:4px"><b>Your progress:</b> '+n+' of 6 steps (top repeated list and Units I to V). Ticks stay on this phone.</p><div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="'+n+'"><i style="width:'+(n/6*100)+'%"></i></div>'}
 function start(){return nextTest()+prog()+
- '<h2>Start here</h2><div class="sp"><a class="btn" href="pastpapers.html">1 · 📚 Top repeated questions</a><a class="btn" href="keyanswers.html">2 · ✍️ Key answers</a><a class="btn" href="quiz.html?set=mock">3 · 📝 All-units mock</a></div>'+
+ '<h2>Your revision overview</h2><div class="sp"><a class="btn" href="pastpapers.html">1 · 📚 Top repeated questions</a><a class="btn" href="keyanswers.html">2 · ✍️ Key answers</a><a class="btn" href="quiz.html?set=mock">3 · 📝 All-units mock</a></div>'+
  '<p>Learn the topics that came back most often in the five Anna University papers first, then practise the answers, then test yourself.</p>'+
  '<h2>How the paper is set</h2><div class="tw"><table><thead><tr><th>Part</th><th>Questions</th><th>Marks</th></tr></thead><tbody><tr><td>A</td><td>10 questions of 2 marks, two from each unit</td><td>20</td></tr><tr><td>B</td><td>5 questions of 13 marks, one from each unit, each with an either/or choice</td><td>65</td></tr><tr><td>C</td><td>1 question of 15 marks, either/or, mostly a numerical</td><td>15</td></tr><tr><td colspan="2"><b>Total</b></td><td><b>100</b></td></tr></tbody></table></div>'+
  '<p class="note">This pattern comes from the last five papers. Steam tables were permitted in them. Read the instructions on your own question paper.</p>'+
@@ -32,11 +32,11 @@ function write(){return '<h2>How to write a 13-mark answer</h2><ol class="stp"><
  '<h2>Part C (15 marks)</h2><p>Most are numericals: use the numerical steps above. Some ask you to evaluate options and recommend one: write a small comparison table, then a clear recommendation with the reason and your assumptions.</p>'+
  '<h2>Part A (2 marks)</h2><p>Two or three plain lines: the meaning, one key point, and an example or unit. Do not write a paragraph.</p><p><a class="btn" href="keyanswers.html">✍️ Key answers</a><a class="btn alt" href="pastpapers.html">📚 Past papers</a></p>'}
 function last(){return '<h2>The night before</h2><p>Calm, small steps. You have already learnt this: now make it easy to recall.</p><ul><li>Read the revision sheet of each unit and say each formula aloud (40 min).</li><li>Solve two numericals from Apply it with the steps written (30 min).</li><li>Take the all-units mock and read every explanation (20 min).</li><li>Say two 13-mark answers aloud, then pack your bag and sleep.</li></ul><p><a class="btn" href="last24.html">⏰ The last 24 hours: full plan, packing list and exam-hall tips</a><a class="btn alt" href="quiz.html?set=mock">📝 All-units mock</a></p>'}
-function show(k){cur=k;[].forEach.call(document.getElementById('xt').children,function(b){b.setAttribute('aria-selected',b.dataset.k===k)});var v=document.getElementById('xv');v.innerHTML={start:start,plan:plan,units:units,write:write,last:last}[k]();try{history.replaceState(null,'','#'+k)}catch(e){}
+function show(k){cur=k;[].forEach.call(document.getElementById('xt').children,function(b){b.setAttribute('aria-selected',b.dataset.k===k)});var v=document.getElementById('xv');v.innerHTML={overview:start,plan:plan,unitwise:units,write:write,last:last}[k]();try{history.replaceState(null,'','#'+k)}catch(e){}
  v.onchange=function(e){var c=e.target;if(c.dataset&&c.dataset.u){XS['u'+c.dataset.u]=c.checked;CME.wr('cme_ex',XS)}};
  var sh=document.getElementById('sh');if(sh)sh.onclick=function(){var m='CME392 exam revision: plan, top repeated questions, key answers and mock. Exam-க்கு plan, answer எழுதும் முறை, எல்லா unit-ம் ஒரே இடத்தில். '+location.href.split('#')[0];if(navigator.share){navigator.share({text:m}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')}}}
 document.getElementById('xt').innerHTML=TABS.map(function(t){return '<button role="tab" type="button" aria-selected="false" data-k="'+t[0]+'">'+t[1]+'</button>'}).join('');
 document.getElementById('xt').onclick=function(e){var b=e.target.closest('button');if(b)show(b.dataset.k)};
-var h=location.hash.replace('#','');show(TABS.some(function(t){return t[0]===h})?h:'start')})();
+var h=location.hash.replace('#','').replace(/^start$/,'overview').replace(/^units$/,'unitwise');show(TABS.some(function(t){return t[0]===h})?h:'overview')})();
 </script>
 </main><footer id="foot"></footer></body></html>

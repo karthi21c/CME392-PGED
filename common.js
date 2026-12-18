@@ -43,12 +43,12 @@ function pick(re){return voices().filter(function(v){return re.test(v.lang)})[0]
 CME.say=function(text){
  if(!window.speechSynthesis)return{ok:false,why:'none'};
  speechSynthesis.cancel();var S2=segs(text);if(!S2.length)return{ok:false,why:'empty'};
- var en=pick(/^en[-_]IN/i)||pick(/^en[-_](GB|AU|ZA)/i)||pick(/^en/i),ta=pick(/^ta/i),miss=false;
+ var en=pick(/^en[-_]IN/i)||pick(/^en[-_](GB|AU|ZA)/i)||pick(/^en/i),ta=pick(/^ta/i),miss=false,enx=voices().length>0&&!pick(/^en[-_]IN/i);
  S2.forEach(function(s){if(s.ta&&!ta){miss=true;return}var u=new SpeechSynthesisUtterance(s.t);u.lang=s.ta?'ta-IN':'en-IN';u.rate=s.ta?.92:.85;var v=s.ta?ta:en;if(v)u.voice=v;speechSynthesis.speak(u)});
- return{ok:true,taMissing:miss}};
+ return{ok:true,taMissing:miss,enFallback:enx}};
 CME.stopSay=function(){if(window.speechSynthesis)speechSynthesis.cancel()};
 CME.toast=function(m){var d=document.getElementById('cmetoast');if(!d){d=document.createElement('div');d.id='cmetoast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:92vw;background:#1f3864;color:#fff;padding:10px 16px;border-radius:10px;font:15px/1.4 var(--body);z-index:99;box-shadow:0 2px 10px rgba(0,0,0,.3)';document.body.appendChild(d)}d.textContent=m;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(function(){d.hidden=true},7000)};
-CME.sayNote=function(r){if(!r.ok){CME.toast(r.why==='none'?'Listen is not available on this browser.':'Nothing to read here.');return}if(r.taMissing)CME.toast('This phone has no Tamil voice yet, so only the English is read. In your phone settings, add the Tamil voice for Text-to-speech, then try again.')};
+CME.sayNote=function(r){if(!r.ok){CME.toast(r.why==='none'?'Listen is not available on this browser.':'Nothing to read here.');return}if(r.enFallback&&!r.taMissing){var sn=0;try{sn=sessionStorage.getItem('cme_enn')}catch(e){}if(!sn){try{sessionStorage.setItem('cme_enn','1')}catch(e){}CME.toast('For the Indian English accent: Settings, Text-to-speech, install the English (India) voice, then try Listen again.');return}}if(r.taMissing)CME.toast('This phone has no Tamil voice yet, so only the English is read. In your phone settings, add the Tamil voice for Text-to-speech, then try again.')};
 if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',function(){});
 window.addEventListener('pagehide',function(){CME.stopSay()});
 CME.listenPage=function(){var sel=String(getSelection?getSelection():'').trim();
@@ -64,7 +64,7 @@ var cur=(location.pathname.split('/').pop()||'index.html');
 var RM=['','I','II','III','IV','V'];
 function fam(label,f){return {fam:label,f:f}}
 var G=[['Home','index.html'],
-['Units',[['orientation.html','Start here'],['unit1.html','Unit I Introduction'],['unit2.html','Unit II Combustion System','soon'],['unit3.html','Unit III Steam Power Plant','soon'],['unit4.html','Unit IV Nuclear Power Plant','soon'],['unit5.html','Unit V Techno Economics','soon']]],
+['Units',[['orientation.html','Orientation'],['unit1.html','Unit I Introduction'],['unit2.html','Unit II Combustion System','soon'],['unit3.html','Unit III Steam Power Plant','soon'],['unit4.html','Unit IV Nuclear Power Plant','soon'],['unit5.html','Unit V Techno Economics','soon']]],
 ['Visualise',[fam('Animations',['animations.html','animations2.html','animations3.html','animations4.html','animations5.html']),fam('Concept map',['map1.html','map2.html','map3.html','map4.html','map5.html']),fam('Simulation',['sim1.html','sim2.html','sim3.html','sim4.html','sim5.html'])]],
 ['Study',[fam('Slides and videos',['content1.html','content2.html','content3.html','content4.html','content5.html']),fam('Revision sheet',['revise1.html','revise2.html','revise3.html','revise4.html','revise5.html']),['keyanswers.html','Key answers'],['glossary.html','Glossary']]],
 ['Practise',[['quiz.html','Practice and game'],fam('Apply it',['apply1.html','apply2.html','apply3.html','apply4.html','apply5.html']),fam('Cases',['cases.html','cases2.html','cases3.html','cases4.html','cases5.html']),['mistakes.html','My mistakes']]],
