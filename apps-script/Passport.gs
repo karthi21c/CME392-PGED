@@ -148,3 +148,23 @@ function passportMenu_(ui) {
     .addItem('Refresh Passport tab', 'rebuildPassport')
     .addItem('Use Passport marks in Assignments', 'applyPassportToAssignments');
 }
+
+/** Run this from the Apps Script editor (Run > passportCheck) if the Passport menu or tab does not appear. It reports what is in place. */
+function passportCheck() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), out = [];
+  out.push('Code.gs handles act: ' + (String(doPost).indexOf("'act'") >= 0 ? 'yes' : 'NO, paste the updated Code.gs'));
+  out.push('Code.gs handles mypassport: ' + (String(doPost).indexOf('mypassport') >= 0 ? 'yes' : 'NO, paste the updated Code.gs'));
+  out.push('Menu has Passport items: ' + (String(onOpen).indexOf('rebuildPassport') >= 0 ? 'yes' : 'NO, paste the updated Setup.gs, then reload the Sheet'));
+  out.push('Passport tab: ' + (ss.getSheetByName(PTAB.OUT) ? 'present' : 'not yet, run Passport: refresh participation tab'));
+  out.push('Passport Log tab: ' + (ss.getSheetByName(PTAB.LOG) ? 'present' : 'appears after the first student sends an activity'));
+  SpreadsheetApp.getUi().alert('Passport check', out.join('\n'), SpreadsheetApp.getUi().ButtonSet.OK);
+}
+/** Refresh the Passport tab every hour so nothing has to be run by hand. */
+function schedulePassport() {
+  unschedulePassport();
+  ScriptApp.newTrigger('rebuildPassport').timeBased().everyHours(1).create();
+  rebuildPassport();
+}
+function unschedulePassport() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'rebuildPassport') ScriptApp.deleteTrigger(t); });
+}

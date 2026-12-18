@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><title>My journey | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="badges.js"></script><script src="recall.js"></script><script src="papers-data.js"></script>
+<style>.jc{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:12px 0}.jc h3{margin:0 0 6px}.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.st div{background:#f4f8fb;border-radius:10px;padding:10px;text-align:center}.st b{display:block;font-size:26px;color:var(--navy)}.bar{height:12px;background:#e6ebf1;border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#14877c}.ln{display:flex;justify-content:space-between;gap:8px;min-height:36px;align-items:center;border-top:1px solid #eef1f5;font-size:15px}.bg{display:flex;flex-wrap:wrap;gap:8px}.bd2{border:2px solid #cfd8e3;border-radius:10px;padding:6px 10px;font-size:14px;opacity:.55}.bd2.got{opacity:1;border-color:#14877c;background:#e8f4f2}.nx a{display:block;margin:6px 0}</style></head><body><div id="top"></div><main id="main">
+<h1>My journey</h1>
+<p class="lede">Everything you have done on this site, in one place. It is kept on this phone only. Look at how far you have come, then take the next small step.</p>
+<p class="ta">இதுவரை நீங்கள் செய்த எல்லாம் ஒரே இடத்தில். அடுத்த சிறிய அடியை எடுங்கள்.</p>
+<div class="jc"><div class="st" id="st"></div></div>
+<div class="jc nx"><h3>Your next small steps</h3><div id="nx"></div></div>
+<div id="un"></div>
+<div class="jc"><h3>Exam readiness</h3><div id="ex"></div></div>
+<div class="jc"><h3>My badges</h3><div class="bg" id="bg"></div><p class="note">Badges reward effort and growth, not only high scores.</p></div>
+<p><a class="btn" href="passport.html">My passport (marks for taking part)</a><a class="btn alt" href="exam.html">Exam revision</a></p>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},E=CME.esc,U=(window.SITE||{}).units||[],ks=function(o){return Object.keys(o||{})};
+var PD=CME.rd('cme_path',{}),AD=CME.rd('cme_actd',{}),FL=CME.rd('cme_fill',{best:{}}),XS=CME.rd('cme_ex',{}),PP=CME.rd('cme_pp',{}),QL=CME.rd('cme_qlog',{}),AP=CME.rd('cme_apply',{}),AN=CME.rd('cme_anim',{});
+var RNG=[[2,12],[14,23],[25,35],[37,47],[49,58]],FS=[2,14,25,37,49];
+var days=CME.rd('cme_days',[]).length,streak=window.BADGES?BADGES.streak():0,solved=ks(AP).filter(function(g){return AP[g].c>0}).length,tried=ks(QL).length;
+var open=ks(QL).filter(function(k){try{return RECALL.isOpen(QL[k])}catch(e){return false}}).length;
+var bs=window.BADGES?BADGES.compute():[],got=bs.filter(function(b){return b.got}).length;
+$('st').innerHTML=[[days,'days on the site'],[streak,'day streak (best)'],[tried,'quiz questions tried'],[solved,'problems solved'],[ks(AN).length,'animations watched'],[got+' of '+bs.length,'badges']].map(function(x){return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'}).join('');
+function cnt(t,u){return ks(AD).filter(function(k){var a=k.split('|');return a[0]===t&&+a[1]===u}).length}
+var next=[],un='';
+U.forEach(function(u){var n=u.n,r=RNG[n-1],ses=0,steps=0,tot=0,first=null;
+ for(var s=r[0];s<=r[1];s++){tot++;var p=PD[s]||{},c=ks(p).filter(function(k){return k!=='note'&&p[k]}).length;if(c){ses++;steps+=c}else if(first===null)first=s}
+ var key=cnt('key',n),refl=cnt('refl',n),fill=ks(FL.best).filter(function(k){return k.charAt(0)===String(n)}).length,rev=XS['u'+n]?1:0,pp=PP['u'+n]?1:0;
+ var pct=Math.round(ses/tot*100);
+ un+='<div class="jc" style="border-left:6px solid '+u.c+'"><h3>Unit '+u.r+': '+E(u.name)+(u.ready?'':' <span class="note">(not open yet)</span>')+'</h3><div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'+
+ [['Sessions started',ses+' of '+tot],['Key answers written',key],['Case reflections',refl],['Fill the word levels finished',fill+' of 3'],['Past-paper questions read',pp?'Yes':'Not yet'],['Revised for the exam',rev?'Yes':'Not yet']].map(function(x){return '<div class="ln"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+
+ '<p><a class="btn alt" href="unit'+n+'.html">Open Unit '+u.r+'</a></p></div>';
+ if(u.ready&&first!==null&&ses<tot&&next.length<1)next.push('<a href="unit'+n+'.html">▶ Continue Unit '+u.r+': session '+first+' is the next one with nothing done yet</a>');
+ if(u.ready&&!key&&next.length<3)next.push('<a href="keyanswers.html#s'+FS[n-1]+'">✍️ Write one key answer for Unit '+u.r+' (20 words or more)</a>')});
+if(open)next.unshift('<a href="mistakes.html">🔁 Clear '+open+' item'+(open>1?'s':'')+' in My mistakes</a>');
+if(!tried)next.push('<a href="quiz.html">🎯 Try your first 10-question quiz</a>');
+if(!next.length)next.push('<p>You are up to date. Try an Apply-it problem or a Hard Fill the word.</p>');
+$('nx').innerHTML=next.slice(0,3).join('');$('un').innerHTML=un;
+var pr=PP.t?1:0,ux=ks(XS).filter(function(k){return XS[k]}).length,pc=Math.round((pr+ux+ks(PP).filter(function(k){return k!=='t'&&PP[k]}).length)/11*100);
+$('ex').innerHTML='<div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,pc)+'%"></i></div><p>'+Math.min(100,pc)+'% of the revision steps ticked. <a href="exam.html">Open Exam revision</a> · <a href="pastpapers.html">Past papers</a></p>';
+$('bg').innerHTML=bs.map(function(b){return '<div class="bd2'+(b.got?' got':'')+'" title="'+E(b.how)+'">'+b.icon+' '+E(b.name)+' ('+b.have+'/'+b.need+')</div>'}).join('')})();
+</script>
+</main><footer id="foot"></footer></body></html>
