@@ -40,7 +40,7 @@ var CASES=[
 ];
 function gc(c){return '<div class="gc"><div class="why"><h3>Why</h3><p>'+E(c.gc.why)+'</p></div><div class="how"><h3>How</h3><p>'+E(c.gc.how)+'</p></div><div class="what"><h3>What</h3><p>'+E(c.gc.what)+'</p></div></div><p class="ta" style="background:#fff8e6;border-radius:8px;padding:8px 12px">'+E(c.ta)+'</p>'}
 function refl(c,q){return '<div class="card"><h3>Reflect</h3><p>'+E(q)+'</p><textarea id="rf" rows="4" style="width:100%;font:16px var(--body)" aria-label="Reflection"></textarea><p class="note">Saved on this device as you type.</p><label><input type="checkbox" id="dn"> I finished this case</label></div>'}
-function wire(c){var r=$('rf');r.value=R[c.id]||'';r.oninput=function(){R[c.id]=r.value;CME.wr('cme_cases_r',R)};var d=$('dn');d.checked=!!DONE[c.id];d.onchange=function(){if(d.checked)DONE[c.id]=1;else delete DONE[c.id];CME.wr('cme_cases',DONE);tabs();CME.mark('u1cases',Object.keys(DONE).length>=CASES.length)}}
+function wire(c){var r=$('rf');r.value=R[c.id]||'';r.oninput=function(){R[c.id]=r.value;CME.actW('refl',1,'c'+c.id,r.value);CME.wr('cme_cases_r',R)};var d=$('dn');d.checked=!!DONE[c.id];d.onchange=function(){if(d.checked)DONE[c.id]=1;else delete DONE[c.id];CME.wr('cme_cases',DONE);tabs();CME.mark('u1cases',Object.keys(DONE).length>=CASES.length)}}
 function tabs(){$('tabs').innerHTML=CASES.map(function(c){return '<button data-id="'+c.id+'"'+(DONE[c.id]?' class="dn"':'')+' aria-pressed="'+(c.id===cur)+'">Case '+c.id+'</button>'}).join('');document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(+b.dataset.id)}})}
 var cur=+(location.hash.replace('#c',''))||2;
 function show(id){cur=id;history.replaceState(null,'','#c'+id);tabs();var c=CASES.filter(function(x){return x.id===id})[0];

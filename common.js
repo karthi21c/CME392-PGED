@@ -63,11 +63,17 @@ if(CME.rd('cme_ta',1)===0)document.documentElement.classList.add('no-ta');
 var cur=(location.pathname.split('/').pop()||'index.html');
 var RM=['','I','II','III','IV','V'];
 function fam(label,f){return {fam:label,f:f}}
+/* Participation Passport: remember what the learner did on this device; send it to the faculty only if they switch that on. */
+CME.unitOf=function(n){n=+n;return n>=49?5:n>=37?4:n>=25?3:n>=14?2:n>=2?1:0};
+CME.words=function(s){return(String(s||'').trim().match(/\S+/g)||[]).length};
+CME.act=function(t,u,i,w){var d=CME.rd('cme_actd',{}),k=t+'|'+u+'|'+i;if(d[k])return;d[k]=w||1;CME.wr('cme_actd',d);var q=CME.rd('cme_actq',[]);q.push({t:t,u:u,i:i,w:w||1});CME.wr('cme_actq',q);CME.actFlush()};
+CME.actW=function(t,u,i,text){var w=CME.words(text);if(w>=20)CME.act(t,u,i,w)};
+CME.actFlush=function(force){var p=CME.prof();if(!p.reg||!p.code||!(force||CME.rd('cme_auto',0)))return Promise.resolve({ok:false,error:'off'});var q=CME.rd('cme_actq',[]);if(!q.length)return Promise.resolve({ok:true});var b=q.slice(0,60);return CME.api('act',{items:b}).then(function(r){if(r&&r.ok){var n=CME.rd('cme_actq',[]);CME.wr('cme_actq',n.slice(b.length))}return r})};
 var G=[['Home','index.html'],
 ['Units',[['orientation.html','Orientation'],['unit1.html','Unit I Introduction'],['unit2.html','Unit II Combustion System','soon'],['unit3.html','Unit III Steam Power Plant','soon'],['unit4.html','Unit IV Nuclear Power Plant','soon'],['unit5.html','Unit V Techno Economics','soon']]],
 ['Visualise',[fam('Animations',['animations.html','animations2.html','animations3.html','animations4.html','animations5.html']),fam('Concept map',['map1.html','map2.html','map3.html','map4.html','map5.html']),fam('Simulation',['sim1.html','sim2.html','sim3.html','sim4.html','sim5.html'])]],
 ['Study',[fam('Slides and videos',['content1.html','content2.html','content3.html','content4.html','content5.html']),fam('Revision sheet',['revise1.html','revise2.html','revise3.html','revise4.html','revise5.html']),['keyanswers.html','Key answers'],['glossary.html','Glossary']]],
-['Practise',[['quiz.html','Practice and game'],fam('Apply it',['apply1.html','apply2.html','apply3.html','apply4.html','apply5.html']),fam('Cases',['cases.html','cases2.html','cases3.html','cases4.html','cases5.html']),['mistakes.html','My mistakes']]],
+['Practise',[['quiz.html','Practice and game'],fam('Apply it',['apply1.html','apply2.html','apply3.html','apply4.html','apply5.html']),fam('Cases',['cases.html','cases2.html','cases3.html','cases4.html','cases5.html']),['mistakes.html','My mistakes'],['passport.html','My passport']]],
 ['Exam',[['exam.html','Exam revision'],['quiz.html?set=mock','All-units mock'],['last24.html','The last 24 hours'],['tests.html','Tests and dates']]],
 ['AI Coach',[['tutor.html','AI Coach prompts'],['ask.html','Ask the class']]],
 ['Team arena','team.html']];

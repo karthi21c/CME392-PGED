@@ -43,7 +43,7 @@ function go(n){var u=un(n);if(!$('tabs').firstChild||un(cur)!==u||!document.quer
  h+='<div class="chk card"><b>Self-check: which key points did you cover?</b>'+b.key.map(function(x,i){var kid=n+'k'+(bi?bi+'_':'')+i;return '<label><input type="checkbox" data-c="'+kid+'"'+(W[kid]?' checked':'')+'> '+E(x)+'</label>'}).join('')+'<p><b class="sc"></b></p></div></div></div>'});
  $('big').innerHTML=h;
  document.querySelectorAll('.show').forEach(function(bt){bt.onclick=function(){var d=bt.nextElementSibling;var o=d.classList.toggle('hide');bt.textContent=o?bt.textContent.replace('Hide','Show'):bt.textContent.replace('Show','Hide')}});
- document.querySelectorAll('textarea[data-k]').forEach(function(t){t.oninput=function(){W[t.dataset.k]=t.value;sv()}});
+ document.querySelectorAll('textarea[data-k]').forEach(function(t){t.oninput=function(){W[t.dataset.k]=t.value;sv();var m=/^(\d+)[ab]/.exec(t.dataset.k);if(m)CME.actW('key',CME.unitOf(m[1]),t.dataset.k,t.value)}});
  function sc(){document.querySelectorAll('#big .chk').forEach(function(box){var c=box.querySelectorAll('input[data-c]'),m=0;c.forEach(function(x){if(x.checked)m++});box.querySelector('.sc').textContent='You covered '+m+' of '+c.length+' key points.'+(m===c.length?' Excellent. \uD83C\uDF89':m>=c.length-2?' Good. Add the missing points next time.':' Read the model outline again and try once more.')})}
  document.querySelectorAll('input[data-c]').forEach(function(x){x.onchange=function(){if(x.checked)W[x.dataset.c]=1;else delete W[x.dataset.c];sv();sc()}});sc()}
 go(cur);

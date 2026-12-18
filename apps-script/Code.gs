@@ -35,6 +35,8 @@ function doPost(e) {
     if (p.action === 'quiz') return json_(saveQuiz_(ss, reg, raw, p));
     if (p.action === 'exit') return json_(saveExit_(ss, reg, raw, p));
     if (p.action === 'ask') return json_(saveAsk_(ss, p));
+    if (p.action === 'act') return json_(saveAct_(ss, reg, raw, p));
+    if (p.action === 'mypassport') return json_(myPassport_(ss, reg));
     return json_({ok: false, error: 'action'});
   } catch (err) {
     return json_({ok: false, error: String(err && err.message || err)});

@@ -43,7 +43,7 @@ $('send').onclick=function(){var p=saveP(),b=best();
  if(!p.nick){msg('Choose a nickname. Do not use your real name.');return}
  if(!p.code){msg('Type the class code your faculty gave you.');return}
  $('send').disabled=true;msg('Sending…',true);
- CME.api('quiz',{nick:p.nick,quizId:'apply1',mode:'Practice',score:b.filter(function(r){return r[1]}).length,max:b.length,seconds:0,items:b}).then(function(r){$('send').disabled=false;if(!r.ok){msg(CME.apiMsg(r.error));return}msg('✅ Sent. Well done, '+p.nick+'!',true)})};
+ CME.api('quiz',{nick:p.nick,quizId:'apply2',mode:'Practice',score:b.filter(function(r){return r[1]}).length,max:b.length,seconds:0,items:b}).then(function(r){$('send').disabled=false;if(!r.ok){msg(CME.apiMsg(r.error));return}msg('✅ Sent. Well done, '+p.nick+'!',true)})};
 var P=CME.prof();$('nick').value=P.nick||'';$('reg').value=P.reg||'';$('code').value=P.code||'';
 var h=location.hash.slice(1);G&&LV.forEach(function(l,i){if(l[3].indexOf(h)>=0){lv=i}});go(LV[lv][3].indexOf(h)>=0?h:LV[lv][3][0]);sc();
 })();
