@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><title>Past papers | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="papers-data.js"></script>
+<style>#pt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#pt button,#mf button{min-height:44px;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font:700 15px var(--body);cursor:pointer}#pt button[aria-selected=true],#mf button[aria-pressed=true]{background:var(--navy);color:#fff}#mf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#mf button{min-height:38px;padding:4px 12px;font-size:14px}
+.pp details{background:#fff;border:1px solid var(--rule);border-radius:10px;margin:8px 0;padding:6px 12px}.pp summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:36px}.bd{display:inline-block;background:var(--navy);color:#fff;border-radius:12px;padding:1px 9px;font-size:13px;margin-left:6px;white-space:nowrap}
+.pp ul{margin:4px 0 8px;padding-left:20px}.pp li{margin:4px 0}.qm{color:var(--ink2);font-size:14px}.gist{background:#f4f8fb;border-left:4px solid #14877c;border-radius:6px;padding:6px 12px;margin:8px 0}.gist p{margin:4px 0}.ck label{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:24px;height:24px}</style></head><body><div id="top"></div><main id="main">
+<h1>Past papers</h1><p class="lede">Five Anna University CME392 papers (Apr/May 2024, Nov/Dec 2025, Apr/May 2025, Apr/May 2026, Nov/Dec 2026). See which topics keep coming back, then open the answer and practise.</p>
+<p class="ta">முந்தைய வினாத்தாள்களில் அடிக்கடி கேட்கப்பட்ட topics முதலில் படியுங்கள்.</p>
+<p class="note">This is a pattern from earlier papers, not a prediction. Questions are shortened; the marks are as printed.</p>
+<div class="pp"><div id="pt" role="tablist" aria-label="View"></div><div id="pv"></div></div>
+<p><a class="btn" href="exam.html">← Exam revision</a><a class="btn alt" href="quiz.html?set=mock">📝 All-units mock</a><button class="btn alt" id="sh" type="button">Share with the class group</button></p>
+<script>
+(function(){
+var P=window.PAPERS,T=window.TOPICS,E=CME.esc,R=['','I','II','III','IV','V'],ST=CME.rd('cme_pp',{}),mk=0,cur=0;
+var KAF=['keyanswers.js','keyanswers-u2.js','keyanswers-u3.js','keyanswers-u4.js','keyanswers-u5.js'],loaded=0,ka=null,wait=[];
+function loadKA(cb){if(ka)return cb();wait.push(cb);if(loaded)return;loaded=1;var n=0;KAF.forEach(function(f){var s=document.createElement('script');s.src=f;s.onload=s.onerror=function(){if(++n===KAF.length){ka=[].concat(window.KA||[],window.KA2||[],window.KA3||[],window.KA4||[],window.KA5||[]);wait.forEach(function(c){c()})}};document.head.appendChild(s)})}
+function getK(k){if(!k||!ka)return null;var s=ka.filter(function(x){return x.n===k[0]})[0];if(!s)return null;return k[1]==='t'?s.two[k[2]]:(s.bs||[s.b]).concat(s.more||[])[k[2]]}
+function link(k,u){if(!k)return u===5?'<a href="apply5.html">Apply it</a>':'';return '<a href="keyanswers.html#s'+k[0]+'">Full key answer →</a>'}
+function topicCount(){var c={};P.forEach(function(p){p.items.forEach(function(i){(c[i[5]]=c[i[5]]||{})[p.name]=1})});return c}
+function gist(k,box){var it=getK(k);if(!it){box.innerHTML='<p class="qm">The key answer is on its page.</p>';return}
+ var en,h='';if(it.a){h='<p>'+E(it.a)+'</p>';en=it.a}else{var pts=[];h=it.parts.filter(function(p){return !/^Diagram/.test(p.h)}).map(function(p){pts=pts.concat(p.pts);return '<p><b>'+E(p.h)+' ('+p.m+')</b>: '+E(p.pts[0])+'</p>'}).join('');en=pts.join(' ')}
+ box.innerHTML='<div class="gist"><b>Gist</b> '+CME.lisBtn(en,it.ta||'')+h+(it.ta?'<p class="ta">'+E(it.ta)+'</p>':'')+'</div>'}
+function top(){var c=topicCount(),L=Object.keys(c).filter(function(k){return Object.keys(c[k]).length>=2}).sort(function(a,b){return Object.keys(c[b]).length-Object.keys(c[a]).length||T[a][1]-T[b][1]});
+ var h='<div class="card"><h2>Top repeated topics</h2><p class="sub">'+L.length+' topics came up in two or more of the five papers. The first ones came up in three or more. Learn these first. Tap a topic for the answer points, with a listen button.</p><div class="ck"><label><input type="checkbox" id="dn"> I have read this list</label></div>';
+ L.forEach(function(k){var ps=P.filter(function(p){return c[k][p.name]}),n=ps.length;
+  h+='<details data-k="'+k+'"><summary>'+E(T[k][0])+'<span class="bd">'+n+' of 5 papers</span><span class="bd" style="background:#14877c">Unit '+R[T[k][1]]+'</span></summary><ul>'+ps.map(function(p){return p.items.filter(function(i){return i[5]===k}).map(function(i){return '<li><b>'+E(p.name)+' Q'+E(i[0])+'</b> <span class="qm">('+i[2]+' marks)</span> '+E(i[4])+'</li>'}).join('')}).join('')+'</ul><div class="g"></div><p>'+link(T[k][2],T[k][1])+'</p></details>'});
+ return h+'</div>'}
+function unit(u){var h='<div class="card"><h2>Unit '+R[u]+': questions asked</h2><div id="mf" role="group" aria-label="Marks">'+[0,2,13,15].map(function(m){return '<button type="button" data-m="'+m+'" aria-pressed="'+(mk===m)+'">'+(m?m+' marks':'All')+'</button>'}).join('')+'</div><div class="ck"><label><input type="checkbox" id="dn"> I have revised this unit</label></div>';
+ P.forEach(function(p){var L=p.items.filter(function(i){return i[3]===u&&(!mk||i[2]===mk)});if(!L.length)return;
+  h+='<details open><summary>'+E(p.name)+' ('+p.code+')<span class="bd">'+L.length+'</span></summary><ul>'+L.map(function(i){var k=i[6]||T[i[5]][2];return '<li><b>Q'+E(i[0])+'</b> <span class="qm">(Part '+i[1]+', '+i[2]+' marks)</span> '+E(i[4])+' '+link(k,u)+'</li>'}).join('')+'</ul></details>'});
+ return h+(h.indexOf('<details')<0?'<p class="qm">No question of this mark in this unit.</p>':'')+'</div>'}
+function show(k){cur=k;[].forEach.call(document.getElementById('pt').children,function(b,j){b.setAttribute('aria-selected',j===k)});var v=document.getElementById('pv');v.innerHTML=k?unit(k):top();
+ var d=document.getElementById('dn'),key=k?'u'+k:'t';if(d){d.checked=!!ST[key];d.onchange=function(){ST[key]=d.checked;CME.wr('cme_pp',ST)}}
+ [].forEach.call(document.querySelectorAll('#mf button'),function(b){b.onclick=function(){mk=+b.dataset.m;show(cur)}})}
+document.getElementById('pt').innerHTML=['Top repeated'].concat([1,2,3,4,5].map(function(u){return 'Unit '+R[u]})).map(function(t,i){return '<button role="tab" type="button" aria-selected="false" data-i="'+i+'">'+t+'</button>'}).join('');
+document.getElementById('pt').onclick=function(e){var b=e.target.closest('button');if(b){mk=0;show(+b.dataset.i)}};
+document.getElementById('pv').addEventListener('toggle',function(e){var d=e.target;if(d.tagName==='DETAILS'&&d.open&&d.dataset.k){var g=d.querySelector('.g');if(g&&!g.innerHTML){g.innerHTML='<p class="qm">Loading…</p>';loadKA(function(){gist(T[d.dataset.k][2],g)})}}},true);
+document.getElementById('sh').onclick=function(){var m='CME392 past papers: the topics that came up in most papers, with answer points. CME392 முந்தைய வினாத்தாள்கள்: அதிகம் கேட்கப்பட்ட topics. '+location.href.split('#')[0];
+ if(navigator.share){navigator.share({text:m}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')}};
+var hh=location.hash.match(/^#u([1-5])$/);show(hh?+hh[1]:0)})();
+</script>
+</main><footer id="foot"></footer></body></html>

@@ -470,6 +470,74 @@ window.KA=[
 {
 "n": 9,
 "topic": "Numerical on reheat and regenerative cycles",
+"more": [
+{
+ "q": "Steam at 40 bar and 500 °C, 5500 kg/h, expands in a high-pressure turbine to 2 bar (isentropic efficiency 83 %). Geothermal steam at 2 bar, dryness 0.87, 2700 kg/h is mixed adiabatically with the exhaust, and the mixture expands in a low-pressure turbine to 0.1 bar (78 %). Find the power and the thermal efficiency, and the same without the geothermal steam. Neglect pump work. (Asked in Apr/May 2024. Steam table values are rounded IAPWS-IF97; your prescribed table may differ slightly.)",
+ "diagram": "Draw (conceptual) the layout: boiler, HP turbine, mixing chamber receiving the geothermal steam, LP turbine, condenser, pump. Then a Mollier (h-s) sketch with states 1, 2s, 2, 3, 4s and 4.",
+ "parts": [
+  {
+   "h": "Data and property values",
+   "m": 2,
+   "pts": [
+    "Boiler steam: 5500 kg/h at 40 bar, 500 °C: h1 = 3445.8 kJ/kg, s1 = 7.092 kJ/kg K. Feed water: saturated liquid at 0.1 bar, hf = 191.8 kJ/kg.",
+    "At 2 bar: hf = 504.7, hfg = 2201.5 kJ/kg, sf = 1.530, sfg = 5.597, sg = 7.127. At 0.1 bar: hf = 191.8, hfg = 2392.1, sf = 0.649, sfg = 7.500."
+   ]
+  },
+  {
+   "h": "HP turbine",
+   "m": 3,
+   "pts": [
+    "s1 = 7.092 is below sg = 7.127 at 2 bar, so the isentropic exit is wet: x2s = (7.092 − 1.530) / 5.597 = 0.994, h2s = 504.7 + 0.994 × 2201.5 = 2692.5 kJ/kg.",
+    "Actual: h2 = 3445.8 − 0.83 × (3445.8 − 2692.5) = 2820.6 kJ/kg. This is above hg = 2706.2, so the exhaust is slightly superheated.",
+    "Work = 625.2 kJ/kg; power = 5500 × 625.2 / 3600 = 955 kW."
+   ]
+  },
+  {
+   "h": "Mixing at 2 bar",
+   "m": 3,
+   "pts": [
+    "Geothermal steam: h = 504.7 + 0.87 × 2201.5 = 2420.0 kJ/kg; flow 2700 kg/h.",
+    "Total flow = 5500 + 2700 = 8200 kg/h. Energy balance: h3 = (5500 × 2820.6 + 2700 × 2420.0) / 8200 = 2688.7 kJ/kg.",
+    "h3 is below hg, so the mixture is wet: x3 = (2688.7 − 504.7) / 2201.5 = 0.992; s3 = 1.530 + 0.992 × 5.597 = 7.082 kJ/kg K."
+   ]
+  },
+  {
+   "h": "LP turbine",
+   "m": 2,
+   "pts": [
+    "x4s = (7.082 − 0.649) / 7.500 = 0.858; h4s = 191.8 + 0.858 × 2392.1 = 2243.7 kJ/kg.",
+    "h4 = 2688.7 − 0.78 × (2688.7 − 2243.7) = 2341.6 kJ/kg; work = 347.1 kJ/kg; power = 8200 × 347.1 / 3600 = 791 kW."
+   ]
+  },
+  {
+   "h": "Power and efficiency with geothermal steam",
+   "m": 2,
+   "pts": [
+    "Total power = 955 + 791 = 1746 kW.",
+    "Heat supplied in the boiler = 5500 × (3445.8 − 191.8) / 3600 = 4971 kW. The geothermal steam is a free source, so only the boiler heat is counted.",
+    "Thermal efficiency = 1746 / 4971 = 35.1 %."
+   ]
+  },
+  {
+   "h": "Without the geothermal steam",
+   "m": 1,
+   "pts": [
+    "The same 5500 kg/h passes through the HP turbine (h2 = 2820.6, s2 = 7.399) and then the LP turbine: x = (7.399 − 0.649) / 7.500 = 0.900, h4s = 2344.7, h4 = 2820.6 − 0.78 × (2820.6 − 2344.7) = 2449.4 kJ/kg.",
+    "LP power = 5500 × 371.2 / 3600 = 567 kW; total = 955 + 567 = 1522 kW; efficiency = 1522 / 4971 = 30.6 %. The geothermal steam adds about 224 kW and 4.5 percentage points."
+   ]
+  }
+ ],
+ "close": "The geothermal steam adds free flow to the LP turbine, so the power rises while the boiler heat stays the same.",
+ "key": [
+  "Layout and h-s sketch drawn (conceptual)",
+  "Both turbine expansions with efficiency used correctly",
+  "Mixing balance at 2 bar written",
+  "Power and efficiency with geothermal steam",
+  "Case without geothermal steam, same turbines in series"
+ ],
+ "ta": "Geothermal steam சேர்த்தா LP turbine-ல் flow அதிகம், அதனால் power கூடும்; boiler heat அதே."
+}
+],
 "two": [
 {
 "q": "Define back work ratio.",
