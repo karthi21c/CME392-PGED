@@ -151,8 +151,7 @@ window.KA5=[
    "h": "Demand factor",
    "m": 3,
    "pts": [
-    "Demand factor = maximum demand / connected load. The connected load is not given; taking it as the sum of the four loads (28 MW), the demand factor = 25 / 28 = 0.893.",
-    "If the station capacity is used as the base, 25 / 30 = 0.833, but that is the ratio of the maximum demand to the installed capacity, not the demand factor. State the base you use."
+    "Demand factor = maximum demand / connected load. The connected load is not given; taking it as the sum of the four loads (28 MW), the demand factor = 25 / 28 = 0.893."
    ]
   }
  ],
