@@ -268,6 +268,58 @@ window.KA=[
 {
 "n": 6,
 "topic": "Cogeneration, MHD and other plants",
+"more": [
+{
+ "q": "In a cogeneration plant, 1000 t/h of steam at 80 bar and 480 °C expands in the HP turbine to 10 bar. From the exhaust, 400 t/h is taken for process heating and the rest expands in the LP turbine to 0.08 bar. Saturated liquid at 0.08 bar is pumped to 9.5 bar and mixes with the process condensate (9.5 bar, 120 °C). The whole flow is pumped to 80 bar. Turbine and pump efficiencies are 86 % and 80 %. Find the heating load (kJ/h), the turbine power (kW) and the heat transfer in the steam generator (kJ/h). (Asked in Apr/May 2024. Rounded IAPWS-IF97 values.)",
+ "diagram": "Draw (conceptual) the layout: steam generator, HP turbine, extraction to the process heater, LP turbine, condenser, pump 1, mixing point at 9.5 bar, pump 2 back to the steam generator. Label the flows 1000, 400 and 600 t/h.",
+ "parts": [
+  {
+   "h": "Data and flows",
+   "m": 2,
+   "pts": [
+    "Flows: 1000 t/h = 277.8 kg/s at the turbine inlet; 400 t/h = 111.1 kg/s to the process; 600 t/h = 166.7 kg/s to the LP turbine.",
+    "State 1 (80 bar, 480 °C): h1 = 3349.5 kJ/kg, s1 = 6.661 kJ/kg K."
+   ]
+  },
+  {
+   "h": "HP turbine and extraction",
+   "m": 3,
+   "pts": [
+    "At 10 bar the isentropic exit has h2s = 2812.1 kJ/kg.",
+    "Actual: h2 = 3349.5 − 0.86 × (3349.5 − 2812.1) = 2887.3 kJ/kg. This is superheated steam (about 225 °C), so the extracted steam is superheated, not saturated.",
+    "HP work = 277.8 × 462.2 = 128 390 kW."
+   ]
+  },
+  {
+   "h": "LP turbine, pumps and mixing",
+   "m": 3,
+   "pts": [
+    "LP: h4s = 2132.5, h4 = 2887.3 − 0.86 × (2887.3 − 2132.5) = 2238.2 kJ/kg; work = 166.7 × 649.1 = 108 190 kW.",
+    "Pump 1: h5 = 173.9 (saturated liquid, 0.08 bar), h6 = 175.0 kJ/kg. Process condensate at 120 °C: h7 = 504.3 kJ/kg.",
+    "Mixing: hm = (166.7 × 175.0 + 111.1 × 504.3) / 277.8 = 306.7; pump 2 gives h9 = 315.8 kJ/kg."
+   ]
+  },
+  {
+   "h": "Answers",
+   "m": 5,
+   "pts": [
+    "(i) Heating load = 400 000 × (2887.3 − 504.3) = 9.53 × 10^8 kJ/h.",
+    "(ii) Turbine power = 128 390 + 108 190 = 236 580 kW, about 236.6 MW.",
+    "(iii) Steam generator heat = 1 000 000 × (3349.5 − 315.8) = 3.03 × 10^9 kJ/h (842 700 kW).",
+    "Check: the pumps take about 2700 kW, small against the turbine power."
+   ]
+  }
+ ],
+ "close": "Take the extracted steam as it leaves the HP turbine, and take the feed to the steam generator after pump 2.",
+ "key": [
+  "Layout sketch drawn (conceptual)",
+  "HP and LP expansions with 86 % efficiency",
+  "Pump and mixing enthalpies",
+  "Heating load, turbine power and steam generator heat with units"
+ ],
+ "ta": "Extract steam = HP turbine exhaust (superheated); steam generator feed = pump 2-க்கு பின் enthalpy."
+}
+],
 "two": [
 {
 "q": "Define cogeneration.",
@@ -666,6 +718,69 @@ window.KA=[
  ],
  "mk": 15,
  "ta": "Process heat நிறைய வேணும்னா cogeneration; மின்சாரம் மட்டும்னா combined cycle. கடற்கரை: salt காற்று, கடல் நீர் cooling."
+},
+{
+ "q": "A combined gas turbine and steam plant: gas turbine pressure ratio 7.5, air inlet 15 °C, maximum temperature 750 °C. The exhaust goes to a steam generator, where extra fuel raises the gas to 750 °C; the gas leaves at 100 °C. Steam is supplied at 50 bar and 600 °C; condenser 0.1 bar. Total output 200 MW; calorific value 43.3 MJ/kg. Find the air and steam flow, the power of each turbine, the thermal efficiency and the air-fuel ratio. cp = 1.005 (air, γ = 1.4) and 1.11 kJ/kg K (gas, γ = 1.33). Neglect pump work. (Asked in Apr/May 2024. Assumptions below.)",
+ "diagram": "Draw (conceptual) the layout: compressor, combustion chamber, gas turbine, steam generator with supplementary firing, steam turbine, condenser and pump. Add a T-s sketch of the gas cycle.",
+ "parts": [
+  {
+   "h": "Assumptions",
+   "m": 2,
+   "pts": [
+    "Compressor and turbines are ideal (no efficiencies are given); the fuel mass is neglected; heat added to the gas = m cp(gas) × ΔT. State these in the answer."
+   ]
+  },
+  {
+   "h": "Gas turbine",
+   "m": 3,
+   "pts": [
+    "T1 = 288.15 K; T2 = 288.15 × 7.5^(0.4/1.4) = 512.4 K; T3 = 1023.15 K; T4 = 1023.15 / 7.5^(0.33/1.33) = 620.6 K.",
+    "Net work = 1.11 × (1023.15 − 620.6) − 1.005 × (512.4 − 288.15) = 221.4 kJ per kg of air."
+   ]
+  },
+  {
+   "h": "Steam cycle",
+   "m": 3,
+   "pts": [
+    "50 bar, 600 °C: h = 3666.8 kJ/kg, s = 7.260; at 0.1 bar the dryness is 0.882 and h = 2300.5; turbine work = 1366.3 kJ/kg; feed hf = 191.8 kJ/kg.",
+    "Gas cools from 750 °C to 100 °C: 1.11 × 650 = 721.5 kJ/kg of gas. Steam per kg of air = 721.5 / (3666.8 − 191.8) = 0.2076 kg."
+   ]
+  },
+  {
+   "h": "Flows and powers",
+   "m": 3,
+   "pts": [
+    "Work per kg of air = 221.4 + 0.2076 × 1366.3 = 505.1 kJ. For 200 000 kW: air = 396 kg/s, steam = 82.2 kg/s.",
+    "Gas turbine power = 396 × 221.4 = 87.7 MW; steam turbine power = 82.2 × 1366.3 = 112.3 MW."
+   ]
+  },
+  {
+   "h": "Efficiency",
+   "m": 2,
+   "pts": [
+    "Fuel heat = 396 × [1.11 × (1023.15 − 512.4) + 1.11 × (1023.15 − 620.6)] = 401.4 MW.",
+    "Thermal efficiency = 200 / 401.4 = 49.8 %."
+   ]
+  },
+  {
+   "h": "Air-fuel ratio",
+   "m": 2,
+   "pts": [
+    "Fuel flow = 401.4 × 1000 / 43 300 = 9.27 kg/s (combustion chamber and supplementary firing together).",
+    "Air-fuel ratio = 396 / 9.27 = 42.7."
+   ]
+  }
+ ],
+ "close": "The result depends on the stated assumptions; write them in the answer.",
+ "mk": 15,
+ "key": [
+  "Layout and T-s sketch (conceptual)",
+  "Assumptions stated",
+  "Gas turbine work per kg",
+  "Steam per kg of air from the heat balance",
+  "Power, efficiency and air-fuel ratio"
+ ],
+ "ta": "Gas turbine exhaust heat-ஐ வைத்து steam உருவாகும்; இரண்டு turbine power சேர்த்து 200 MW."
 }
 ],
 "two": [

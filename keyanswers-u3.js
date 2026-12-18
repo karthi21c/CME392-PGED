@@ -1532,7 +1532,55 @@ window.KA3=[
      "Interpretation"
     ],
     "ta": "Gauge reading-ஐ barometer-ல இருந்து கழிச்சா absolute pressure. Air partial pressure = total - vapour pressure."
-   }
+   },
+{
+ "q": "A surface condenser test gave: condenser (steam) temperature 35 °C, hot well temperature 30 °C, vacuum 69 cm Hg, barometer 76 cm Hg, condensate 16 kg/min, cooling water 37 500 kg/h entering at 20 °C and leaving at 32.5 °C. Find (i) the mass of air per m³ of condenser, (ii) the dryness of the steam entering, (iii) the vacuum efficiency, (iv) the condenser efficiency. (Asked in Apr/May 2024, Apr/May 2026 and Nov/Dec 2026.)",
+ "diagram": "Draw (conceptual) a surface condenser: steam inlet, tube bundle with cooling water in and out, air extraction pipe, hot well and condensate extraction. Mark the temperatures given.",
+ "parts": [
+  {
+   "h": "Air per cubic metre",
+   "m": 3,
+   "pts": [
+    "Absolute pressure = 76 − 69 = 7 cm Hg = 7 × 1.3332 = 9.33 kPa. Steam pressure at 35 °C = 5.63 kPa. Partial pressure of air = 9.33 − 5.63 = 3.70 kPa.",
+    "Air per m³ = p / (R T) = 3.70 / (0.287 × 308.15) = 0.042 kg/m³."
+   ]
+  },
+  {
+   "h": "Dryness of the entering steam",
+   "m": 4,
+   "pts": [
+    "Heat gained by the cooling water = (37 500 / 3600) × 4.187 × 12.5 = 545.2 kW. Condensate = 16 / 60 = 0.2667 kg/s, so heat per kg of condensate = 2044 kJ.",
+    "Heat given per kg of steam = x hfg + (hf at 35 °C − hf at 30 °C) = x × 2417.9 + (146.6 − 125.7).",
+    "x = (2044 − 20.9) / 2417.9 = 0.837."
+   ]
+  },
+  {
+   "h": "Vacuum efficiency",
+   "m": 4,
+   "pts": [
+    "Ideal vacuum = barometer − steam pressure at 35 °C = 76 − 5.63 / 1.3332 = 71.8 cm Hg.",
+    "Vacuum efficiency = actual / ideal = 69 / 71.8 = 96.1 %."
+   ]
+  },
+  {
+   "h": "Condenser efficiency",
+   "m": 4,
+   "pts": [
+    "Condenser efficiency = rise of cooling water temperature / (steam temperature − cooling water inlet) = (32.5 − 20) / (35 − 20) = 0.833, or 83.3 %."
+   ]
+  }
+ ],
+ "close": "Use the steam temperature, not the hot well temperature, in the condenser efficiency.",
+ "mk": 15,
+ "key": [
+  "Sketch drawn (conceptual)",
+  "Air by partial pressure and gas law",
+  "Dryness from the heat balance",
+  "Vacuum efficiency",
+  "Condenser efficiency with units"
+ ],
+ "ta": "Air = total pressure − steam pressure; vacuum efficiency = actual vacuum / ideal vacuum; condenser efficiency = water rise / (35 − 20)."
+}
   ],
   "b": {
    "q": "A 500 MW plant sends 1 500 000 kg/h of steam at 0.08 bar to a surface condenser. The cooling water enters at 27 °C and leaves at 37 °C. Take hfg = 2402 kJ/kg, cp of water = 4.18 kJ/kg K, U = 2.8 kW/m2 K and counter flow. Find the heat load, the cooling water flow, the LMTD and the surface area. (The source printed U as W/m2 K, which is a unit error.)",

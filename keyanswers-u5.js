@@ -121,7 +121,50 @@ window.KA5=[
      "Why diversity matters"
     ],
     "ta": "Load factor = avg/peak; demand factor = MD/connected; diversity ≥ 1."
-   }
+   },
+{
+ "q": "A 30 MW station has a maximum annual demand of 25 MW and supplies loads with maximum demands of 10, 8.5, 5 and 4.5 MW. The annual load factor is 45 %. Find the average load, the energy supplied per year, the diversity factor and the demand factor. (Asked in Apr/May 2024 and Nov/Dec 2026.)",
+ "diagram": "Draw (conceptual) a small block: four loads (10, 8.5, 5, 4.5 MW) feeding the station bus, with the station maximum demand 25 MW marked.",
+ "parts": [
+  {
+   "h": "Average load",
+   "m": 3,
+   "pts": [
+    "Load factor = average load / maximum demand, so average load = 0.45 × 25 = 11.25 MW."
+   ]
+  },
+  {
+   "h": "Energy per year",
+   "m": 4,
+   "pts": [
+    "Energy = average load × hours = 11.25 × 8760 = 98 550 MWh (98.55 million kWh)."
+   ]
+  },
+  {
+   "h": "Diversity factor",
+   "m": 3,
+   "pts": [
+    "Diversity factor = sum of the individual maximum demands / station maximum demand = (10 + 8.5 + 5 + 4.5) / 25 = 28 / 25 = 1.12."
+   ]
+  },
+  {
+   "h": "Demand factor",
+   "m": 3,
+   "pts": [
+    "Demand factor = maximum demand / connected load. The connected load is not given; taking it as the sum of the four loads (28 MW), the demand factor = 25 / 28 = 0.893.",
+    "If the station capacity is used as the base, 25 / 30 = 0.833, but that is the ratio of the maximum demand to the installed capacity, not the demand factor. State the base you use."
+   ]
+  }
+ ],
+ "close": "State the assumption for the connected load.",
+ "key": [
+  "Average load from the load factor",
+  "Energy with units",
+  "Diversity factor above 1",
+  "Demand factor with the base stated"
+ ],
+ "ta": "Average load = LF × maximum demand; diversity factor = 28 / 25 = 1.12; demand factor-க்கு base சொல்லணும்."
+}
   ]
  },
  {

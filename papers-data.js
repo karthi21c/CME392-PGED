@@ -9,7 +9,7 @@ diesel:['Diesel and gas turbine plant layouts',1,[4,'b',0]],mhd:['MHD generator'
 layout:['Thermal power plant layout',1,[3,'b',0]],ts:['Effect of pressure, superheat, reheat and regeneration (T-s)',1,[8,'b',0]],
 instr:['Instrumentation and control of a boiler',1,[11,'b',0]],coast:['Choosing a layout for a coastal industrial site',1,[10,'b',1]],
 reheatn:['Numerical: reheat and regenerative cycles',1,[9,'b',0]],geo:['Numerical: geothermal steam mixed with turbine steam',1,[9,'b',1]],
-cogenn:['Numerical: cogeneration with process steam',1,[6,'b',0]],cc:['Numerical: combined gas and steam plant',1,[10,'b',0]],
+cogenn:['Numerical: cogeneration with process steam',1,[6,'b',1]],cc:['Numerical: combined gas and steam plant',1,[10,'b',2]],
 hv:['Heating values: HHV and LHV, and how they are measured',2,[15,'b',0]],coal:['Classification of coal',2,[16,'b',0]],
 pc:['Pulverised coal firing and mills',2,[19,'b',0]],cyc:['Cyclone furnace',2,[19,'b',3]],stoker:['Stokers: underfeed and overfeed',2,[18,'b',0]],
 esp:['Electrostatic precipitator (ESP)',2,[22,'b',0]],fsss:['FSSS and fuel safety',2,[21,'b',0]],bms:['Burner management system',2,[21,'b',0]],
@@ -18,7 +18,7 @@ draught:['Draught: types and control',3,[30,'b',0]],jet:['Steam jet draught',3,[
 hort:['Schmidt-Hartmann and Velox boilers',3,[28,'b',1]],super:['Supercritical boiler',3,[28,'t',2]],econ:['Economiser',3,[32,'t',0]],
 aux:['Superheater, economiser, air heater and other auxiliaries',3,[32,'b',0]],deair:['Deaerator',3,[33,'t',1]],ejector:['Air ejector',3,[33,'t',2]],
 trap:['Steam trap',3,[33,'t',0]],feed:['Feed pumps, injectors and feed water control',3,[33,'b',1]],cond:['Condensers: jet and surface',3,[34,'t',0]],
-vac:['Condenser vacuum',3,[34,'t',1]],condn:['Numerical: surface condenser test',3,[34,'b',0]],fluen:['Numerical: flue gas mass from draught',3,[31,'b',1]],
+vac:['Condenser vacuum',3,[34,'t',1]],condn:['Numerical: surface condenser test',3,[34,'b',2]],fluen:['Numerical: flue gas mass from draught',3,[31,'b',1]],
 fission:['Nuclear fission',4,[38,'t',0]],fusion:['Why fusion is not preferred',4,[38,'t',1]],decay:['Radioactive decay',4,[38,'t',2]],
 refl:['Reflector and moderator',4,[40,'t',0]],chain:['Control of the chain reaction',4,[39,'b',0]],ccool:['Classification of reactors by coolant',4,[41,'t',0]],
 gasg:['Gases used in gas cooled reactors',4,[45,'t',1]],mvg:['Metal cooled against gas cooled reactors',4,[46,'b',1]],bwr:['Boiling water reactor (BWR)',4,[42,'b',0]],
@@ -27,7 +27,7 @@ nlay:['Nuclear plant layout and classification',4,[37,'b',0]],
 lcurve:['Load curve',5,[49,'t',0]],bp:['Base load and peak load',5,[54,'t',0]],lf:['Load factor, capacity factor and use factor',5,[50,'b',0]],
 ihr:['Incremental heat rate (supporting)',5,[54,'t',2]],tariff:['Tariff methods',5,[53,'b',0]],payb:['Payback period and return on investment (supporting)',5,[51,'t',2]],
 eia:['Environmental impact assessment',5,[57,'t',0]],cost:['Fixed and operating cost',5,[52,'b',0]],cons:['Numerical: cost per kWh for each kind of consumer',5,[52,'b',0]],
-stby:['Numerical: load curve and standby plant',5,[54,'b',0]],divf:['Numerical: diversity and demand factor',5,[50,'t',0]],cmp:['Numerical: steam, hydro and nuclear compared',5,[55,'b',0]],
+stby:['Numerical: load curve and standby plant',5,[54,'b',0]],divf:['Numerical: diversity and demand factor',5,[50,'b',1]],cmp:['Numerical: steam, hydro and nuclear compared',5,[55,'b',0]],
 oil:['Numerical: public supply against own oil engine',5,[53,'b',0]],aux2:['Numerical: plant with auxiliaries and reserve',5,[52,'b',0]]};
 window.PAPERS=[
 {name:'Apr/May 2026',code:'11010',items:[
