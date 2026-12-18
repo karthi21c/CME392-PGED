@@ -25,6 +25,7 @@
 <section class="blk" id="coalmap"><h2>4. Coal and combustion: from the fuel to the chimney loss</h2><p class="note">Follow one kilogram of coal: what it is made of, how much air it needs, and where heat is lost.</p><div class="sp" id="sp-c"></div><div class="panel empty" id="p-c" aria-live="polite">Tap a box in the chain.</div></section>
 <section class="blk" id="pfmap"><h2>5. Pulverised coal: the system and the burner arrangement</h2><p class="note">First the path from bunker to burner. Then the four ways burners can be placed in the furnace.</p><div class="lbl">Mill to burner</div><div class="sp" id="sp-p"></div><div class="lbl">Burner arrangement in the furnace</div><div class="sp" id="sp-b"></div><div class="panel empty" id="p-p" aria-live="polite">Tap a box in a chain.</div></section>
 <section class="blk" id="dustmap"><h2>6. Dust and ash: catch it, carry it, use it</h2><p class="note">Fly ash is caught before the chimney. Bottom ash and fly ash are then handled and, where possible, used.</p><div class="sp" id="sp-d"></div><div class="panel empty" id="p-d" aria-live="polite">Tap a box in the chain.</div></section>
+<section class="blk" id="fill"><h2>7. Fill the word</h2><p class="note">Test yourself on the whole map. Easy, Medium or Hard. Your best score stays on this phone.</p><p class="ta">Map-ல் உள்ள வாக்கியங்களில் விடுபட்ட word-ஐ நிரப்புங்கள்.</p><div id="fillapp"></div></section>
 <section class="blk"><h2>Reflect</h2><div class="card"><p>A boiler tripped on "loss of all flame". Walk through the safety map: what must happen before the operator can light it again, and why can it not be done in a few seconds?</p><label for="refl"><b>Write two or three lines in your own words</b></label><textarea id="refl" rows="4" style="width:100%;max-width:100%" placeholder="Saved on this device only"></textarea></div></section></main><footer id="foot"></footer>
 <script>
 (function(){
@@ -115,4 +116,4 @@ paint();prog();
 $('refl').value=CME.rd('cme_map2_r','');$('refl').oninput=function(){CME.wr('cme_map2_r',$('refl').value)};
 var h=location.hash.slice(1);if(ids[h]){var X=ids[h],pid=O.indexOf(X)>=0?'p-o':(FL.indexOf(X)>=0||AS.indexOf(X)>=0)?'p-f':CB.indexOf(X)>=0?'p-c':(PM.indexOf(X)>=0||BA.indexOf(X)>=0)?'p-p':DA.indexOf(X)>=0?'p-d':'p-s';panel(pid,ids[h]);$(pid).scrollIntoView()}
 })();
-</script><script src="present.js"></script></body></html>
+</script><script src="mapfill-data2.js"></script><script src="mapfill.js"></script><script>CME.fillMount(2,document.getElementById("fillapp"))</script><script src="present.js"></script></body></html>

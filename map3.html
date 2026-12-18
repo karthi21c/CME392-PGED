@@ -23,6 +23,7 @@
 <section class="blk" id="flow"><h2>2b. Follow the flow: flue gas, and feed water and steam</h2><p class="note">Two paths run through every boiler house. The gas path gives heat away. The water path brings the water back to the drum.</p>
 <div class="lbl">Flue gas path</div><div class="sp" id="sp-g"></div><div class="lbl">Water and steam path</div><div class="sp" id="sp-w"></div><div class="panel empty" id="p-f" aria-live="polite">Tap a box in a chain.</div></section>
 <section class="blk" id="draught"><h2>3. Draught: how the gas is made to flow</h2><p class="note">From the chimney alone to fans, and then to the height calculation.</p><div class="sp" id="sp-d"></div><div class="panel empty" id="p-d" aria-live="polite">Tap a box in the chain.</div></section>
+<section class="blk" id="fill"><h2>4. Fill the word</h2><p class="note">Test yourself on the whole map. Easy, Medium or Hard. Your best score stays on this phone.</p><p class="ta">Map-ல் உள்ள வாக்கியங்களில் விடுபட்ட word-ஐ நிரப்புங்கள்.</p><div id="fillapp"></div></section>
 <section class="blk"><h2>Reflect</h2><div class="card"><p>Choose one boiler from the family map. Say what steam it can give, what makes it suitable for that duty, and one accessory that would raise its efficiency.</p><label for="refl"><b>Write two or three lines in your own words</b></label><textarea id="refl" rows="4" style="width:100%;max-width:100%" placeholder="Saved on this device only"></textarea></div></section></main><footer id="foot"></footer>
 <script>
 (function(){
@@ -93,4 +94,4 @@ function paint(){radial();chain('sp-b',BF,'p-b');chain('sp-g',GP,'p-f');chain('s
 paint();prog();$('refl').value=CME.rd('cme_map3_r','');$('refl').oninput=function(){CME.wr('cme_map3_r',$('refl').value)};
 var h=location.hash.slice(1);if(ids[h]){var X=ids[h],pid=O.indexOf(X)>=0?'p-o':BF.indexOf(X)>=0?'p-b':(GP.indexOf(X)>=0||WP.indexOf(X)>=0)?'p-f':'p-d';panel(pid,ids[h]);$(pid).scrollIntoView()}
 })();
-</script><script src="present.js"></script></body></html>
+</script><script src="mapfill-data3.js"></script><script src="mapfill.js"></script><script>CME.fillMount(3,document.getElementById("fillapp"))</script><script src="present.js"></script></body></html>

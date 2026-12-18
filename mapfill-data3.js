@@ -1,0 +1,26 @@
+/* Fill the word items for Unit III: Steam Power Plant. q = sentence from the unit map with one word blanked (___), a = answer, ta = the Thanglish gist already on the map. */
+window.FILL=window.FILL||{};window.FILL[3]={title:"Unit III: Steam Power Plant",items:[
+{"g":"Boiler family","a":"Compact","q":"Hot gas inside the tubes. ___, low cost, slow to raise steam, limited pressure.","ta":"Gas tube உள்ளே."},
+{"g":"Boiler family","a":"quick","q":"Water inside the tubes. High pressure, large capacity, ___ steam raising.","ta":"Water tube உள்ளே."},
+{"g":"Boiler family","a":"density","q":"In natural circulation the ___ difference between hot water in the riser and cooler water in the downcomer drives the flow. In forced circulation a pump drives it, which allows free tube arrangement and higher pressure.","ta":"Natural: density வேறுபாடு. Forced: pump."},
+{"g":"Boiler family","a":"pump","q":"A forced-circulation boiler. A ___ circulates the water through the evaporator tubes, so it can be arranged freely. Older La Mont units reached about 50 t/h.","ta":"La Mont-ல் pump சுற்றவைக்கும்."},
+{"g":"Boiler family","a":"drum","q":"Water goes in at one end and superheated steam comes out at the other, with no ___. It can work at supercritical pressure and large units exceed 1000 t/h.","ta":"Benson-ல் drum இல்லை."},
+{"g":"Boiler family","a":"evaporate","q":"In the Loeffler boiler, superheated steam from the superheater is used to ___ the feed water in a drum, so the water does not touch the hot tubes. In the Schmidt-Hartmann boiler a closed high-pressure circuit heats the water of a lower-pressure circuit.","ta":"Steam மூலம் heat transfer."},
+{"g":"Boiler family","a":"velocity","q":"The Velox boiler burns fuel under pressure and the gas leaves at high ___, which gives a very high heat release in a small furnace. The gas then drives a gas turbine that runs the air compressor. The operating pressure is about 8.2 MPa (84 kgf/cm²).","ta":"Velox: pressure-ல் எரிப்பு."},
+{"g":"Boiler family","a":"22.06","q":"Above the critical pressure of ___ MPa (critical temperature 374 °C) there is no boiling: water changes smoothly into steam, so a once-through design is used.","ta":"22.06 MPa-க்கு மேல் boiling இல்லை."},
+{"g":"Gas path","a":"radiant","q":"Fuel burns here and the water walls absorb ___ heat.","ta":"Furnace-ல் எரிப்பு."},
+{"g":"Gas path","a":"saturation","q":"Steam from the drum is heated above its ___ temperature. Radiant types sit in the furnace and convection types in the gas path.","ta":"Superheater steam-ஐ சூடாக்கும்."},
+{"g":"Gas path","a":"fuel","q":"Feed water is heated by the flue gas before it enters the drum, which saves ___.","ta":"Economiser feed water-ஐ சூடாக்கும்."},
+{"g":"Gas path","a":"ignition","q":"The combustion air is heated by the flue gas, which helps ___ and raises efficiency.","ta":"Air heater air-ஐ சூடாக்கும்."},
+{"g":"Gas path","a":"chimney","q":"The induced draught fan draws the cooled gas out and the ___ discharges it high up.","ta":"ID fan gas-ஐ இழுக்கும்."},
+{"g":"Water and steam path","a":"condenses","q":"Exhaust steam ___ into water at low pressure.","ta":"Condensate இங்கே உருவாகும்."},
+{"g":"Water and steam path","a":"efficiency","q":"Steam bled from the turbine heats the feed water in stages, which raises the cycle ___.","ta":"Bled steam feed water-ஐ சூடாக்கும்."},
+{"g":"Water and steam path","a":"oxygen","q":"The deaerator removes dissolved ___ and other gases by heating the water with steam. Gas in the water would corrode the boiler tubes.","ta":"Deaerator gas-ஐ நீக்கும்."},
+{"g":"Water and steam path","a":"above","q":"The feed pump raises the pressure of the water ___ the boiler pressure.","ta":"Feed pump அழுத்தம் கூட்டும்."},
+{"g":"Water and steam path","a":"level","q":"The control keeps the drum ___ steady by matching the feed flow to the steam flow.","ta":"Drum level-ஐ நிலையாக வைக்கும்."},
+{"g":"Draught","a":"lighter","q":"The chimney draws air because hot gas inside is ___ than the cold air outside. It needs no power but is weak and varies with weather.","ta":"Chimney இயற்கையாக இழுக்கும்."},
+{"g":"Draught","a":"pushes","q":"A fan at the inlet ___ air through the furnace and the furnace stays above atmospheric pressure.","ta":"FD fan air-ஐ தள்ளும்."},
+{"g":"Draught","a":"below","q":"A fan at the chimney base draws the gas out and the furnace stays ___ atmospheric pressure.","ta":"ID fan gas-ஐ இழுக்கும்."},
+{"g":"Draught","a":"slightly","q":"Both a forced and an induced fan are used, and the furnace pressure is kept ___ below atmospheric.","ta":"இரண்டு fan; furnace pressure சற்று குறைவு."},
+{"g":"Draught","a":"9.81","q":"The draught h = 353 H [1/Ta − (m+1)/(m Tg)] mm of water, with temperatures in kelvin. 1 mm of water is ___ Pa.","ta":"H அதிகம் → draught அதிகம்."}
+]};

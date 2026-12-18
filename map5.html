@@ -22,6 +22,7 @@
 <section class="blk" id="parts"><h2>2. From load to rupees per kWh</h2><p class="note">Follow the chain from the load curve to the cost of one unit.</p><div class="sp" id="sp-r"></div><div class="panel empty" id="p-r" aria-live="polite">Tap a box in the chain.</div></section>
 <section class="blk" id="types"><h2>3. Tariffs: five ways to charge</h2><p class="note">Each tariff keeps some of the terms of Z = a x + b y + c.</p><div class="sp" id="sp-t"></div><div class="panel empty" id="p-t" aria-live="polite">Tap a box in the chain.</div></section>
 <section class="blk" id="compare"><h2>4. One table to compare base and peak plants</h2><div class="tw"><table><thead><tr><th>Plant</th><th>Capital cost</th><th>Running cost</th><th>Runs as</th><th>Examples</th></tr></thead><tbody><tr><td>Base-load</td><td>High</td><td>Low</td><td>All day</td><td>Nuclear, large coal, hydro</td></tr><tr><td>Intermediate</td><td>Medium</td><td>Medium</td><td>Part of the day</td><td>Smaller coal, hydro with storage</td></tr><tr><td>Peak-load</td><td>Low</td><td>High</td><td>A few hours</td><td>Diesel, gas turbine, pumped storage</td></tr></tbody></table></div></section>
+<section class="blk" id="fill"><h2>5. Fill the word</h2><p class="note">Test yourself on the whole map. Easy, Medium or Hard. Your best score stays on this phone.</p><p class="ta">Map-ல் உள்ள வாக்கியங்களில் விடுபட்ட word-ஐ நிரப்புங்கள்.</p><div id="fillapp"></div></section>
 <section class="blk"><h2>Reflect</h2><div class="card"><p>Pick one plant from the table. Say whether it is a base or a peak plant, why its cost pattern suits that role, and one factor besides cost that you would check before building it.</p><label for="refl"><b>Write two or three lines in your own words</b></label><textarea id="refl" rows="4" style="width:100%;max-width:100%" placeholder="Saved on this device only"></textarea></div></section></main><footer id="foot"></footer>
 <script>
 (function(){
@@ -76,4 +77,4 @@ function paint(){radial();chain('sp-r',RP,'p-r');chain('sp-t',TY,'p-t')}
 paint();prog();$('refl').value=CME.rd('cme_map5_r','');$('refl').oninput=function(){CME.wr('cme_map5_r',$('refl').value)};
 var h=location.hash.slice(1);if(ids[h]){var X=ids[h],pid=O.indexOf(X)>=0?'p-o':RP.indexOf(X)>=0?'p-r':'p-t';panel(pid,ids[h]);$(pid).scrollIntoView()}
 })();
-</script><script src="present.js"></script></body></html>
+</script><script src="mapfill-data5.js"></script><script src="mapfill.js"></script><script>CME.fillMount(5,document.getElementById("fillapp"))</script><script src="present.js"></script></body></html>
