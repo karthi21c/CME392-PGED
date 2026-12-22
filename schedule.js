@@ -469,74 +469,74 @@ window.SCHEDULE=[
 "tm": "1:15–2:00"
 },
 {
-"n": 36,
-"d": "2027-03-02",
-"t": "Slip test",
-"u": "III",
-"topic": "Slip Test 3: fundamentals of Unit III (independent 45-minute period, 20 marks)",
-"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first); includes one simple problem. Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
-"asg": "",
-"co": "CO3 (K2)",
-"p": 1,
-"tm": "9:15–10:00"
-},
-{
 "n": 41,
-"d": "2027-03-03",
+"d": "2027-03-02",
 "t": "Lecture",
 "u": "IV",
 "topic": "Reactor classification overview; pressurised water reactor (PWR)",
 "act": "Colour-code the primary and secondary loops of a PWR; concept questions: why pressurise?",
 "asg": "",
 "co": "CO4 (K2)",
-"p": 4,
-"tm": "11:45–12:30"
+"p": 1,
+"tm": "9:15–10:00"
 },
 {
 "n": 42,
-"d": "2027-03-04",
+"d": "2027-03-03",
 "t": "Lecture",
 "u": "IV",
 "topic": "Boiling water reactor (BWR); PWR versus BWR (first half of Unit IV ends)",
 "act": "Draw the BWR flow loop; two-column PWR versus BWR comparison; concept questions with re-vote",
 "asg": "",
 "co": "CO4 (K2)",
-"p": 2,
-"tm": "10:00–10:45"
+"p": 4,
+"tm": "11:45–12:30"
 },
 {
 "n": 43,
-"d": "2027-03-05",
+"d": "2027-03-04",
 "t": "Unit test",
 "u": "Unit Test 1",
 "topic": "Unit Test 1 (50 marks) – period 1 of 2 (two separate dates, one period each): Unit III and first half of Unit IV (lectures IV.1 to IV.6)",
 "act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 3 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty",
 "asg": "",
 "co": "CO3, CO4 (K2–K3)",
-"p": 6,
-"tm": "2:00–2:45"
+"p": 2,
+"tm": "10:00–10:45"
 },
 {
 "n": 44,
-"d": "2027-03-08",
+"d": "2027-03-05",
 "t": "Unit test",
 "u": "Unit Test 1",
 "topic": "Unit Test 1 (50 marks) – period 2 of 2 (two separate dates, one period each): Unit III and first half of Unit IV (lectures IV.1 to IV.6)",
 "act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 3 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty; scripts discussed in the next period",
 "asg": "",
 "co": "CO3, CO4 (K2–K3)",
-"p": 5,
-"tm": "1:15–2:00"
+"p": 6,
+"tm": "2:00–2:45"
 },
 {
 "n": 45,
-"d": "2027-03-09",
+"d": "2027-03-08",
 "t": "Lecture",
 "u": "IV",
 "topic": "Homogeneous reactors and gas-cooled reactors",
 "act": "[First 10 minutes: Unit Test 1 script discussion] Jigsaw: two expert groups teach each other with labelled sketches",
 "asg": "",
 "co": "CO4 (K2)",
+"p": 5,
+"tm": "1:15–2:00"
+},
+{
+"n": 36,
+"d": "2027-03-09",
+"t": "Slip test",
+"u": "III",
+"topic": "Slip Test 3: fundamentals of Unit III (independent 45-minute period, 20 marks)",
+"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first); includes one simple problem. Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"asg": "",
+"co": "CO3 (K2)",
 "p": 1,
 "tm": "9:15–10:00"
 },
@@ -565,38 +565,38 @@ window.SCHEDULE=[
 "tm": "2:00–2:45"
 },
 {
-"n": 48,
-"d": "2027-03-13",
-"t": "Slip test",
-"u": "IV",
-"topic": "Slip Test 4: fundamentals of Unit IV (independent 45-minute period, 20 marks)",
-"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first). Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
-"asg": "",
-"co": "CO4 (K2)",
-"p": 0,
-"tm": "Saturday: period as per day order"
-},
-{
 "n": 49,
-"d": "2027-03-15",
+"d": "2027-03-13",
 "t": "Lecture",
 "u": "V",
 "topic": "Golden Circle opener (Why does power cost what it does?); economics of power generation; actual load curves and load duration curve",
 "act": "[First 10 minutes: slip-test feedback – peer correction, recall map, doubt bank] Golden Circle: why power costs what it does; draw a daily load curve for a village from a table; mark base, intermediate and peak",
 "asg": "",
 "co": "CO5 (K2)",
-"p": 5,
-"tm": "1:15–2:00"
+"p": 0,
+"tm": "Saturday: period as per day order"
 },
 {
 "n": 50,
-"d": "2027-03-16",
+"d": "2027-03-15",
 "t": "Lecture",
 "u": "V",
 "topic": "Load curve terms and problems: demand, load factor, diversity, capacity and plant use factor",
 "act": "Case 9: read a load curve and compute the load factor step by step; faded examples; AI generates 3 more variants",
 "asg": "",
 "co": "CO5 (K3)",
+"p": 5,
+"tm": "1:15–2:00"
+},
+{
+"n": 48,
+"d": "2027-03-16",
+"t": "Slip test",
+"u": "IV",
+"topic": "Slip Test 4: fundamentals of Unit IV (independent 45-minute period, 20 marks)",
+"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first). Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"asg": "",
+"co": "CO4 (K2)",
 "p": 1,
 "tm": "9:15–10:00"
 },
