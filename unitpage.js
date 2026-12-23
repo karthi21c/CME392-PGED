@@ -25,7 +25,7 @@ function pathHTML(s,i){var P=window.PATH1[s.n];if(!P)return '';var n=0,U=UC[s.n]
  return '<div class="tp"><h3>'+['','One','Two','Three','Four','Five','Six','Seven'][PSTEPS.length]+' small steps</h3><p class="note">Do them in order. Tick each one when done.</p><div class="pbar" aria-hidden="true"><i style="width:'+Math.round(100*n/PSTEPS.length)+'%"></i></div><p class="note"><b>'+n+' of '+PSTEPS.length+' done</b></p><ol>'+rows+'</ol></div>'}
 function curSession(){var past=L.filter(function(s){return s.d<=T});if(mode==='guided'){var t=L.filter(function(s){return s.d===T})[0];if(t)return t;var nd=past.filter(function(s){return !D[s.n]}).pop();return nd||L.filter(function(s){return s.d>T})[0]||L[0]}
  return L.filter(function(s){return !D[s.n]})[0]||L[0]}
-function paintPath(){D=CME.done();var cs=curSession(),i=L.indexOf(cs);$('todaypath').innerHTML='<h2>Today\'s path</h2><p class="note">Session '+cs.n+' · '+CME.fmt(cs.d)+' · '+CME.esc(cs.topic)+'</p>'+pathHTML(cs,i)+'<p class="note">Other sessions have the same seven steps inside their cards below.</p>';
+function paintPath(){D=CME.done();var cs=curSession(),i=L.indexOf(cs);$('todaypath').innerHTML=(window.storyHTML?storyHTML(cs):'')+'<h2>Today\'s path</h2><p class="note">Session '+cs.n+' · '+CME.fmt(cs.d)+' · '+CME.esc(cs.topic)+'</p>'+pathHTML(cs,i)+'<p class="note">Other sessions have the same seven steps inside their cards below.</p>';
  L.forEach(function(s,j){var el=document.getElementById('pp'+s.n);if(el)el.innerHTML=pathHTML(s,j)})}
 function after(n){var all=PSTEPS.every(function(st){return pstate(n,st[0])});if(all)CME.mark(n,true);paintPath();var cb=document.querySelector('[data-k="'+n+'"]');if(cb)cb.checked=!!CME.done()[n]}
 document.addEventListener('change',function(e){var c=e.target;if(c.dataset&&c.dataset.p){var a=c.dataset.p.split(':'),n=a[0],k=a[1];PD[n]=PD[n]||{};if(c.checked)PD[n][k]=1;else delete PD[n][k];CME.wr('cme_path',PD);after(n)}});
@@ -47,7 +47,7 @@ function y3(){var cs=curSession(),prev=null,bank=(window.QDATA||[]).filter(funct
  show()}
 if($('y3'))y3();
 /* Exit ticket */
-if($('et')){var k='cme_et_u'+cfg.n;$('et').value=CME.rd(k,'');$('et').oninput=function(){CME.wr(k,$('et').value)};
+if($('et')){if(window.cliffMount)cliffMount(L,T);var k='cme_et_u'+cfg.n;$('et').value=CME.rd(k,'');$('et').oninput=function(){CME.wr(k,$('et').value)};
  var kc='cme_etc_u'+cfg.n;$('etc').value=CME.rd(kc,'');$('etc').oninput=function(){CME.wr(kc,$('etc').value)};
  (function(){if(!SITE.analytics.endpoint)return;$('etlive').hidden=false;var P=CME.prof(),cs=L.filter(function(x){return x.d<=T}).pop()||L[0];
   $('etreg').value=P.reg||'';$('etcode').value=P.code||'';if(cs)$('etses').value=cs.n;
