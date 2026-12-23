@@ -3,7 +3,7 @@
 <h1>Practice and game</h1>
 <section id="setup" class="card">
 <p class="lede" style="margin-top:0">Pick a set and a mode. Wrong answers teach you: read the explanation.</p>
-<p><label for="set"><b>Set</b></label> <select id="set"><option value="diag">Starter quiz (check your basics)</option><option value="1">Unit I: Introduction (85 questions)</option><option value="2">Unit II: Combustion System (43 questions)</option><option value="3">Unit III: Steam Power Plant (42 questions)</option><option value="4">Unit IV: Nuclear Power Plant (40 questions)</option><option value="5">Unit V: Techno Economics of Power Plant (48 questions)</option><option value="mock">All units: exam mock (Part A, B and numerical)</option></select></p>
+<p><label for="set"><b>Set</b></label> <select id="set"><option value="diag">Starter quiz (check your basics)</option><option value="1">Unit I: Introduction (85 questions)</option><option value="2">Unit II: Combustion System (43 questions)</option><option value="3">Unit III: Steam Power Plant (42 questions)</option><option value="4">Unit IV: Nuclear Power Plant (40 questions)</option><option value="5">Unit V: Techno Economics of Power Plant (48 questions)</option><option value="mix">Friday mix: all units taught so far (10 questions)</option><option value="mock">All units: exam mock (Part A, B and numerical)</option></select></p>
 <div id="flt" hidden class="card" style="background:#f6f8fc"><p style="margin-top:0"><b id="fltt">Unit I question bank</b> <span class="note" id="cov"></span></p>
 <p><label for="ses">Session</label> <select id="ses"></select> <label for="dif">Level</label> <select id="dif"><option value="0">Mixed</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Exam level</option></select> <label for="pat">Style</label> <select id="pat"><option value="">Any</option><option value="A">Part A style (2 marks)</option><option value="B">Part B style (13 marks)</option><option value="C">Part C style (case or design)</option><option value="N">Numerical</option><option value="AU">Anna University mix</option></select></p>
 <p class="note" style="margin:0">Anna University mix gives 4 Part A, 3 Part B, 2 numerical and 1 Part C style question, like a short mock paper.</p></div>
@@ -25,7 +25,7 @@
 <script>
 (function(){
 var qs=new URLSearchParams(location.search),sel=document.getElementById('set');
-var p=qs.get('set');if(p==='u1'||p==='1')sel.value='1';else if(p==='u2'||p==='2')sel.value='2';else if(p==='u3'||p==='3')sel.value='3';else if(p==='u4'||p==='4')sel.value='4';else if(p==='u5'||p==='5')sel.value='5';else if(p==='diag')sel.value='diag';else if(p==='mock')sel.value='mock';
+var p=qs.get('set');if(p==='u1'||p==='1')sel.value='1';else if(p==='u2'||p==='2')sel.value='2';else if(p==='u3'||p==='3')sel.value='3';else if(p==='u4'||p==='4')sel.value='4';else if(p==='u5'||p==='5')sel.value='5';else if(p==='diag')sel.value='diag';else if(p==='mock')sel.value='mock';else if(p==='mix')sel.value='mix';
 var hl=0,pool,cur=0,score=0,streak=0,ans=0,timer=null,left=20,game=false,Q=[],items=[],t0=0;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function $(i){return document.getElementById(i)}
@@ -36,12 +36,16 @@ function setSes(){var un=+sel.value||1,ro=['','I','II','III','IV','V'][un];SES=S
 $('ses').innerHTML='<option value="0">All sessions</option>'+SES.filter(function(x){return QDATA.some(function(q){return q.s===x.n})}).map(function(x){return '<option value="'+x.n+'">Session '+x.n+': '+CME.esc(x.topic.slice(0,48))+'</option>'}).join('');
 var bk=document.querySelector('#end a.btn.alt');if(bk){bk.href='unit'+un+'.html';bk.textContent='Back to Unit '+ro}
 covs()}
-function setFlt(){var nf=sel.value==='diag'||sel.value==='mock';$('flt').hidden=nf;if(!nf)setSes()}
+function setFlt(){var nf=sel.value==='diag'||sel.value==='mock'||sel.value==='mix';$('flt').hidden=nf;if(!nf)setSes()}
 sel.addEventListener('change',setFlt);
 if(qs.get('ses')){var sn=+qs.get('ses');if(sn>=49){sel.value='5'}else if(sn>=37){sel.value='4'}else if(sn>=25){sel.value='3'}else if(sn>=14){sel.value='2'}else if(sn>=2){sel.value='1'}setFlt();if($('ses').querySelector('option[value="'+sn+'"]'))$('ses').value=String(sn)}else setFlt();
 function covs(){var un=+sel.value||1;var b=QDATA.filter(function(q){return q.p&&q.u===un}),c={A:0,B:0,C:0,N:0};b.forEach(function(q){c[q.p]++});$('cov').textContent='('+b.length+' questions: Part A '+c.A+', Part B '+c.B+', Part C '+c.C+', numerical '+c.N+')'}
 function pickN(arr,n){return shuffle(arr).slice(0,n)}
-function start(){if(sel.value==='mock'){Q=[];[1,2,3,4,5].forEach(function(un){var b=QDATA.filter(function(q){return q.u===un&&q.p}),g=function(p){return b.filter(function(q){return q.p===p})};Q=Q.concat(pickN(g('A'),2),pickN(g('B'),2),pickN(g('N'),1))});Q=shuffle(Q);game=document.querySelector('input[name=mode]:checked').value==='game';cur=0;score=0;streak=0;ans=0;items=[];t0=Date.now();$('setup').hidden=true;$('end').hidden=true;$('play').hidden=false;show();return}
+function start(){if(sel.value==='mix'){var T=CME.today(),tk={},ql=CME.rd('cme_qlog',{}),g={};SCHEDULE.forEach(function(x){if(x.d<=T)tk[x.n]=1});QDATA.forEach(function(q){if(q.u>=1&&q.o&&tk[q.s])(g[q.u]=g[q.u]||[]).push(q)});
+  var tr=function(q){var r=ql[q.id];return r&&(r.a>r.c||r.h>0)&&(r.k||0)<2?0:!r?1:2},us=Object.keys(g).map(function(k){return shuffle(g[k]).sort(function(a,b){return tr(a)-tr(b)})});Q=[];
+  for(var i=0;Q.length<10&&us.some(function(a){return a.length>i});i++)us.forEach(function(a){if(a[i]&&Q.length<10)Q.push(a[i])});
+  if(!Q.length){alert('No questions yet for the sessions taught so far.');return}Q=shuffle(Q);game=document.querySelector('input[name=mode]:checked').value==='game';cur=0;score=0;streak=0;ans=0;items=[];t0=Date.now();$('setup').hidden=true;$('end').hidden=true;$('play').hidden=false;show();return}
+ if(sel.value==='mock'){Q=[];[1,2,3,4,5].forEach(function(un){var b=QDATA.filter(function(q){return q.u===un&&q.p}),g=function(p){return b.filter(function(q){return q.p===p})};Q=Q.concat(pickN(g('A'),2),pickN(g('B'),2),pickN(g('N'),1))});Q=shuffle(Q);game=document.querySelector('input[name=mode]:checked').value==='game';cur=0;score=0;streak=0;ans=0;items=[];t0=Date.now();$('setup').hidden=true;$('end').hidden=true;$('play').hidden=false;show();return}
  var u=sel.value==='diag'?0:+sel.value;pool=QDATA.filter(function(q){return q.u===u});
  if(u>=1){var ss=+$('ses').value,dd=+$('dif').value,pp=$('pat').value;
   if(ss||dd||pp)pool=pool.filter(function(q){return q.p&&(!ss||q.s===ss)&&(!dd||q.d===dd)&&(!pp||pp==='AU'||q.p===pp)});
@@ -80,7 +84,7 @@ function finish(){$('play').hidden=true;$('end').hidden=false;var s=sel.value;
  var L=CME.rd('cme_lb',[]),P=CME.prof(),live=!!SITE.analytics.endpoint,entry=null;
  $('nick').value=P.nick||'';$('reg').value=P.reg||'';$('code').value=P.code||'';$('sendmsg').textContent='';$('send').disabled=false;$('clbbox').hidden=true;
  $('lbbox').hidden=!SITE.leaderboard.optIn;$('sendrow').hidden=!live;
- if(game){entry={n:P.nick||'Me',s:s==='diag'?'Starter':(s==='mock'?'Mock':'Unit '+s),p:score,t:Date.now()};L.push(entry);L.sort(function(a,b){return b.p-a.p});L=L.slice(0,SITE.leaderboard.top);CME.wr('cme_lb',L)}
+ if(game){entry={n:P.nick||'Me',s:s==='diag'?'Starter':(s==='mock'?'Mock':s==='mix'?'Friday mix':'Unit '+s),p:score,t:Date.now()};L.push(entry);L.sort(function(a,b){return b.p-a.p});L=L.slice(0,SITE.leaderboard.top);CME.wr('cme_lb',L)}
  function draw(){$('lb').innerHTML=L.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+CME.esc(r.n)+'</td><td>'+r.s+'</td><td>'+r.p+'</td></tr>'}).join('')||'<tr><td colspan=4>Play a game-mode round to appear here.</td></tr>'}
  function saveP(){var p={reg:$('reg').value.trim(),nick:$('nick').value.trim().slice(0,16),code:$('code').value.trim()};CME.setProf(p);return p}
  function msg(t){$('sendmsg').textContent=t}
