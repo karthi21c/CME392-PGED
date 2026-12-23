@@ -8,6 +8,7 @@ function onOpen() {
     .addItem('Attendance: set up grid and sessions', 'setupAttendance')
     .addItem('Attendance: mark all present in this column', 'markAllPresent')
     .addItem('Attendance: fill periods from timetable', 'fillPeriodsFromTimetable')
+    .addItem('Attendance: apply college calendar update', 'applyCalendarUpdate')
     .addSeparator()
     .addItem('Teams: add Team column and suggest mixed teams', 'setupTeams')
     .addSeparator()

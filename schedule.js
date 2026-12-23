@@ -1,4 +1,4 @@
-/* Generated from KCET_CME392_SemVI_Course_Work_Plan_2026-27_v3.xlsx. Edit dates here if the timetable or assessment calendar changes. Timetable (19 Dec 2026): Mon period 5, Tue 1, Wed 4, Thu 2, Fri 6; p = period, tm = clock time; p 0 = working Saturday, period as per the day order. Slip Tests 1 to 3 are on Tuesday period 1. */
+/* Generated from KCET_CME392_SemVI_Course_Work_Plan_2026-27_v3.xlsx. Edit dates here if the timetable or assessment calendar changes. Timetable (19 Dec 2026): Mon period 5, Tue 1, Wed 4, Thu 2, Fri 6; p = period, tm = clock time; a working Saturday takes this course's period for the day order the college announced (field o). Calendar of 18 Dec 2026 applied: slip tests 1 and 2 inside their windows, unit tests inside the UT windows. Slip Tests 1 to 3 are on Tuesday period 1. */
 window.SCHEDULE=[
 {
 "n": 1,
@@ -38,111 +38,112 @@ window.SCHEDULE=[
 },
 {
 "n": 4,
-"d": "2026-12-24",
+"d": "2026-12-28",
 "t": "Lecture",
 "u": "I",
 "topic": "Layouts of diesel-electric and gas turbine power plants; working cycles in brief",
 "act": "Pairs list the components of each layout and compare start-up time; 5-minute recall starter from the last period; label-the-component task",
 "asg": "",
 "co": "CO1 (K2)",
-"p": 2,
-"tm": "10:00–10:45"
+"p": 5,
+"tm": "1:15–2:00"
 },
 {
 "n": 5,
-"d": "2026-12-28",
+"d": "2026-12-29",
 "t": "Lecture",
 "u": "I",
 "topic": "Layouts of hydro-electric and nuclear power plants (nuclear detail in Unit IV)",
 "act": "One-page pre-read (AI-simplified, faculty-checked); groups label a hydro-electric layout; exit ticket in own words",
 "asg": "",
 "co": "CO1 (K2)",
-"p": 5,
-"tm": "1:15–2:00"
+"p": 1,
+"tm": "9:15–10:00"
 },
 {
 "n": 6,
-"d": "2026-12-29",
+"d": "2026-12-30",
 "t": "Lecture",
 "u": "I",
 "topic": "Cogeneration, MHD and other power plants (solar thermal and geothermal in brief)",
 "act": "Groups chart where cogeneration could help a local industry; AI lists pros and cons and students verify in PK Nag",
 "asg": "",
 "co": "CO1 (K2)",
-"p": 1,
-"tm": "9:15–10:00"
+"p": 4,
+"tm": "11:45–12:30"
 },
 {
 "n": 7,
-"d": "2026-12-30",
+"d": "2026-12-31",
 "t": "Lecture",
 "u": "I",
 "topic": "Site selection for power plants: fuel, water, load centre, land, transport and environment",
 "act": "Case 1: choose a site for a plant in a coastal town; rank the factors in a score table; reflect on who gains and who is affected",
 "asg": "",
 "co": "CO1 (K4)",
-"p": 4,
-"tm": "11:45–12:30"
+"p": 2,
+"tm": "10:00–10:45"
 },
 {
 "n": 8,
-"d": "2026-12-31",
+"d": "2027-01-18",
 "t": "Lecture",
 "u": "I",
 "topic": "Reheat and regenerative steam cycles: need, layout and T-s diagram",
 "act": "Sketch T-s diagrams of simple, reheat and regenerative cycles from a labelled template; fill-in-the-blank cycle sheet",
 "asg": "",
 "co": "CO1 (K2)",
-"p": 2,
-"tm": "10:00–10:45"
+"p": 5,
+"tm": "1:15–2:00"
 },
 {
 "n": 9,
-"d": "2027-01-18",
+"d": "2027-01-19",
 "t": "Lecture",
 "u": "I",
 "topic": "Numerical on reheat and regenerative cycles: effect on efficiency (numeric extra)",
 "act": "5-minute recap after the vacation; Case 2 solved with a faded worked example (full, partial, blank): given, find, formula, units, check; AI makes 3 practice variants",
 "asg": "",
 "co": "CO1 (K3)",
-"p": 5,
-"tm": "1:15–2:00"
+"p": 1,
+"tm": "9:15–10:00"
 },
 {
 "n": 10,
-"d": "2027-01-19",
+"d": "2027-01-20",
 "t": "Lecture",
 "u": "I",
 "topic": "Binary vapour cycle, combined cycle and topping cycle",
 "act": "Jigsaw: each group masters one cycle and teaches another group in 3 minutes (diagram first, words later)",
 "asg": "",
 "co": "CO1 (K2)",
-"p": 1,
-"tm": "9:15–10:00"
+"p": 4,
+"tm": "11:45–12:30"
 },
 {
 "n": 11,
-"d": "2027-01-20",
+"d": "2027-01-21",
 "t": "Lecture",
 "u": "I",
 "topic": "Power plant instrumentation and control: air flow, furnace pressure and steam temperature control systems",
 "act": "Trace one control loop on a colour-coded block diagram (sensor, controller, actuator); 'what if the damper sticks?' flow chart",
 "asg": "",
 "co": "CO1 (K2)",
-"p": 4,
-"tm": "11:45–12:30"
+"p": 2,
+"tm": "10:00–10:45"
 },
 {
 "n": 12,
-"d": "2027-01-21",
+"d": "2027-01-23",
 "t": "Lecture",
 "u": "I",
 "topic": "Governing system and steam turbine: types, working and governing methods; unit review",
 "act": "Concept-test questions with peer re-vote; groups draw the Unit I concept map; 60-second teach-back in Tamil or English",
 "asg": "Assignment 1 (16 marks): Draw and label the layouts of a steam and a gas turbine plant (A3 sheet or Canva) with 5-line notes and Tamil key terms; tabulate how reheat and regeneration change efficiency [CO1 | K3]",
 "co": "CO1 (K2)",
-"p": 2,
-"tm": "10:00–10:45"
+"p": 6,
+"tm": "2:00–2:45",
+"o": "Fri order (Saturday)"
 },
 {
 "n": 14,
@@ -193,6 +194,19 @@ window.SCHEDULE=[
 "tm": "2:00–2:45"
 },
 {
+"n": 13,
+"d": "2027-01-30",
+"t": "Slip test",
+"u": "I",
+"topic": "Slip Test 1: fundamentals of Unit I (independent 45-minute period, 20 marks)",
+"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first). Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"asg": "",
+"co": "CO1 (K2)",
+"p": 1,
+"tm": "9:15–10:00",
+"o": "Tue order (Saturday)"
+},
+{
 "n": 18,
 "d": "2027-02-01",
 "t": "Lecture",
@@ -205,74 +219,74 @@ window.SCHEDULE=[
 "tm": "1:15–2:00"
 },
 {
-"n": 13,
-"d": "2027-02-02",
-"t": "Slip test",
-"u": "I",
-"topic": "Slip Test 1: fundamentals of Unit I (independent 45-minute period, 20 marks)",
-"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first). Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
-"asg": "",
-"co": "CO1 (K2)",
-"p": 1,
-"tm": "9:15–10:00"
-},
-{
 "n": 19,
-"d": "2027-02-03",
+"d": "2027-02-02",
 "t": "Lecture",
 "u": "II",
 "topic": "Suspension firing and pulverised fuel firing",
 "act": "Concept questions with re-vote; compare stoker, suspension and pulverised fuel firing in a 3-column table",
 "asg": "",
 "co": "CO2 (K2)",
-"p": 4,
-"tm": "11:45–12:30"
+"p": 1,
+"tm": "9:15–10:00"
 },
 {
 "n": 20,
-"d": "2027-02-04",
+"d": "2027-02-03",
 "t": "Lecture",
 "u": "II",
 "topic": "Oil and gas burners and systems; fuel control",
 "act": "Jigsaw: oil burner, gas burner and fuel-oil system; teach-back to home groups; fuel control basics",
 "asg": "",
 "co": "CO2 (K2)",
-"p": 2,
-"tm": "10:00–10:45"
+"p": 4,
+"tm": "11:45–12:30"
 },
 {
 "n": 21,
-"d": "2027-02-05",
+"d": "2027-02-04",
 "t": "Lecture",
 "u": "II",
 "topic": "Burner management system and FSSS: purge, light-off and trip logic",
 "act": "Case 4: a burner trip; students act as interlocks (purge, ignite, trip) using cards and trace the cause; AI-generated 5-question check",
 "asg": "",
 "co": "CO2 (K4)",
-"p": 6,
-"tm": "2:00–2:45"
+"p": 2,
+"tm": "10:00–10:45"
 },
 {
 "n": 22,
-"d": "2027-02-08",
+"d": "2027-02-05",
 "t": "Lecture",
 "u": "II",
 "topic": "Electrostatic precipitator (ESP) and dust control",
 "act": "'Follow the flue gas' path tracing on an ESP animation; discuss why villages near plants care about dust",
 "asg": "",
 "co": "CO2 (K2)",
-"p": 5,
-"tm": "1:15–2:00"
+"p": 6,
+"tm": "2:00–2:45"
 },
 {
 "n": 23,
-"d": "2027-02-09",
+"d": "2027-02-08",
 "t": "Lecture",
 "u": "II",
 "topic": "Ash handling system; unit review",
 "act": "Case 4 reflection on an ash complaint; groups draw the Unit II concept map; share one doubt for the doubt bank",
 "asg": "Assignment 2 (16 marks): Fuel and combustion fact-sheet comparing solid, liquid and gaseous fuels with heating values; sequence chart of burner start-up and FSSS interlocks [CO2 | K4]",
 "co": "CO2 (K3)",
+"p": 5,
+"tm": "1:15–2:00"
+},
+{
+"n": 24,
+"d": "2027-02-09",
+"t": "Slip test",
+"u": "II",
+"topic": "Slip Test 2: fundamentals of Unit II (independent 45-minute period, 20 marks)",
+"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first). Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"asg": "",
+"co": "CO2 (K2)",
 "p": 1,
 "tm": "9:15–10:00"
 },
@@ -314,37 +328,25 @@ window.SCHEDULE=[
 },
 {
 "n": 28,
-"d": "2027-02-13",
+"d": "2027-02-15",
 "t": "Lecture",
 "u": "III",
 "topic": "Loeffler, Schmidt-Hartmann and Velox boilers; super-charged and supercritical boilers",
 "act": "Jigsaw: each group masters one boiler and teaches with a one-slide sketch on a colour-coded boiler family tree",
 "asg": "",
 "co": "CO3 (K2)",
-"p": 0,
-"tm": "Saturday: period as per day order"
+"p": 5,
+"tm": "1:15–2:00"
 },
 {
 "n": 29,
-"d": "2027-02-15",
+"d": "2027-02-16",
 "t": "Lecture",
 "u": "III",
 "topic": "Fluidised bed and circulating fluidised bed boilers",
 "act": "Predict-the-behaviour questions on bed velocity; compare bubbling and circulating beds with an animation",
 "asg": "",
 "co": "CO3 (K2)",
-"p": 5,
-"tm": "1:15–2:00"
-},
-{
-"n": 24,
-"d": "2027-02-16",
-"t": "Slip test",
-"u": "II",
-"topic": "Slip Test 2: fundamentals of Unit II (independent 45-minute period, 20 marks)",
-"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first). Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
-"asg": "",
-"co": "CO2 (K2)",
 "p": 1,
 "tm": "9:15–10:00"
 },
@@ -453,8 +455,9 @@ window.SCHEDULE=[
 "act": "Predict the reactor state from a given multiplication factor; analogy-based explanation without equations",
 "asg": "",
 "co": "CO4 (K2)",
-"p": 0,
-"tm": "Saturday: period as per day order"
+"p": 6,
+"tm": "2:00–2:45",
+"o": "Fri order (Saturday)"
 },
 {
 "n": 40,
@@ -469,48 +472,48 @@ window.SCHEDULE=[
 "tm": "1:15–2:00"
 },
 {
-"n": 41,
+"n": 36,
 "d": "2027-03-02",
+"t": "Slip test",
+"u": "III",
+"topic": "Slip Test 3: fundamentals of Unit III (independent 45-minute period, 20 marks)",
+"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first); includes one simple problem. Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"asg": "",
+"co": "CO3 (K2)",
+"p": 1,
+"tm": "9:15–10:00"
+},
+{
+"n": 41,
+"d": "2027-03-03",
 "t": "Lecture",
 "u": "IV",
 "topic": "Reactor classification overview; pressurised water reactor (PWR)",
 "act": "Colour-code the primary and secondary loops of a PWR; concept questions: why pressurise?",
 "asg": "",
 "co": "CO4 (K2)",
-"p": 1,
-"tm": "9:15–10:00"
+"p": 4,
+"tm": "11:45–12:30"
 },
 {
 "n": 42,
-"d": "2027-03-03",
+"d": "2027-03-04",
 "t": "Lecture",
 "u": "IV",
 "topic": "Boiling water reactor (BWR); PWR versus BWR (first half of Unit IV ends)",
 "act": "Draw the BWR flow loop; two-column PWR versus BWR comparison; concept questions with re-vote",
 "asg": "",
 "co": "CO4 (K2)",
-"p": 4,
-"tm": "11:45–12:30"
-},
-{
-"n": 43,
-"d": "2027-03-04",
-"t": "Unit test",
-"u": "Unit Test 1",
-"topic": "Unit Test 1 (50 marks) – period 1 of 2 (two separate dates, one period each): Unit III and first half of Unit IV (lectures IV.1 to IV.6)",
-"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 3 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty",
-"asg": "",
-"co": "CO3, CO4 (K2–K3)",
 "p": 2,
 "tm": "10:00–10:45"
 },
 {
-"n": 44,
+"n": 43,
 "d": "2027-03-05",
 "t": "Unit test",
 "u": "Unit Test 1",
-"topic": "Unit Test 1 (50 marks) – period 2 of 2 (two separate dates, one period each): Unit III and first half of Unit IV (lectures IV.1 to IV.6)",
-"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 3 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty; scripts discussed in the next period",
+"topic": "Unit Test 1 (50 marks) – period 1 of 2 (two separate dates, one period each): Unit III and first half of Unit IV (lectures IV.1 to IV.6)",
+"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 3 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty",
 "asg": "",
 "co": "CO3, CO4 (K2–K3)",
 "p": 6,
@@ -529,14 +532,14 @@ window.SCHEDULE=[
 "tm": "1:15–2:00"
 },
 {
-"n": 36,
+"n": 44,
 "d": "2027-03-09",
-"t": "Slip test",
-"u": "III",
-"topic": "Slip Test 3: fundamentals of Unit III (independent 45-minute period, 20 marks)",
-"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first); includes one simple problem. Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"t": "Unit test",
+"u": "Unit Test 1",
+"topic": "Unit Test 1 (50 marks) – period 2 of 2 (two separate dates, one period each): Unit III and first half of Unit IV (lectures IV.1 to IV.6)",
+"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 3 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty; scripts discussed in the next period",
 "asg": "",
-"co": "CO3 (K2)",
+"co": "CO3, CO4 (K2–K3)",
 "p": 1,
 "tm": "9:15–10:00"
 },
@@ -573,8 +576,9 @@ window.SCHEDULE=[
 "act": "[First 10 minutes: slip-test feedback – peer correction, recall map, doubt bank] Golden Circle: why power costs what it does; draw a daily load curve for a village from a table; mark base, intermediate and peak",
 "asg": "",
 "co": "CO5 (K2)",
-"p": 0,
-"tm": "Saturday: period as per day order"
+"p": 4,
+"tm": "11:45–12:30",
+"o": "Wed order (Saturday)"
 },
 {
 "n": 50,
@@ -709,74 +713,74 @@ window.SCHEDULE=[
 "tm": "9:15–10:00"
 },
 {
-"n": 60,
-"d": "2027-03-31",
-"t": "Unit test",
-"u": "Unit Test 2",
-"topic": "Unit Test 2 (50 marks) – period 1 of 2 (two separate dates, one period each): second half of Unit IV (lectures IV.7 to IV.9) and Unit V",
-"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 4 and 5 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty",
-"asg": "",
-"co": "CO4, CO5 (K2–K3)",
-"p": 4,
-"tm": "11:45–12:30"
-},
-{
-"n": 61,
-"d": "2027-04-01",
-"t": "Unit test",
-"u": "Unit Test 2",
-"topic": "Unit Test 2 (50 marks) – period 2 of 2 (two separate dates, one period each): second half of Unit IV (lectures IV.7 to IV.9) and Unit V",
-"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 4 and 5 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty; scripts discussed in the next period (02-Apr)",
-"asg": "",
-"co": "CO4, CO5 (K2–K3)",
-"p": 2,
-"tm": "10:00–10:45"
-},
-{
-"n": 62,
-"d": "2027-04-02",
-"t": "Support",
-"u": "Support",
-"topic": "Support 1: Unit Test 2 script discussion and Slip Test 5 feedback; consolidated doubt bank (Units IV–V)",
-"act": "Peer correction with a model-answer rubric; 10-minute slip-test feedback; AI-assisted doubt bank (no personal data pasted into public tools)",
-"asg": "",
-"co": "CO4, CO5 (K2)",
-"p": 6,
-"tm": "2:00–2:45"
-},
-{
 "n": 63,
-"d": "2027-04-05",
+"d": "2027-03-31",
 "t": "Support",
 "u": "Support",
 "topic": "Support 2: IAT 2 preparation 1 – Units I–II recall and flashcards",
 "act": "AI flashcard deck from the doubt bank; pair quizzing; 5-minute oral recall rounds",
 "asg": "",
 "co": "CO1, CO2 (K2)",
-"p": 5,
-"tm": "1:15–2:00"
+"p": 4,
+"tm": "11:45–12:30"
+},
+{
+"n": 60,
+"d": "2027-04-01",
+"t": "Unit test",
+"u": "Unit Test 2",
+"topic": "Unit Test 2 (50 marks) – period 1 of 2 (two separate dates, one period each): second half of Unit IV (lectures IV.7 to IV.9) and Unit V",
+"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 4 and 5 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty",
+"asg": "",
+"co": "CO4, CO5 (K2–K3)",
+"p": 2,
+"tm": "10:00–10:45"
 },
 {
 "n": 64,
-"d": "2027-04-06",
+"d": "2027-04-02",
 "t": "Support",
 "u": "Support",
 "topic": "Support 3: IAT 2 preparation 2 – Unit III draught and condenser problems",
 "act": "Faded-example problem drill; peer-checked solutions",
 "asg": "",
 "co": "CO3 (K3)",
-"p": 1,
-"tm": "9:15–10:00"
+"p": 6,
+"tm": "2:00–2:45"
 },
 {
 "n": 65,
-"d": "2027-04-08",
+"d": "2027-04-05",
 "t": "Support",
 "u": "Support",
 "topic": "Support 4: IAT 2 preparation 3 – Units IV–V diagrams, load-curve and cost problems",
 "act": "Reactor diagrams from memory; load-curve and cost calculation drill",
 "asg": "",
 "co": "CO4, CO5 (K3)",
+"p": 5,
+"tm": "1:15–2:00"
+},
+{
+"n": 61,
+"d": "2027-04-06",
+"t": "Unit test",
+"u": "Unit Test 2",
+"topic": "Unit Test 2 (50 marks) – period 2 of 2 (two separate dates, one period each): second half of Unit IV (lectures IV.7 to IV.9) and Unit V",
+"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 4 and 5 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty; scripts discussed in the next period (02-Apr)",
+"asg": "",
+"co": "CO4, CO5 (K2–K3)",
+"p": 1,
+"tm": "9:15–10:00"
+},
+{
+"n": 62,
+"d": "2027-04-08",
+"t": "Support",
+"u": "Support",
+"topic": "Support 1: Unit Test 2 script discussion and Slip Test 5 feedback; consolidated doubt bank (Units IV–V)",
+"act": "Peer correction with a model-answer rubric; 10-minute slip-test feedback; AI-assisted doubt bank (no personal data pasted into public tools)",
+"asg": "",
+"co": "CO4, CO5 (K2)",
 "p": 2,
 "tm": "10:00–10:45"
 },
@@ -958,3 +962,4 @@ window.EXTRAS=[
 {"id":"X5","title":"Past-paper answer writing","plan":"One Part B and one Part C question from the Past papers page; write, swap, self-check against the key points.","d":"","p":0},
 {"id":"X6","title":"Fill the word and map review","plan":"Whole class completes a Fill the word level on the unit map; discuss the Think questions.","d":"","p":0}
 ];
+window.WORKSAT=[{"d": "2027-01-23", "order": "Fri", "p": 6}, {"d": "2027-01-30", "order": "Tue", "p": 1}, {"d": "2027-02-20", "order": "Thu", "p": 2}, {"d": "2027-02-27", "order": "Fri", "p": 6}, {"d": "2027-03-13", "order": "Wed", "p": 4}, {"d": "2027-03-20", "order": "Fri", "p": 6}, {"d": "2027-04-03", "order": "Wed", "p": 4}, {"d": "2027-04-10", "order": "Mon", "p": 5}, {"d": "2027-04-17", "order": "Wed", "p": 4}, {"d": "2027-04-24", "order": "Tue", "p": 1}];  /* working Saturdays of the college calendar (18 Dec 2026): period = this course's period on that day order */
