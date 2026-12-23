@@ -85,13 +85,13 @@ function leaderboard_(set) {
   var hit = cache.get(key);
   if (hit) return JSON.parse(hit);
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(TAB.QUIZ), hid = hiddenSet_(ss);
-  var n = Math.max(0, sh.getLastRow() - FIRST_ROW + 1), best = {};
+  var n = Math.max(0, sh.getLastRow() - FIRST_ROW + 1), best = {}, rk = passportRanks_(ss);
   if (n) {
     sh.getRange(FIRST_ROW, 1, n, 8).getValues().forEach(function (r) {
       if (r[4] !== 'Game' || !r[1] || hid[String(r[1]).trim()]) return;
       if (set && String(r[3]) !== String(set)) return;
       var k = String(r[1]), sc = Number(r[5]) || 0;
-      if (!best[k]) best[k] = {n: String(r[2]), p: sc, a: 0};
+      if (!best[k]) best[k] = {n: String(r[2]), p: sc, a: 0, k: rk[k.trim()] || 'Trainee'};
       best[k].a++;
       if (sc > best[k].p) best[k].p = sc;
       best[k].n = String(r[2]);

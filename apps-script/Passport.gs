@@ -120,6 +120,18 @@ function rebuildPassport() {
   sh.autoResizeColumn(1); sh.autoResizeColumn(2);
 }
 
+/** Rank title per register number from the Passport tab (total out of 80). Same cut-offs as the website. */
+function passportRanks_(ss) {
+  var out = {}, sh = ss.getSheetByName(PTAB.OUT);
+  if (!sh || sh.getLastRow() < FIRST_ROW) return out;
+  sh.getRange(FIRST_ROW, 1, sh.getLastRow() - FIRST_ROW + 1, 37).getValues().forEach(function (r) {
+    var reg = String(r[0]).trim(); if (!reg) return;
+    var t = 0; for (var u = 1; u <= 5; u++) t += Number(r[1 + u * 7]) || 0;   // each unit's Total column
+    out[reg] = t >= 70 ? 'Plant Manager' : t >= 40 ? 'Shift Engineer' : 'Trainee';
+  });
+  return out;
+}
+
 /** Assignments H:L become: the higher of the paper mark (C:G) and the Passport total, then the slip test ceiling. */
 function applyPassportToAssignments() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName('Assignments');

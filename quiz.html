@@ -95,7 +95,7 @@ function finish(){$('play').hidden=true;$('end').hidden=false;var s=sel.value;
    if(!r.ok){$('send').disabled=false;msg(CME.apiMsg(r.error));return}
    msg('✅ Sent. Well played, '+p.nick+'!');
    if(game)CME.lb(String(s)).then(function(c){if(!c.ok)return;$('clbt').textContent='Class leaderboard ('+(s==='diag'?'Starter':'Unit '+s)+')';
-    $('clb').innerHTML=c.rows.map(function(r,i){return '<tr'+(r.n===p.nick?' style="font-weight:700"':'')+'><td>'+(i+1)+'</td><td>'+CME.esc(r.n)+'</td><td>'+r.p+'</td><td>'+r.a+'</td></tr>'}).join('')||'<tr><td colspan=4>No scores yet.</td></tr>';$('clbbox').hidden=false})})};
+    $('clb').innerHTML=c.rows.map(function(r,i){return '<tr'+(r.n===p.nick?' style="font-weight:700"':'')+'><td>'+(i+1)+'</td><td>'+CME.esc(r.n)+(r.k?'<br><span class="note">'+CME.esc(r.k)+'</span>':'')+'</td><td>'+r.p+'</td><td>'+r.a+'</td></tr>'}).join('')||'<tr><td colspan=4>No scores yet.</td></tr>';$('clbbox').hidden=false})})};
  draw();
  $('lbn').textContent=SITE.analytics.endpoint?'Class leaderboard is on.':'The class-wide leaderboard switches on when the course register is connected. For now scores stay on this device.'}
 })();
