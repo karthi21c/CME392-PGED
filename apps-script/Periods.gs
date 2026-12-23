@@ -45,3 +45,34 @@ function applyCalendarUpdate() {
   sh.getRange(3, 8 + 3).setValue(0);                 // session 4 (column K): not held on 24 Dec
   fillPeriodsFromTimetable();
 }
+
+/**
+ * Attendance: fill spare columns from the college calendar.
+ * Extra columns take the first unused working Saturdays (date, period for the day order, counted = 0).
+ * The first "IAT 1" column gets Tue 16 Feb (period 1) and the first "IAT 2" column gets Tue 13 Apr (period 1), both tentative.
+ * Only columns whose date cell is EMPTY are filled. Nothing already typed is changed.
+ */
+var SPARE_SAT = [['2027-02-20', 2], ['2027-03-20', 6], ['2027-04-03', 4], ['2027-04-10', 5], ['2027-04-17', 4], ['2027-04-24', 1]];
+var SPARE_IAT = {'IAT 1': ['2027-02-16', 1], 'IAT 2': ['2027-04-13', 1]};
+
+function fillSpareColumns() {
+  var sh = SpreadsheetApp.getActive().getSheetByName('Attendance');
+  if (!sh) { SpreadsheetApp.getUi().alert('The Attendance tab was not found.'); return; }
+  var n = sh.getLastColumn() - 7;
+  var dates = sh.getRange(2, 8, 1, n).getValues()[0], types = sh.getRange(4, 8, 1, n).getValues()[0];
+  var fmtFrom = sh.getRange(2, 8), put = function (col, iso, p) {
+    var a = iso.split('-'), c = sh.getRange(2, col);
+    fmtFrom.copyTo(c, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+    c.setValue(new Date(+a[0], +a[1] - 1, +a[2]));
+    sh.getRange(1, col).setValue(p); sh.getRange(3, col).setValue(0);
+  };
+  var sat = 0, iat = {}, skipped = 0;
+  for (var i = 0; i < n; i++) {
+    if (dates[i] !== '') continue;
+    var col = 8 + i, t = String(types[i]);
+    if (t === 'Extra' && sat < SPARE_SAT.length) { put(col, SPARE_SAT[sat][0], SPARE_SAT[sat][1]); sat++; }
+    else if (SPARE_IAT[t] && !iat[t]) { put(col, SPARE_IAT[t][0], SPARE_IAT[t][1]); iat[t] = 1; }
+    else if (t === 'Extra') skipped++;
+  }
+  SpreadsheetApp.getUi().alert('Extra columns filled with working Saturdays: ' + sat + '.\nIAT 1 filled: ' + (iat['IAT 1'] ? 'yes' : 'no') + '. IAT 2 filled: ' + (iat['IAT 2'] ? 'yes' : 'no') + '.\nSaturdays left without a column: ' + Math.max(0, SPARE_SAT.length - sat) + '.');
+}

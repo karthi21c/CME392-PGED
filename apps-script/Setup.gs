@@ -9,6 +9,7 @@ function onOpen() {
     .addItem('Attendance: mark all present in this column', 'markAllPresent')
     .addItem('Attendance: fill periods from timetable', 'fillPeriodsFromTimetable')
     .addItem('Attendance: apply college calendar update', 'applyCalendarUpdate')
+    .addItem('Attendance: fill spare columns (Saturdays, IAT)', 'fillSpareColumns')
     .addSeparator()
     .addItem('Teams: add Team column and suggest mixed teams', 'setupTeams')
     .addSeparator()
