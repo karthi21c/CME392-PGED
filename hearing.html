@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><title>Public hearing role-play | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>.rl{display:flex;flex-wrap:wrap;gap:8px}.rl label{border:2px solid #c9d1e3;border-radius:10px;padding:8px 12px;background:#fff;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}.rl input:checked+span{font-weight:700}.rl label:has(input:checked){border-color:#14877c;background:#e8f5f3}textarea{width:100%;min-height:90px;box-sizing:border-box;font:inherit;padding:8px;border:2px solid #c9d1e3;border-radius:10px}.ck label{display:block;padding:6px 0}@media print{#top,#foot,.noprint,nav{display:none!important}textarea{border:1px solid #000;min-height:120px}}</style></head><body style="--c:#14877c;--t:#e8f5f3"><div id="top"></div><main id="main">
+<h1>Public hearing role-play <span class="note tm" style="font-weight:400">பொது கருத்துக் கேட்பு</span></h1>
+<p class="lede">The night before the hearing in Kadalkarai (a fictional village on the Cuddalore coast). You are a villager with a question. Then you act as the engineer who must answer it. There is no right side here. The aim is to listen, ask clearly and use what you learnt in Unit IV.</p>
+<p class="ta">Hearing-க்கு முந்தைய இரவு. நீங்கள் முதலில் கிராமவாசி, கேள்வி கேட்கிறீர்கள். பிறகு engineer, பதில் சொல்கிறீர்கள். சரி-தவறு பக்கம் இல்லை; கேட்பதும் தெளிவாக கேட்பதும்தான் நோக்கம்.</p>
+<p class="note">This page stays on your phone or computer. No marks and nothing is sent. Best done in class in pairs, or at home before session 47. <span class="noprint">You can print it.</span></p>
+<div class="card"><h2>Step 1. Choose your role</h2>
+<div class="rl" id="roles"></div></div>
+<div class="card"><h2>Step 2. Your concern or question</h2>
+<p class="note">Write 3 or 4 lines. Start like this: "I am a ___. My concern is ___. My question for the engineer is ___."</p>
+<p class="ta">3-4 வரிகள் எழுதுங்கள்: "நான் ஒரு ___. என் கவலை ___. Engineer-இடம் என் கேள்வி ___."</p>
+<textarea id="q1" aria-label="Your concern or question"></textarea></div>
+<div class="card"><h2>Step 3. Now you are the engineer</h2>
+<p class="note">Swap with a friend, or read your own question as if someone else asked it. Tick the Unit IV ideas your answer should use. Then write 3 or 4 lines of reply in plain words. A good reply is honest, simple and does not hide what is uncertain.</p>
+<p class="ta">இப்போது நீங்கள் engineer. கேள்விக்கு பதில் சொல்ல எந்த Unit IV ideas பயன்படுத்துவீர்கள்? tick பண்ணுங்கள்; பிறகு எளிய சொற்களில் 3-4 வரி பதில் எழுதுங்கள்.</p>
+<div class="ck" id="topics"></div>
+<textarea id="q2" aria-label="Engineer reply"></textarea></div>
+<div class="card"><h2>Step 4. Reflect</h2>
+<p class="note">One or two lines: "Before this I thought ___. Now I think ___." or "One thing I still want to understand is ___."</p>
+<p class="ta">"இதற்கு முன் நான் ___ என்று நினைத்தேன். இப்போது ___." அல்லது "இன்னும் புரிந்துகொள்ள வேண்டியது ___."</p>
+<textarea id="q3" aria-label="Reflection"></textarea>
+<p class="noprint"><button class="btn" type="button" id="pr">Print this page</button> <a class="btn alt" href="unit4.html">← Back to Unit IV</a> <span class="note" id="sv" aria-live="polite"></span></p></div>
+</main><footer id="foot"></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K='cme_hearing',S=CME.rd(K,{role:'',q1:'',q2:'',q3:'',t:[]});
+var ROLES=[['fisher','Fisher','மீனவர்'],['farmer','Farmer','விவசாயி'],['nurse','Nurse at the village hospital','கிராம மருத்துவமனை செவிலியர்'],['shop','Shopkeeper','கடைக்காரர்'],['student','College student','கல்லூரி மாணவர்'],['panchayat','Panchayat member','பஞ்சாயத்து உறுப்பினர்'],['eng','Plant engineer','plant engineer']];
+var TOP=['Nuclear plant layout and the fuels (fissile and fertile)','Fission: energy released and fission products','Chain reaction: critical, subcritical and supercritical','Moderator, coolant, control rods and shielding (supporting basics)','Reactor types: PWR and BWR','Other reactors: homogeneous, gas-cooled, breeder and metal-cooled','What communities think and ask about nuclear power'];
+$('roles').innerHTML=ROLES.map(function(r){return '<label><input type="radio" name="role" value="'+r[0]+'"'+(S.role===r[0]?' checked':'')+'><span>'+r[1]+' <span class="note tm">'+r[2]+'</span></span></label>'}).join('');
+$('topics').innerHTML=TOP.map(function(t,i){return '<label><input type="checkbox" data-t="'+i+'"'+(S.t.indexOf(i)>=0?' checked':'')+'> '+CME.esc(t)+'</label>'}).join('');
+['q1','q2','q3'].forEach(function(k){$(k).value=S[k]||'';$(k).oninput=function(){S[k]=$(k).value;save()}});
+document.addEventListener('change',function(e){var t=e.target;if(t.name==='role'){S.role=t.value;save()}if(t.dataset&&t.dataset.t!==undefined){var i=+t.dataset.t,p=S.t.indexOf(i);if(t.checked&&p<0)S.t.push(i);if(!t.checked&&p>=0)S.t.splice(p,1);save()}});
+function save(){CME.wr(K,S);$('sv').textContent='Saved on this device.'}
+$('pr').onclick=function(){window.print()};
+})();
+</script></body></html>
