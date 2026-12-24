@@ -1,7 +1,9 @@
 /** Menu, first-time setup and a health check. Run "Check setup" after every change. */
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('CME392')
+  var ui;
+  try { ui = SpreadsheetApp.getUi(); } catch (e) { return; }   // opened without a screen (preview, API, trigger): no menu needed
+  ui.createMenu('CME392')
     .addItem('1. Add web connection settings', 'ensureSettings')
     .addItem('2. Check setup', 'checkSetup')
     .addSeparator()
