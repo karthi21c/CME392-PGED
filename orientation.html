@@ -15,13 +15,29 @@
 <div class="card"><h3>🎮 Practice and game</h3><p>Questions with instant explanations and a leaderboard.</p></div>
 <div class="card"><h3>💭 Reflection</h3><p>Two minutes at the end: what did I learn, what is still unclear?</p></div></div></section>
 <section class="blk"><h2>3. Tests and marks</h2><ul><li>One short <b>slip test</b> per unit (20 marks, 45 minutes). It checks the basics and only sets the ceiling of your assignment marks: absent gives a maximum of 14, below 10 out of 20 gives 15, otherwise 16.</li><li>One <b>assignment</b> per unit (16 marks).</li><li>Two <b>unit tests</b> (50 marks each) and two <b>IATs</b> (100 marks each). See the <a href="tests.html">Tests page</a> for dates.</li></ul></section>
-<section class="blk"><h2>4. Using AI sensibly</h2><ul><li>Allowed in practice: ask an AI tool to explain a word in simple English or Tamil, or to make more practice questions.</li><li>Always check the answer with your class notes or the textbook.</li><li>Never use AI in slip tests, unit tests or IATs.</li><li>Do not type your name, register number or phone number into public AI tools.</li></ul></section>
-<section class="blk"><h2>5. Check where you are (no marks)</h2><p>Rate yourself: how confident are you in the Rankine cycle and basic thermal ideas?</p>
+<section class="blk"><h2>4. First week checklist</h2><p class="ta">முதல் வாரத்துல இந்த 4 வேலை பண்ணுங்க. Tick பண்ணினது இந்த phone-லயே இருக்கும்.</p>
+<div id="ckl"></div><p class="note">Ticks stay on this device. Nothing is sent.</p></section>
+<section class="blk"><h2>5. How your assignment marks are earned</h2><p>Each unit has one assignment of 16 marks. You earn them by doing six kinds of work, and the marks are for taking part, not for being right. A wrong answer still earns the mark, because trying is how you learn. <span id="lv"></span></p><p class="ta">ஒவ்வொரு unit-லயும் 16 marks வரை. Answer தப்பா இருந்தாலும், முயற்சிக்கு mark உண்டு.</p>
+<div class="tw"><table><thead><tr><th>Work</th><th>Marks per unit</th><th>One mark when you…</th></tr></thead><tbody>
+<tr><td>Exit tickets</td><td>4</td><td>send one after a session</td></tr>
+<tr><td>Practice quizzes</td><td>3</td><td>finish one full 10-question quiz</td></tr>
+<tr><td>Apply-it problems</td><td>3</td><td>attempt every 2 problems</td></tr>
+<tr><td>Key answers</td><td>3</td><td>write at least 20 words</td></tr>
+<tr><td>Concept map: Fill the word</td><td>2</td><td>finish a level</td></tr>
+<tr><td>Case reflection</td><td>1</td><td>write at least 20 words</td></tr></tbody></table></div>
+<ul><li>Your assignment mark is the higher of your digital work and your paper work, and the slip test only sets the ceiling (14, 15 or 16).</li><li>Open <a href="passport.html">My passport</a>, enter your register number and the class code from your faculty, and switch on "Send my participation". Nothing is sent unless you switch it on.</li><li>No phone or no data? Use the paper passport on the same page. Tick each task in your notebook and give it to your faculty.</li></ul>
+<p class="ta">Phone இல்லையா? Passport page-ல paper passport இருக்கு; tick பண்ணி faculty-கிட்ட கொடுங்கள்.</p></section>
+<section class="blk"><h2>6. Using AI sensibly</h2><ul><li>Allowed in practice: ask an AI tool to explain a word in simple English or Tamil, or to make more practice questions.</li><li>Always check the answer with your class notes or the textbook.</li><li>Never use AI in slip tests, unit tests or IATs.</li><li>Do not type your name, register number or phone number into public AI tools.</li></ul></section>
+<section class="blk"><h2>7. Check where you are (no marks)</h2><p>Rate yourself: how confident are you in the Rankine cycle and basic thermal ideas?</p>
 <label for="conf">Confidence: <output id="co">3</output> / 5</label><br><input id="conf" type="range" min="1" max="5" value="3" style="width:260px">
 <p>Name one power plant near your village or town: <input id="pl" type="text" placeholder="e.g. a thermal plant, wind farm, hydro station" size="34"></p>
 <button class="btn" id="sv">Save on this device</button> <span id="ok" class="note"></span>
 <p><a class="btn" href="quiz.html?set=diag">Take the starter quiz</a><a class="btn alt" href="unit1.html">Go to Unit I</a></p></section>
 </main><footer id="foot"></footer>
-<script>var c=document.getElementById('conf');var o=CME.rd('cme_orient',{});if(o.conf){c.value=o.conf;document.getElementById('co').textContent=o.conf}if(o.plant)document.getElementById('pl').value=o.plant;
+<script>document.getElementById('lv').innerHTML=CME.lisBtn("Welcome to the course. Take part in every class and send your exit ticket each day. Use the practice quizzes, the Apply it problems and the key answers. Each unit gives up to sixteen marks for taking part, not for being right. Do your tasks on time, and ask when you are stuck.","ஒவ்வொரு class-லயும் கலந்துகொள்ளுங்கள். Exit ticket தினமும் அனுப்புங்கள். Practice quiz, Apply it, Key answers பயன்படுத்துங்கள். ஒவ்வொரு unit-க்கும் 16 marks வரை, சரியான answer-க்கு இல்ல, முயற்சிக்கு.");
+var CK=[['Open <a href="passport.html">My passport</a>, enter your register number and the class code, and switch on sending','passport'],['Take the <a href="quiz.html?set=diag">starter quiz</a> (no marks)','quiz'],['Open <a href="unit1.html">Unit I</a> and read Today\'s path','path'],['After class, send your first exit ticket','exit']],ck=CME.rd('cme_ckl',{});
+document.getElementById('ckl').innerHTML=CK.map(function(c,i){return '<label style="display:block;margin:8px 0"><input type="checkbox" data-i="'+c[1]+'"'+(ck[c[1]]?' checked':'')+'> '+c[0]+'</label>'}).join('');
+document.getElementById('ckl').onchange=function(e){ck[e.target.dataset.i]=e.target.checked;CME.wr('cme_ckl',ck)};
+var c=document.getElementById('conf');var o=CME.rd('cme_orient',{});if(o.conf){c.value=o.conf;document.getElementById('co').textContent=o.conf}if(o.plant)document.getElementById('pl').value=o.plant;
 c.oninput=function(){document.getElementById('co').textContent=c.value};
 document.getElementById('sv').onclick=function(){CME.wr('cme_orient',{conf:+c.value,plant:document.getElementById('pl').value});document.getElementById('ok').textContent='Saved on this device.'}</script></body></html>
