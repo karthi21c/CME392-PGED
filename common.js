@@ -40,10 +40,12 @@ function segs(t){var w=norm(t).split(' '),out=[],cur=null;
  var r=[];out.forEach(function(s){var p=s.t.replace(/([.?!।;:])\s+/g,'$1\u0001').split('\u0001'),b='';p.forEach(function(q){if((b+' '+q).length>170&&b){r.push({ta:s.ta,t:b});b=q}else b=b?b+' '+q:q});if(b)r.push({ta:s.ta,t:b})});return r}
 function voices(){return window.speechSynthesis?speechSynthesis.getVoices():[]}
 function pick(re){return voices().filter(function(v){return re.test(v.lang)})[0]}
+function inVoice(){return pick(/^en[-_]IN/i)||voices().filter(function(v){return /^en/i.test(v.lang)&&/india|neerja|prabhat|heera|ravi|rishi/i.test(v.name)})[0]}
+voices();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){voices()};
 CME.say=function(text){
  if(!window.speechSynthesis)return{ok:false,why:'none'};
  speechSynthesis.cancel();var S2=segs(text);if(!S2.length)return{ok:false,why:'empty'};
- var en=pick(/^en[-_]IN/i)||pick(/^en[-_](GB|AU|ZA)/i)||pick(/^en/i),ta=pick(/^ta/i),miss=false,enx=voices().length>0&&!pick(/^en[-_]IN/i);
+ var en=inVoice()||pick(/^en[-_](GB|AU|ZA)/i)||pick(/^en/i),ta=pick(/^ta/i),miss=false,enx=voices().length>0&&!inVoice();
  S2.forEach(function(s){if(s.ta&&!ta){miss=true;return}var u=new SpeechSynthesisUtterance(s.t);u.lang=s.ta?'ta-IN':'en-IN';u.rate=s.ta?.92:.85;var v=s.ta?ta:en;if(v)u.voice=v;speechSynthesis.speak(u)});
  return{ok:true,taMissing:miss,enFallback:enx}};
 CME.stopSay=function(){if(window.speechSynthesis)speechSynthesis.cancel()};
@@ -73,7 +75,7 @@ CME.use=function(){if(!CME.rd('cme_auto',0))return;var p=CME.prof();if(!p.reg||!
 var G=[['Home','index.html'],
 ['Units',[['orientation.html','Orientation'],['unit1.html','Unit I Introduction'],['unit2.html','Unit II Combustion System','soon'],['unit3.html','Unit III Steam Power Plant','soon'],['unit4.html','Unit IV Nuclear Power Plant','soon'],['unit5.html','Unit V Techno Economics','soon']]],
 ['Visualise',[fam('Animations',['animations.html','animations2.html','animations3.html','animations4.html','animations5.html']),fam('Concept map',['map1.html','map2.html','map3.html','map4.html','map5.html']),fam('Simulation',['sim1.html','sim2.html','sim3.html','sim4.html','sim5.html'])]],
-['Study',[fam('Slides and videos',['content1.html','content2.html','content3.html','content4.html','content5.html']),fam('Revision sheet',['revise1.html','revise2.html','revise3.html','revise4.html','revise5.html']),['keyanswers.html','Key answers'],['glossary.html','Glossary']]],
+['Learn',[fam('Slides and videos',['content1.html','content2.html','content3.html','content4.html','content5.html']),fam('Revision sheet',['revise1.html','revise2.html','revise3.html','revise4.html','revise5.html']),['keyanswers.html','Key answers'],['glossary.html','Glossary']]],
 ['Practise',[['quiz.html','Practice and game'],['hearing.html','Public hearing role-play'],fam('Apply it',['apply1.html','apply2.html','apply3.html','apply4.html','apply5.html']),fam('Cases',['cases.html','cases2.html','cases3.html','cases4.html','cases5.html']),['mistakes.html','My mistakes'],['journey.html','My journey'],['passport.html','My passport']]],
 ['Exam',[['exam.html','Exam revision'],['quiz.html?set=mock','All-units mock'],['last24.html','The last 24 hours'],['tests.html','Tests and dates']]],
 ['AI Coach',[['tutor.html','AI Coach prompts'],['ask.html','Ask the class']]],
